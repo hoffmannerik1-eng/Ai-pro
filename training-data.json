@@ -1,0 +1,118 @@
+[
+  {
+    "text": "hallo guten tag hi hey",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten morgen",
+    "intent": "greeting"
+  },
+  {
+    "text": "servus",
+    "intent": "greeting"
+  },
+  {
+    "text": "wer bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "wie heißt du",
+    "intent": "identity"
+  },
+  {
+    "text": "was ist dein name",
+    "intent": "identity"
+  },
+  {
+    "text": "was kannst du machen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "welche funktionen hast du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "was ist ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "erkläre roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "wie funktioniert ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "was ist künstliche intelligenz",
+    "intent": "ai"
+  },
+  {
+    "text": "erkläre ki",
+    "intent": "ai"
+  },
+  {
+    "text": "was bedeutet künstliche intelligenz",
+    "intent": "ai"
+  },
+  {
+    "text": "was ist github",
+    "intent": "github"
+  },
+  {
+    "text": "wofür braucht man github",
+    "intent": "github"
+  },
+  {
+    "text": "was kann github",
+    "intent": "github"
+  },
+  {
+    "text": "was ist ein neuronales netz",
+    "intent": "neural"
+  },
+  {
+    "text": "wie funktioniert ein neuronales netz",
+    "intent": "neural"
+  },
+  {
+    "text": "erkläre neuronale netze",
+    "intent": "neural"
+  },
+  {
+    "text": "wie lernst du",
+    "intent": "learning"
+  },
+  {
+    "text": "wie trainierst du",
+    "intent": "learning"
+  },
+  {
+    "text": "wie wirst du besser",
+    "intent": "learning"
+  },
+  {
+    "text": "danke",
+    "intent": "thanks"
+  },
+  {
+    "text": "vielen dank",
+    "intent": "thanks"
+  },
+  {
+    "text": "das hilft mir danke",
+    "intent": "thanks"
+  },
+  {
+    "text": "tschüss",
+    "intent": "bye"
+  },
+  {
+    "text": "auf wiedersehen",
+    "intent": "bye"
+  },
+  {
+    "text": "bis später",
+    "intent": "bye"
+  }
+]
