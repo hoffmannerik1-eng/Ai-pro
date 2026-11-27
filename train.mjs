@@ -28,7 +28,7 @@ for (const item of baseData) {
   for (const make of templates) expanded.push({ text: make(item.text), intent: item.intent, source: "generated" });
 }
 const labels = [...new Set(expanded.map(x => x.intent))].sort();
-const tokens = s => (String(s).toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").match(/[a-z0-9äöüß]+/g) || []).filter(w => w.length > 1);
+const tokens = s => (String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").match(/[a-z0-9äöüß]+/g) || []).filter(w => w.length > 1);
 function hash(w) { let h = 2166136261; for (let i = 0; i < w.length; i++) h = Math.imul(h ^ w.charCodeAt(i), 16777619); return (h >>> 0) % INPUT; }
 function vec(s) {
   const x = Array(INPUT).fill(0), ws = tokens(s);
@@ -80,5 +80,5 @@ const report = {
   totalTrainingSteps: model.trained, model: "AI PRO incremental neural intent classifier v2",
   note: "Varianten werden aus vorhandenen Beispielen gebildet. Keine neuen Fakten werden erfunden."
 };
-fs.writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2) + "\\n");
+fs.writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report, null, 2));
