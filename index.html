@@ -42,7 +42,7 @@ function showParameters(params){
   slider.addEventListener("change",async()=>{try{const updated=await brainSend("parameters",{parameters:{[key]:Number(slider.value)}});output.textContent=String(updated[key]);log("Live geändert: "+label+" = "+updated[key]);}catch(err){log("Parameterfehler: "+err.message);}});
   wrap.append(title,slider,output);host.append(wrap);
  }
- const note=document.createElement("div");note.className="note full";note.textContent="11 live veränderbare Trainingsparameter · 384 Eingänge · 48 Hidden-Neuronen";host.append(note);
+ const note=document.createElement("div");note.className="note full";note.textContent="11 live veränderbare Trainingsparameter · 18.970 Modellparameter · 384 Eingänge · 48 Hidden-Neuronen";host.append(note);
 }
 
 const brainWorker = new Worker("./worker.js");
@@ -61,7 +61,7 @@ brainWorker.onmessage = event => {
   if (msg.type === "auto-cycle") {
     $("#status").textContent = "● AUTO-TRAINING";
     $("#trained").textContent = msg.cycles + " Zyklen";
-    $("#weights").textContent = msg.trainingSteps.toLocaleString("de-DE") + " Schritte";
+    $("#weights").textContent = msg.parameterCount.toLocaleString("de-DE");
     $("#knowledge").textContent = msg.examples;
     log("Neue Frage trainiert · " + msg.question.slice(0, 65) + " · Genauigkeit " + Math.round(msg.accuracy * 100) + "%");
     return;
@@ -82,7 +82,7 @@ brainWorker.onerror = e => {
 brainSend("init").then(s => {
   $("#status").textContent = "● SYSTEM ONLINE";
   $("#trained").textContent = s.cycles + " Zyklen";
-  $("#weights").textContent = s.trainingSteps.toLocaleString("de-DE") + " Schritte";
+  $("#weights").textContent = s.parameterCount.toLocaleString("de-DE");
   $("#knowledge").textContent = s.examples;
   showParameters(s.parameters);
   log("Neural Worker aktiv · 11 Parameter live steuerbar · Auto-Lernen alle 6 Sekunden");
