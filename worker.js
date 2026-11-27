@@ -166,6 +166,7 @@ async function loadState() {
   });
   db.close();
   state = value && value.version === 2 ? value : freshState();
+  if (value && value.parameters) Object.assign(DEFAULTS, value.parameters);
   if (!value || value.version !== 2) {
     if (value && Array.isArray(value.knowledge)) state.knowledge = value.knowledge;
     if (value && Array.isArray(value.examples)) {
@@ -387,16 +388,20 @@ function hash(s) {
 }
 
 async function handle(message) {
-  await loadState();
+  if (!state) await loadState();
   const { type } = message || {};
   switch (type) {
     case "init":
     case "status":
       if (type === "init" && state.trainingSteps === 0 && await importGitHubModel()) await saveState();
       startAutoLoop();
-      return { ready: true, name: "AI PRO", mode: "local-browser", cloudflare: false, autoIntervalMs: 6000, knowledgeCount: state.knowledge.length, examples: state.examples.length, cycles: state.cycles, trainingSteps: state.trainingSteps, tests: state.tests, parameters: { ...DEFAULTS, architectureLocked: true }, updatedAt: state.updatedAt };
-    case "parameters":
-      return updateParameters(message.parameters || {});
+      return { ready: true, name: "AI PRO", mode: "local-browser", cloudflare: false, autoIntervalMs: 6000, parameterCount: state.net.w1.length * state.net.w1[0].length + state.net.b1.length + state.net.w2.length * state.net.w2[0].length + state.net.b2.length, knowledgeCount: state.knowledge.length, examples: state.examples.length, cycles: state.cycles, trainingSteps: state.trainingSteps, tests: state.tests, parameters: { ...DEFAULTS, architectureLocked: true }, updatedAt: state.updatedAt };
+    case "parameters": {
+      const updated = updateParameters(message.parameters || {});
+      state.parameters = { ...DEFAULTS };
+      await saveState();
+      return updated;
+    }
     case "chat":
       return answer(message.text);
     case "teach": {
@@ -450,7 +455,6 @@ function startAutoLoop() {
   autoLoopStarted = true;
   const tick = async () => {
     try {
-      await loadState();
       const generated = addAutomaticVariation();
       if (generated) {
         await saveState();
@@ -458,7 +462,7 @@ function startAutoLoop() {
         emit("auto-cycle", {
           question: generated.input, answer: generated.answer,
           cycles: state.cycles, examples: state.examples.length,
-          trainingSteps: state.trainingSteps, accuracy: state.tests.accuracy, result
+          trainingSteps: state.trainingSteps, parameterCount: state.net.w1.length * state.net.w1[0].length + state.net.b1.length + state.net.w2.length * state.net.w2[0].length + state.net.b2.length, accuracy: state.tests.accuracy, result
         });
       }
     } catch (error) {
