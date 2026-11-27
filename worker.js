@@ -1,0 +1,372 @@
+/* AI PRO — browser-only learning worker
+ * Runs as a Web Worker on GitHub Pages. No Cloudflare, server, or external AI API.
+ * The main page can communicate with postMessage({type, ...}).
+ */
+"use strict";
+
+const DB_NAME = "ai-pro-brain";
+const DB_VERSION = 1;
+const STORE = "state";
+
+// Tuned, conservative defaults. Training is intentionally bounded so it stays responsive.
+const DEFAULTS = Object.freeze({
+  inputSize: 384,
+  hiddenSize: 48,
+  learningRate: 0.025,
+  minLearningRate: 0.002,
+  momentum: 0.82,
+  l2: 0.00015,
+  gradientClip: 2.5,
+  epochs: 24,
+  maxEpochsPerCycle: 12,
+  patience: 4,
+  validationRatio: 0.2,
+  confidenceThreshold: 0.42,
+  maxExamplesPerCycle: 160,
+  maxAnswerLength: 900
+});
+
+const SEED = [
+  ["greeting", ["hallo", "hi", "hey", "guten morgen", "guten tag"], ["Hallo! Was möchtest du wissen?"]],
+  ["identity", ["wer bist du", "was bist du", "wie heißt du"], ["Ich bin AI PRO. Ich lerne aus Beispielen und Wissen, das mir beigebracht wird."]],
+  ["thanks", ["danke", "vielen dank", "dankeschön"], ["Gern geschehen!"]],
+  ["help", ["hilfe", "was kannst du", "was kannst du machen"], ["Du kannst mir Fragen stellen oder mir Wissen beibringen. Ich speichere es lokal in diesem Browser."]],
+  ["farewell", ["tschüss", "auf wiedersehen", "bis später"], ["Bis später!"]]
+];
+
+let state = null;
+let busy = false;
+
+function emit(type, data = {}) {
+  self.postMessage({ type, ...data });
+}
+
+function tokenize(text) {
+  return String(text || "").toLowerCase()
+    .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9äöüß ]/gi, " ")
+    .split(/\s+/).filter(w => w.length > 1);
+}
+
+function vectorize(text, size = DEFAULTS.inputSize) {
+  const v = new Float32Array(size);
+  const words = tokenize(text);
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    let h = 2166136261;
+    for (let j = 0; j < w.length; j++) {
+      h ^= w.charCodeAt(j);
+      h = Math.imul(h, 16777619);
+    }
+    const idx = (h >>> 0) % size;
+    v[idx] += 1 / Math.sqrt(words.length || 1);
+    if (i + 1 < words.length) {
+      const pair = w + "_" + words[i + 1];
+      let p = 5381;
+      for (let j = 0; j < pair.length; j++) p = Math.imul(p, 33) ^ pair.charCodeAt(j);
+      v[(p >>> 0) % size] += 0.35 / Math.sqrt(words.length || 1);
+    }
+  }
+  return v;
+}
+
+function freshState() {
+  const labels = [...new Set(SEED.map(x => x[0]))];
+  const net = {
+    inputSize: DEFAULTS.inputSize,
+    hiddenSize: DEFAULTS.hiddenSize,
+    labels,
+    w1: Array.from({ length: DEFAULTS.hiddenSize }, () => Array(DEFAULTS.inputSize).fill(0).map(() => (Math.random() - .5) * .035)),
+    b1: Array(DEFAULTS.hiddenSize).fill(0),
+    w2: Array.from({ length: labels.length }, () => Array(DEFAULTS.hiddenSize).fill(0).map(() => (Math.random() - .5) * .035)),
+    b2: Array(labels.length).fill(0),
+    v1: Array.from({ length: DEFAULTS.hiddenSize }, () => Array(DEFAULTS.inputSize).fill(0)),
+    vb1: Array(DEFAULTS.hiddenSize).fill(0),
+    v2: Array.from({ length: labels.length }, () => Array(DEFAULTS.hiddenSize).fill(0)),
+    vb2: Array(labels.length).fill(0)
+  };
+  const examples = [];
+  for (const [label, prompts, answers] of SEED) {
+    for (const prompt of prompts) examples.push({ input: prompt, label, answer: answers[0], source: "seed", weight: 1 });
+  }
+  return {
+    version: 1, net, examples, knowledge: [], cycles: 0, trainingSteps: 0,
+    tests: { passed: 0, total: 0, accuracy: 0 }, updatedAt: Date.now()
+  };
+}
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    if (!self.indexedDB) return reject(new Error("IndexedDB wird in diesem Browser nicht unterstützt."));
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error || new Error("Lokaler Speicher konnte nicht geöffnet werden."));
+  });
+}
+
+async function loadState() {
+  const db = await openDB();
+  const value = await new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, "readonly");
+    const req = tx.objectStore(STORE).get("brain");
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+  db.close();
+  state = value && value.version === 1 ? value : freshState();
+  if (!value) await saveState();
+  return state;
+}
+
+async function saveState() {
+  const db = await openDB();
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, "readwrite");
+    tx.objectStore(STORE).put(state, "brain");
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error("Speichern abgebrochen."));
+  });
+  db.close();
+}
+
+function softmax(logits) {
+  const max = Math.max(...logits);
+  const exps = logits.map(x => Math.exp(Math.max(-30, x - max)));
+  const sum = exps.reduce((a, b) => a + b, 0) || 1;
+  return exps.map(x => x / sum);
+}
+
+function forward(input, net = state.net) {
+  const hidden = new Float32Array(net.hiddenSize);
+  for (let h = 0; h < net.hiddenSize; h++) {
+    let z = net.b1[h];
+    const row = net.w1[h];
+    for (let i = 0; i < net.inputSize; i++) z += row[i] * input[i];
+    hidden[h] = Math.tanh(z);
+  }
+  const logits = net.labels.map((_, o) => {
+    let z = net.b2[o];
+    for (let h = 0; h < net.hiddenSize; h++) z += net.w2[o][h] * hidden[h];
+    return z;
+  });
+  return { hidden, probs: softmax(logits) };
+}
+
+function ensureLabel(label) {
+  const net = state.net;
+  if (net.labels.includes(label)) return;
+  net.labels.push(label);
+  net.w2.push(Array(net.hiddenSize).fill(0).map(() => (Math.random() - .5) * .02));
+  net.b2.push(0);
+  net.v2.push(Array(net.hiddenSize).fill(0));
+  net.vb2.push(0);
+}
+
+function trainExample(example, lr) {
+  ensureLabel(example.label);
+  const net = state.net;
+  const x = vectorize(example.input, net.inputSize);
+  const { hidden, probs } = forward(x, net);
+  const target = net.labels.indexOf(example.label);
+  const weight = Math.max(.25, Math.min(2, Number(example.weight) || 1));
+  const deltaOut = probs.map((p, i) => (p - (i === target ? 1 : 0)) * weight);
+  const deltaHidden = Array(net.hiddenSize).fill(0);
+  for (let h = 0; h < net.hiddenSize; h++) {
+    let back = 0;
+    for (let o = 0; o < net.labels.length; o++) back += net.w2[o][h] * deltaOut[o];
+    deltaHidden[h] = back * (1 - hidden[h] * hidden[h]);
+  }
+
+  let norm2 = 0;
+  for (const d of deltaOut) norm2 += d * d;
+  for (const d of deltaHidden) norm2 += d * d;
+  const scale = norm2 > DEFAULTS.gradientClip ** 2 ? DEFAULTS.gradientClip / Math.sqrt(norm2) : 1;
+
+  for (let o = 0; o < net.labels.length; o++) {
+    for (let h = 0; h < net.hiddenSize; h++) {
+      const grad = deltaOut[o] * hidden[h] * scale + DEFAULTS.l2 * net.w2[o][h];
+      net.v2[o][h] = DEFAULTS.momentum * net.v2[o][h] - lr * grad;
+      net.w2[o][h] += net.v2[o][h];
+    }
+    net.vb2[o] = DEFAULTS.momentum * net.vb2[o] - lr * deltaOut[o] * scale;
+    net.b2[o] += net.vb2[o];
+  }
+  for (let h = 0; h < net.hiddenSize; h++) {
+    for (let i = 0; i < net.inputSize; i++) {
+      const grad = deltaHidden[h] * x[i] * scale + DEFAULTS.l2 * net.w1[h][i];
+      net.v1[h][i] = DEFAULTS.momentum * net.v1[h][i] - lr * grad;
+      net.w1[h][i] += net.v1[h][i];
+    }
+    net.vb1[h] = DEFAULTS.momentum * net.vb1[h] - lr * deltaHidden[h] * scale;
+    net.b1[h] += net.vb1[h];
+  }
+}
+
+function predict(input) {
+  const { probs } = forward(vectorize(input));
+  let best = 0;
+  for (let i = 1; i < probs.length; i++) if (probs[i] > probs[best]) best = i;
+  return { label: state.net.labels[best], confidence: probs[best] };
+}
+
+function similarity(a, b) {
+  const A = new Set(tokenize(a));
+  const B = new Set(tokenize(b));
+  if (!A.size || !B.size) return 0;
+  let common = 0;
+  for (const w of A) if (B.has(w)) common++;
+  return common / (A.size + B.size - common);
+}
+
+function findKnowledge(question) {
+  let best = null, score = 0;
+  for (const item of state.knowledge) {
+    const s = similarity(question, item.question);
+    if (s > score) { score = s; best = item; }
+  }
+  return score >= 0.22 ? { ...best, match: score } : null;
+}
+
+function answer(question) {
+  const q = String(question || "").trim();
+  if (!q) return { answer: "Schreib mir eine Frage.", confidence: 0, source: "system" };
+  const known = findKnowledge(q);
+  if (known) return { answer: known.answer, confidence: known.match, source: "memory" };
+
+  const guess = predict(q);
+  const samples = state.examples.filter(e => e.label === guess.label);
+  const exact = samples.map(e => ({ e, s: similarity(q, e.input) })).sort((a,b) => b.s-a.s)[0];
+  if (guess.confidence >= DEFAULTS.confidenceThreshold && exact && exact.s >= 0.18) {
+    return { answer: exact.e.answer || "Das weiß ich noch nicht genau. Kannst du es mir beibringen?", confidence: guess.confidence, source: "learned-pattern" };
+  }
+  return { answer: "Das weiß ich noch nicht sicher. Du kannst mir die Antwort beibringen, damit ich sie mir lokal merke.", confidence: guess.confidence, source: "unknown" };
+}
+
+function shuffled(items) {
+  const a = items.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+async function trainCycle() {
+  if (busy) throw new Error("Ein Lernzyklus läuft bereits.");
+  busy = true;
+  try {
+    const examples = shuffled(state.examples).slice(0, DEFAULTS.maxExamplesPerCycle);
+    if (examples.length < 2) return { trained: 0, accuracy: 0 };
+    const split = Math.max(1, Math.floor(examples.length * (1 - DEFAULTS.validationRatio)));
+    const train = examples.slice(0, split);
+    const valid = examples.slice(split);
+    let bestLoss = Infinity, stale = 0, bestWeights = null, usedEpochs = 0;
+    let lr = DEFAULTS.learningRate;
+
+    for (let epoch = 0; epoch < DEFAULTS.maxEpochsPerCycle; epoch++) {
+      for (const ex of shuffled(train)) trainExample(ex, lr);
+      usedEpochs++;
+      let loss = 0, correct = 0;
+      for (const ex of (valid.length ? valid : train)) {
+        const p = forward(vectorize(ex.input));
+        const idx = state.net.labels.indexOf(ex.label);
+        loss -= Math.log(Math.max(1e-8, p.probs[idx]));
+        if (state.net.labels[p.probs.indexOf(Math.max(...p.probs))] === ex.label) correct++;
+      }
+      loss /= (valid.length || train.length);
+      if (loss < bestLoss - 0.0005) {
+        bestLoss = loss; stale = 0;
+        bestWeights = {
+          w1: state.net.w1.map(r => r.slice()), b1: state.net.b1.slice(),
+          w2: state.net.w2.map(r => r.slice()), b2: state.net.b2.slice()
+        };
+      } else {
+        stale++;
+        lr = Math.max(DEFAULTS.minLearningRate, lr * 0.72);
+      }
+      emit("progress", { epoch: epoch + 1, epochs: DEFAULTS.maxEpochsPerCycle, loss: Number(loss.toFixed(4)), accuracy: Number((correct / (valid.length || train.length)).toFixed(3)) });
+      if (stale >= DEFAULTS.patience) break;
+    }
+    if (bestWeights) Object.assign(state.net, bestWeights);
+    state.trainingSteps += train.length * usedEpochs;
+    state.cycles++;
+    state.tests = runTests();
+    state.updatedAt = Date.now();
+    await saveState();
+    return { trained: train.length, epochs: usedEpochs, accuracy: state.tests.accuracy, loss: Number(bestLoss.toFixed(4)) };
+  } finally { busy = false; }
+}
+
+function runTests() {
+  const checks = state.examples.filter(e => e.source === "seed" || e.source === "user").slice(0, 100);
+  if (!checks.length) return { passed: 0, total: 0, accuracy: 0 };
+  let passed = 0;
+  for (const ex of checks) if (predict(ex.input).label === ex.label) passed++;
+  return { passed, total: checks.length, accuracy: Number((passed / checks.length).toFixed(3)) };
+}
+
+async function teach(question, answerText) {
+  const q = String(question || "").trim().slice(0, 300);
+  const a = String(answerText || "").trim().slice(0, DEFAULTS.maxAnswerLength);
+  if (q.length < 2 || a.length < 1) throw new Error("Bitte gib eine Frage und eine Antwort ein.");
+  const label = "knowledge_" + Math.abs(hash(q)).toString(36);
+  state.knowledge = state.knowledge.filter(k => similarity(k.question, q) < 0.8);
+  state.knowledge.push({ question: q, answer: a, createdAt: Date.now() });
+  state.examples.push({ input: q, label, answer: a, source: "user", weight: 1.35 });
+  if (state.examples.length > 2500) state.examples.splice(0, state.examples.length - 2500);
+  state.updatedAt = Date.now();
+  await saveState();
+  return { learned: true, knowledgeCount: state.knowledge.length };
+}
+
+function hash(s) {
+  let h = 2166136261;
+  for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return h | 0;
+}
+
+async function handle(message) {
+  await loadState();
+  const { type } = message || {};
+  switch (type) {
+    case "init":
+    case "status":
+      return { ready: true, name: "AI PRO", mode: "local-browser", cloudflare: false, knowledgeCount: state.knowledge.length, examples: state.examples.length, cycles: state.cycles, trainingSteps: state.trainingSteps, tests: state.tests, parameters: DEFAULTS, updatedAt: state.updatedAt };
+    case "chat":
+      return answer(message.text);
+    case "teach": {
+      const result = await teach(message.question, message.answer);
+      return { ...result, message: "Gelernt und lokal gespeichert." };
+    }
+    case "learn": {
+      const result = await trainCycle();
+      return { ...result, message: "Lernzyklus abgeschlossen." };
+    }
+    case "test":
+      state.tests = runTests();
+      await saveState();
+      return state.tests;
+    case "ask":
+      return { question: state.knowledge.length ? "Was möchtest du als Nächstes wissen?" : "Was soll ich als Erstes lernen?" };
+    case "reset":
+      state = freshState();
+      await saveState();
+      return { reset: true, message: "Das lokale KI-Gedächtnis wurde zurückgesetzt." };
+    default:
+      throw new Error("Unbekannter Befehl: " + String(type));
+  }
+}
+
+self.onmessage = async event => {
+  const id = event.data && event.data.id;
+  try {
+    const result = await handle(event.data || {});
+    emit("result", { id, result });
+  } catch (error) {
+    emit("error", { id, error: error && error.message ? error.message : "Unbekannter Fehler" });
+  }
+};
