@@ -6,7 +6,23 @@ const REPORT_PATH = "training-report.json";
 const baseData = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
 if (!Array.isArray(baseData) || baseData.length < 2) throw new Error("Zu wenige Trainingsbeispiele.");
 
-const INPUT = 384, HIDDEN = 48, EPOCHS = 90, LEARNING_RATE = 0.018, L2 = 0.00008;
+const INPUT = 384, HIDDEN = 48;
+const LIVE_CONFIG_URL = "https://raw.githubusercontent.com/hoffmannerik1-eng/Ai-pro/main/training-config.json";
+const PARAMS = { epochs: 90, learningRate: 0.018, l2: 0.00008, validationRatio: 0.2, generatedVariants: 5 };
+async function refreshLiveConfig() {
+  try {
+    const response = await fetch(LIVE_CONFIG_URL + "?t=" + Date.now(), { cache: "no-store" });
+    if (!response.ok) return;
+    const cfg = await response.json();
+    const ranges = {
+      epochs:[5,180], learningRate:[0.0001,0.2], l2:[0,0.02],
+      validationRatio:[0.05,0.5], generatedVariants:[0,12]
+    };
+    for (const [key,[min,max]] of Object.entries(ranges)) {
+      if (Number.isFinite(Number(cfg[key]))) PARAMS[key] = Math.max(min,Math.min(max,Number(cfg[key])));
+    }
+  } catch { /* keep last valid settings if network is temporarily unavailable */ }
+}
 let seed = Number(process.env.GITHUB_RUN_NUMBER || 20261128) + 20261128;
 function random() { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; }
 function shuffle(items) {
@@ -25,7 +41,7 @@ const expanded = [];
 for (const item of baseData) {
   if (!item.text || !item.intent) continue;
   expanded.push({ ...item, source: "base" });
-  for (const make of templates) expanded.push({ text: make(item.text), intent: item.intent, source: "generated" });
+  for (const make of templates.slice(0, PARAMS.generatedVariants)) expanded.push({ text: make(item.text), intent: item.intent, source: "generated" });
 }
 const labels = [...new Set(expanded.map(x => x.intent))];
 const tokens = s => (String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").match(/[a-z0-9äöüß]+/g) || []).filter(w => w.length > 1);
@@ -52,7 +68,7 @@ function train(item) {
   const x = vec(item.text), target = labels.indexOf(item.intent), { h, p } = forward(x);
   const d = p.map((v, i) => v - (i === target ? 1 : 0)), dh = Array(HIDDEN).fill(0);
   for (let j = 0; j < HIDDEN; j++) { let back = 0; for (let k = 0; k < d.length; k++) back += d[k] * model.w2[k][j]; dh[j] = back * (1 - h[j] * h[j]); }
-  for (let k = 0; k < d.length; k++) { for (let j = 0; j < HIDDEN; j++) model.w2[k][j] -= LEARNING_RATE * (d[k] * h[j] + L2 * model.w2[k][j]); model.b2[k] -= LEARNING_RATE * d[k]; }
+  for (let k = 0; k < d.length; k++) { for (let j = 0; j < HIDDEN; j++) model.w2[k][j] -= PARAMS.learningRate * (d[k] * h[j] + PARAMS.l2 * model.w2[k][j]); model.b2[k] -= LEARNING_RATE * d[k]; }
   for (let j = 0; j < HIDDEN; j++) { for (let k = 0; k < INPUT; k++) model.w1[j][k] -= LEARNING_RATE * (dh[j] * x[k] + L2 * model.w1[j][k]); model.b1[j] -= LEARNING_RATE * dh[j]; }
   model.trained++;
 }
@@ -68,13 +84,14 @@ for (const intent of labels) {
   validation.push(held);
   for (const item of group) if (item !== held) trainSet.push(item);
 }
+const splitRatio = PARAMS.validationRatio;
 const before = evaluate(validation);
 for (let epoch = 0; epoch < EPOCHS; epoch++) for (const item of shuffle(trainSet)) train(item);
 const after = evaluate(validation);
-model.version = 2; model.trainedAt = new Date().toISOString(); model.lastRunExamples = trainSet.length; model.lastRunEpochs = EPOCHS;
+model.version = 2; model.trainedAt = new Date().toISOString(); model.lastRunExamples = trainSet.length; model.lastRunEpochs = PARAMS.epochs;
 fs.writeFileSync(MODEL_PATH, JSON.stringify(model));
 const report = {
-  trainedAt: model.trainedAt, baseQuestions: baseData.length, generatedQuestionVariants: expanded.length - baseData.length,
+  trainedAt: model.trainedAt, liveParameters: { ...PARAMS }, baseQuestions: baseData.length, generatedQuestionVariants: expanded.length - baseData.length,
   trainingExamples: trainSet.length, validationExamples: validation.length,
   validationAccuracyBefore: Number(before.toFixed(3)), validationAccuracyAfter: Number(after.toFixed(3)),
   totalTrainingSteps: model.trained, model: "AI PRO incremental neural intent classifier v2",
