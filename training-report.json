@@ -1,7 +1,12 @@
 {
-  "trainedAt": "2026-11-27T23:34:17.067Z",
-  "examples": 2320,
-  "accuracyOnTrainingData": 1,
-  "note": "Training-set score only; not an independent benchmark.",
-  "model": "AI PRO small neural intent classifier v1"
-}
+  "trainedAt": "2026-11-27T23:40:34.106Z",
+  "baseQuestions": 29,
+  "generatedQuestionVariants": 145,
+  "trainingExamples": 164,
+  "validationExamples": 10,
+  "validationAccuracyBefore": 0,
+  "validationAccuracyAfter": 1,
+  "totalTrainingSteps": 14760,
+  "model": "AI PRO incremental neural intent classifier v2",
+  "note": "Varianten werden aus vorhandenen Beispielen gebildet. Keine neuen Fakten werden erfunden."
+}\n
