@@ -8,6 +8,7 @@ on:
     paths:
       - "training-data.json"
       - "train.mjs"
+      - "training-config.json"
       - ".github/workflows/train.yml"
 permissions:
   contents: write
