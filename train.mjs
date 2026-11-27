@@ -6,7 +6,7 @@ const REPORT_PATH = "training-report.json";
 const baseData = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
 if (!Array.isArray(baseData) || baseData.length < 2) throw new Error("Zu wenige Trainingsbeispiele.");
 
-const INPUT = 256, HIDDEN = 32, EPOCHS = 90, LEARNING_RATE = 0.018, L2 = 0.00008;
+const INPUT = 384, HIDDEN = 48, EPOCHS = 90, LEARNING_RATE = 0.018, L2 = 0.00008;
 let seed = Number(process.env.GITHUB_RUN_NUMBER || 20261128) + 20261128;
 function random() { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; }
 function shuffle(items) {
@@ -27,7 +27,7 @@ for (const item of baseData) {
   expanded.push({ ...item, source: "base" });
   for (const make of templates) expanded.push({ text: make(item.text), intent: item.intent, source: "generated" });
 }
-const labels = [...new Set(expanded.map(x => x.intent))].sort();
+const labels = [...new Set(expanded.map(x => x.intent))];
 const tokens = s => (String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").match(/[a-z0-9äöüß]+/g) || []).filter(w => w.length > 1);
 function hash(w) { let h = 2166136261; for (let i = 0; i < w.length; i++) h = Math.imul(h ^ w.charCodeAt(i), 16777619); return (h >>> 0) % INPUT; }
 function vec(s) {
