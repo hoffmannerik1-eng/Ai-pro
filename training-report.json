@@ -1,12 +1,19 @@
 {
-  "trainedAt": "2026-11-27T23:41:46.472Z",
+  "trainedAt": "2026-11-27T23:46:20.136Z",
+  "liveParameters": {
+    "epochs": 90,
+    "learningRate": 0.018,
+    "l2": 0.00008,
+    "validationRatio": 0.2,
+    "generatedVariants": 5
+  },
   "baseQuestions": 29,
   "generatedQuestionVariants": 145,
-  "trainingExamples": 164,
-  "validationExamples": 10,
-  "validationAccuracyBefore": 0,
+  "trainingExamples": 136,
+  "validationExamples": 38,
+  "validationAccuracyBefore": 1,
   "validationAccuracyAfter": 1,
-  "totalTrainingSteps": 14760,
+  "totalTrainingSteps": 27000,
   "model": "AI PRO incremental neural intent classifier v2",
   "note": "Varianten werden aus vorhandenen Beispielen gebildet. Keine neuen Fakten werden erfunden."
 }
