@@ -36,6 +36,7 @@ const SEED = [
 
 let state = null;
 let busy = false;
+let autoLoopStarted = false;
 
 function emit(type, data = {}) {
   self.postMessage({ type, ...data });
@@ -335,7 +336,8 @@ async function handle(message) {
   switch (type) {
     case "init":
     case "status":
-      return { ready: true, name: "AI PRO", mode: "local-browser", cloudflare: false, knowledgeCount: state.knowledge.length, examples: state.examples.length, cycles: state.cycles, trainingSteps: state.trainingSteps, tests: state.tests, parameters: DEFAULTS, updatedAt: state.updatedAt };
+      startAutoLoop();
+      return { ready: true, name: "AI PRO", mode: "local-browser", cloudflare: false, autoIntervalMs: 6000, knowledgeCount: state.knowledge.length, examples: state.examples.length, cycles: state.cycles, trainingSteps: state.trainingSteps, tests: state.tests, parameters: DEFAULTS, updatedAt: state.updatedAt };
     case "chat":
       return answer(message.text);
     case "teach": {
@@ -359,6 +361,54 @@ async function handle(message) {
     default:
       throw new Error("Unbekannter Befehl: " + String(type));
   }
+}
+
+
+const AUTO_TEMPLATES = [
+  q => "Kannst du mir erklären: " + q,
+  q => "Ich möchte wissen: " + q,
+  q => "Erzähl mir bitte etwas über diese Frage: " + q,
+  q => "Was sollte ich zu diesem Thema wissen: " + q,
+  q => "Bitte beantworte mir Folgendes: " + q,
+  q => "Eine andere Formulierung: " + q
+];
+
+function addAutomaticVariation() {
+  const pool = state.examples.filter(e => e.source === "seed" || e.source === "user" || e.source === "auto");
+  if (!pool.length) return null;
+  const base = pool[Math.floor(Math.random() * pool.length)];
+  const template = AUTO_TEMPLATES[Math.floor(Math.random() * AUTO_TEMPLATES.length)];
+  const question = template(base.input).slice(0, 300);
+  if (state.examples.some(e => e.input.toLowerCase() === question.toLowerCase())) return null;
+  const item = { input: question, label: base.label, answer: base.answer, source: "auto", weight: 0.7 };
+  state.examples.push(item);
+  if (state.examples.length > 2500) state.examples.splice(0, state.examples.length - 2500);
+  return item;
+}
+
+function startAutoLoop() {
+  if (autoLoopStarted) return;
+  autoLoopStarted = true;
+  const tick = async () => {
+    try {
+      await loadState();
+      const generated = addAutomaticVariation();
+      if (generated) {
+        await saveState();
+        const result = await trainCycle();
+        emit("auto-cycle", {
+          question: generated.input, answer: generated.answer,
+          cycles: state.cycles, examples: state.examples.length,
+          trainingSteps: state.trainingSteps, accuracy: state.tests.accuracy, result
+        });
+      }
+    } catch (error) {
+      emit("auto-error", { error: error && error.message ? error.message : "Automatisches Lernen fehlgeschlagen" });
+    } finally {
+      setTimeout(tick, 6000);
+    }
+  };
+  setTimeout(tick, 6000);
 }
 
 self.onmessage = async event => {
