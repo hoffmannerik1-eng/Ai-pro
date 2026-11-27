@@ -1,0 +1,7 @@
+{
+  "epochs": 90,
+  "learningRate": 0.018,
+  "l2": 0.00008,
+  "validationRatio": 0.2,
+  "generatedVariants": 5
+}
