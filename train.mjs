@@ -68,8 +68,8 @@ function train(item) {
   const x = vec(item.text), target = labels.indexOf(item.intent), { h, p } = forward(x);
   const d = p.map((v, i) => v - (i === target ? 1 : 0)), dh = Array(HIDDEN).fill(0);
   for (let j = 0; j < HIDDEN; j++) { let back = 0; for (let k = 0; k < d.length; k++) back += d[k] * model.w2[k][j]; dh[j] = back * (1 - h[j] * h[j]); }
-  for (let k = 0; k < d.length; k++) { for (let j = 0; j < HIDDEN; j++) model.w2[k][j] -= PARAMS.learningRate * (d[k] * h[j] + PARAMS.l2 * model.w2[k][j]); model.b2[k] -= LEARNING_RATE * d[k]; }
-  for (let j = 0; j < HIDDEN; j++) { for (let k = 0; k < INPUT; k++) model.w1[j][k] -= LEARNING_RATE * (dh[j] * x[k] + L2 * model.w1[j][k]); model.b1[j] -= LEARNING_RATE * dh[j]; }
+  for (let k = 0; k < d.length; k++) { for (let j = 0; j < HIDDEN; j++) model.w2[k][j] -= PARAMS.learningRate * (d[k] * h[j] + PARAMS.l2 * model.w2[k][j]); model.b2[k] -= PARAMS.learningRate * d[k]; }
+  for (let j = 0; j < HIDDEN; j++) { for (let k = 0; k < INPUT; k++) model.w1[j][k] -= PARAMS.learningRate * (dh[j] * x[k] + PARAMS.l2 * model.w1[j][k]); model.b1[j] -= PARAMS.learningRate * dh[j]; }
   model.trained++;
 }
 function evaluate(items) {
@@ -79,14 +79,19 @@ function evaluate(items) {
 }
 const validation = [], trainSet = [];
 for (const intent of labels) {
-  const group = expanded.filter(x => x.intent === intent), originals = group.filter(x => x.source === "base");
-  const held = originals.length > 1 ? originals[originals.length - 1] : group[group.length - 1];
-  validation.push(held);
-  for (const item of group) if (item !== held) trainSet.push(item);
+  const group = expanded.filter(x => x.intent === intent);
+  const heldCount = Math.max(1, Math.min(group.length - 1, Math.round(group.length * PARAMS.validationRatio)));
+  const held = new Set(group.slice(-heldCount));
+  validation.push(...held);
+  for (const item of group) if (!held.has(item)) trainSet.push(item);
 }
 const splitRatio = PARAMS.validationRatio;
 const before = evaluate(validation);
-for (let epoch = 0; epoch < EPOCHS; epoch++) for (const item of shuffle(trainSet)) train(item);
+for (let epoch = 0; epoch < 180; epoch++) {
+  if (epoch % 3 === 0) await refreshLiveConfig();
+  if (epoch >= PARAMS.epochs) break;
+  for (const item of shuffle(trainSet)) train(item);
+}
 const after = evaluate(validation);
 model.version = 2; model.trainedAt = new Date().toISOString(); model.lastRunExamples = trainSet.length; model.lastRunEpochs = PARAMS.epochs;
 fs.writeFileSync(MODEL_PATH, JSON.stringify(model));
