@@ -21,5 +21,72 @@ async function init(){try{let r=await fetch("./model.json?"+Date.now());if(!r.ok
 $("#form").onsubmit=e=>{e.preventDefault();let s=$("#message").value.trim();if(!s)return;$("#message").value="";add(s,"user");let r=reply(s);add(r.a,"bot",r.m)};
 $("#teach").onclick=()=>{let q=prompt("Welche Frage oder welches Thema soll AI PRO lernen?");if(!q?.trim())return;let a=prompt("Was ist die richtige Antwort?");if(!a?.trim())return;let m=mem();m.push({question:q.trim(),answer:a.trim(),created:new Date().toISOString()});localStorage.setItem(STORE,JSON.stringify(m));stats();log("Neuer lokaler Wissenseintrag");add("Du hast mir beigebracht: "+q.trim(),"user");add("Danke! Ich habe die Antwort in meinem lokalen Gedächtnis gespeichert.","bot","WISSEN GESPEICHERT")};
 $("#question").onclick=()=>{let [q]=topics[Math.floor(Math.random()*topics.length)],a=prompt("AI PRO fragt dich:\n\n"+q+"\n\nDeine Antwort:");if(a?.trim()){let m=mem();m.push({question:q,answer:a.trim(),created:new Date().toISOString()});localStorage.setItem(STORE,JSON.stringify(m));stats();add(q+"\n"+a.trim(),"user");add("Danke! Ich habe deine Antwort gespeichert. Ich kann sie ohne unabhängige Quelle nicht sicher überprüfen.","bot","LERNNOTIZ")}};
-$("#export").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(mem(),null,2)],{type:"application/json"}));a.href=u;a.download="ai-pro-memory.json";a.click();URL.revokeObjectURL(u);log("Gedächtnis exportiert")};init();
+$("#export").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(mem(),null,2)],{type:"application/json"}));a.href=u;a.download="ai-pro-memory.json";a.click();URL.revokeObjectURL(u);log("Gedächtnis exportiert")};
+const brainWorker = new Worker("./worker.js");
+let brainRequest = 0;
+const brainPending = new Map();
+function brainSend(type, payload = {}) {
+  return new Promise((resolve, reject) => {
+    const id = ++brainRequest;
+    brainPending.set(id, { resolve, reject });
+    brainWorker.postMessage({ id, type, ...payload });
+  });
+}
+brainWorker.onmessage = event => {
+  const msg = event.data || {};
+  if (msg.type === "progress") { $("#status").textContent = "● LERNT"; return; }
+  if (msg.type === "auto-cycle") {
+    $("#status").textContent = "● AUTO-TRAINING";
+    $("#trained").textContent = msg.cycles + " Zyklen";
+    $("#weights").textContent = msg.trainingSteps.toLocaleString("de-DE") + " Schritte";
+    $("#knowledge").textContent = msg.examples;
+    log("Neue Frage trainiert · " + msg.question.slice(0, 65) + " · Genauigkeit " + Math.round(msg.accuracy * 100) + "%");
+    return;
+  }
+  if (msg.type === "auto-error") { log("Auto-Lernen: " + msg.error); return; }
+  if (msg.type === "result" || msg.type === "error") {
+    const p = brainPending.get(msg.id);
+    if (!p) return;
+    brainPending.delete(msg.id);
+    if (msg.type === "error") p.reject(new Error(msg.error));
+    else p.resolve(msg.result);
+  }
+};
+brainWorker.onerror = e => {
+  $("#status").textContent = "● WORKER-FEHLER";
+  log("Worker-Fehler: " + (e.message || "Unbekannt"));
+};
+brainSend("init").then(s => {
+  $("#status").textContent = "● SYSTEM ONLINE";
+  $("#trained").textContent = s.cycles + " Zyklen";
+  $("#weights").textContent = s.trainingSteps.toLocaleString("de-DE") + " Schritte";
+  $("#knowledge").textContent = s.examples;
+  log("Neural Worker aktiv · automatische neue Frage alle 6 Sekunden");
+}).catch(e => { $("#status").textContent = "● WORKER-FEHLER"; log(e.message); });
+$("#form").onsubmit = async e => {
+  e.preventDefault();
+  const question = $("#message").value.trim();
+  if (!question) return;
+  $("#message").value = "";
+  add(question, "user");
+  try {
+    const r = await brainSend("chat", { text: question });
+    add(r.answer, "bot", (r.source || "NEURAL CORE").toUpperCase() + " · " + Math.round((r.confidence || 0) * 100) + "%");
+  } catch (error) { add("Der Lern-Worker ist gerade nicht erreichbar: " + error.message, "bot", "SYSTEM"); }
+};
+$("#teach").onclick = async () => {
+  const q = prompt("Welche Frage soll AI PRO lernen?");
+  if (!q || !q.trim()) return;
+  const a = prompt("Welche Antwort ist richtig?");
+  if (!a || !a.trim()) return;
+  try {
+    const r = await brainSend("teach", { question: q.trim(), answer: a.trim() });
+    $("#knowledge").textContent = r.knowledgeCount;
+    add("Neue Frage: " + q.trim(), "user");
+    add("Gespeichert. Ich nehme das Beispiel in meinen nächsten Trainingslauf auf.", "bot", "WISSEN GESPEICHERT");
+    log("Nutzerwissen gespeichert");
+  } catch (error) { log("Speichern fehlgeschlagen: " + error.message); }
+};
+
+init();
 </script></body></html>
