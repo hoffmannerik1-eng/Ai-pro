@@ -207,6 +207,19 @@ export default {
         await logEvent(env.DB, "feedback", correction ? "Korrektur gespeichert" : "Bewertung gespeichert");
         return json({ ok: true, message: "Feedback gespeichert. Danke!" });
       }
+      if (url.pathname === "/api/question" && request.method === "GET") {
+        const question = QUESTIONS[Math.floor(Math.random() * QUESTIONS.length)];
+        return json({ question: question.q, topic: question.tags });
+      }
+      if (url.pathname === "/api/teach" && request.method === "POST") {
+        const body = await request.json();
+        const question = String(body.question || "").trim().slice(0, 500);
+        const answer = String(body.answer || "").trim().slice(0, 2000);
+        if (!question || !answer) return json({ error: "Frage und Antwort werden benötigt." }, 400);
+        await remember(env.DB, question, answer, "user-teaching");
+        await logEvent(env.DB, "new-knowledge", "Neues Wissen vom Nutzer gespeichert");
+        return json({ ok: true, message: "Danke! Ich habe deine Erklärung in meinem Gedächtnis gespeichert." });
+      }
       if (url.pathname === "/api/learn" && request.method === "POST") {
         const result = await learningCycle(env, "manual");
         return json({ ok: true, result });
