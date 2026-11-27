@@ -9,7 +9,7 @@ const DB_VERSION = 2;
 const STORE = "state";
 
 // Tuned, conservative defaults. Training is intentionally bounded so it stays responsive.
-const DEFAULTS = Object.freeze({
+const DEFAULTS = {
   inputSize: 384,
   hiddenSize: 48,
   learningRate: 0.025,
@@ -24,7 +24,7 @@ const DEFAULTS = Object.freeze({
   confidenceThreshold: 0.42,
   maxExamplesPerCycle: 160,
   maxAnswerLength: 900
-});
+};
 
 const SEED = [
   ["greeting", ["hallo", "hi", "hey", "guten morgen", "guten tag", "servus"], ["Hallo! Ich bin AI PRO. Was möchtest du wissen?"]],
@@ -45,6 +45,26 @@ let autoLoopStarted = false;
 
 function emit(type, data = {}) {
   self.postMessage({ type, ...data });
+}
+
+
+function updateParameters(input = {}) {
+  const ranges = {
+    learningRate:[0.0001,0.2], minLearningRate:[0.00001,0.05],
+    momentum:[0,0.99], l2:[0,0.02], gradientClip:[0.1,10],
+    maxEpochsPerCycle:[1,60], patience:[1,20],
+    validationRatio:[0.05,0.5], confidenceThreshold:[0.1,0.95],
+    maxExamplesPerCycle:[2,1000], maxAnswerLength:[100,4000]
+  };
+  for (const [key,range] of Object.entries(ranges)) {
+    if (!(key in input)) continue;
+    const value=Number(input[key]);
+    if (!Number.isFinite(value)) continue;
+    const bounded=Math.max(range[0],Math.min(range[1],value));
+    DEFAULTS[key]=["maxEpochsPerCycle","patience","maxExamplesPerCycle","maxAnswerLength"].includes(key)?Math.round(bounded):bounded;
+  }
+  if (DEFAULTS.minLearningRate>DEFAULTS.learningRate) DEFAULTS.minLearningRate=DEFAULTS.learningRate;
+  return {...DEFAULTS,architectureLocked:true,note:"Input- und Hidden-Größe benötigen einen Modell-Neuaufbau."};
 }
 
 function tokenize(text) {
@@ -374,7 +394,9 @@ async function handle(message) {
     case "status":
       if (type === "init" && state.trainingSteps === 0 && await importGitHubModel()) await saveState();
       startAutoLoop();
-      return { ready: true, name: "AI PRO", mode: "local-browser", cloudflare: false, autoIntervalMs: 6000, knowledgeCount: state.knowledge.length, examples: state.examples.length, cycles: state.cycles, trainingSteps: state.trainingSteps, tests: state.tests, parameters: DEFAULTS, updatedAt: state.updatedAt };
+      return { ready: true, name: "AI PRO", mode: "local-browser", cloudflare: false, autoIntervalMs: 6000, knowledgeCount: state.knowledge.length, examples: state.examples.length, cycles: state.cycles, trainingSteps: state.trainingSteps, tests: state.tests, parameters: { ...DEFAULTS, architectureLocked: true }, updatedAt: state.updatedAt };
+    case "parameters":
+      return updateParameters(message.parameters || {});
     case "chat":
       return answer(message.text);
     case "teach": {
