@@ -5,7 +5,7 @@
 "use strict";
 
 const DB_NAME = "ai-pro-brain";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const STORE = "state";
 
 // Tuned, conservative defaults. Training is intentionally bounded so it stays responsive.
@@ -27,11 +27,16 @@ const DEFAULTS = Object.freeze({
 });
 
 const SEED = [
-  ["greeting", ["hallo", "hi", "hey", "guten morgen", "guten tag"], ["Hallo! Was möchtest du wissen?"]],
-  ["identity", ["wer bist du", "was bist du", "wie heißt du"], ["Ich bin AI PRO. Ich lerne aus Beispielen und Wissen, das mir beigebracht wird."]],
-  ["thanks", ["danke", "vielen dank", "dankeschön"], ["Gern geschehen!"]],
-  ["help", ["hilfe", "was kannst du", "was kannst du machen"], ["Du kannst mir Fragen stellen oder mir Wissen beibringen. Ich speichere es lokal in diesem Browser."]],
-  ["farewell", ["tschüss", "auf wiedersehen", "bis später"], ["Bis später!"]]
+  ["greeting", ["hallo", "hi", "hey", "guten morgen", "guten tag", "servus"], ["Hallo! Ich bin AI PRO. Was möchtest du wissen?"]],
+  ["identity", ["wer bist du", "was bist du", "wie heißt du", "was ist dein name"], ["Ich bin AI PRO, ein eigenes experimentelles KI-System mit einem kleinen neuronalen Netz."]],
+  ["capabilities", ["was kannst du", "was kannst du machen", "welche funktionen hast du"], ["Ich kann gelernte Themen erkennen, gespeichertes Wissen durchsuchen und aus Korrekturen neue Beispiele lernen."]],
+  ["robot", ["was ist ein roboter", "erkläre roboter", "wie funktioniert ein roboter"], ["Ein Roboter ist eine programmierbare Maschine, die Sensoren und Aktoren nutzen kann, um Aufgaben auszuführen."]],
+  ["ai", ["was ist künstliche intelligenz", "erkläre ki", "was bedeutet künstliche intelligenz"], ["Künstliche Intelligenz bezeichnet Computersysteme, die Aufgaben lösen, für die normalerweise menschliche Fähigkeiten nötig sind."]],
+  ["github", ["was ist github", "wofür braucht man github", "was kann github"], ["GitHub ist eine Plattform, auf der Code gespeichert, gemeinsam entwickelt und automatisiert getestet werden kann."]],
+  ["neural", ["was ist ein neuronales netz", "wie funktioniert ein neuronales netz", "erkläre neuronale netze"], ["Ein neuronales Netz ist ein lernbares mathematisches Modell aus verbundenen Einheiten."]],
+  ["learning", ["wie lernst du", "wie trainierst du", "wie wirst du besser"], ["Mein kleines Netz wird mit Beispielen trainiert. Zusätzlich kann ich Wissen speichern und aus Korrekturen lernen."]],
+  ["thanks", ["danke", "vielen dank", "dankeschön"], ["Gern! Deine Rückmeldung hilft mir beim Lernen."]],
+  ["bye", ["tschüss", "auf wiedersehen", "bis später"], ["Bis bald! Dein lokales Gedächtnis bleibt in diesem Browser gespeichert."]]
 ];
 
 let state = null;
@@ -91,7 +96,7 @@ function freshState() {
     for (const prompt of prompts) examples.push({ input: prompt, label, answer: answers[0], source: "seed", weight: 1 });
   }
   return {
-    version: 1, net, examples, knowledge: [], cycles: 0, trainingSteps: 0,
+    version: 2, net, examples, knowledge: [], cycles: 0, trainingSteps: 0,
     tests: { passed: 0, total: 0, accuracy: 0 }, updatedAt: Date.now()
   };
 }
@@ -108,6 +113,29 @@ function openDB() {
   });
 }
 
+
+async function importGitHubModel() {
+  try {
+    const response = await fetch("./model.json?updated=" + Date.now());
+    if (!response.ok) return false;
+    const model = await response.json();
+    if (model.input !== DEFAULTS.inputSize || model.hidden !== DEFAULTS.hiddenSize ||
+        !Array.isArray(model.labels) || model.labels.length !== SEED.length ||
+        !SEED.every((entry, i) => entry[0] === model.labels[i]) ||
+        !Array.isArray(model.w1) || model.w1.length !== DEFAULTS.hiddenSize ||
+        !Array.isArray(model.w2) || model.w2.length !== model.labels.length) return false;
+    state.net = {
+      inputSize: model.input, hiddenSize: model.hidden, labels: model.labels,
+      w1: model.w1, b1: model.b1, w2: model.w2, b2: model.b2,
+      v1: Array.from({length: model.hidden}, () => Array(model.input).fill(0)),
+      vb1: Array(model.hidden).fill(0),
+      v2: Array.from({length: model.labels.length}, () => Array(model.hidden).fill(0)),
+      vb2: Array(model.labels.length).fill(0)
+    };
+    return true;
+  } catch { return false; }
+}
+
 async function loadState() {
   const db = await openDB();
   const value = await new Promise((resolve, reject) => {
@@ -117,8 +145,16 @@ async function loadState() {
     req.onerror = () => reject(req.error);
   });
   db.close();
-  state = value && value.version === 1 ? value : freshState();
-  if (!value) await saveState();
+  state = value && value.version === 2 ? value : freshState();
+  if (!value || value.version !== 2) {
+    if (value && Array.isArray(value.knowledge)) state.knowledge = value.knowledge;
+    if (value && Array.isArray(value.examples)) {
+      const known = new Set(state.examples.map(e => e.input.toLowerCase()));
+      for (const ex of value.examples) if (ex.source === "user" && !known.has(String(ex.input).toLowerCase())) state.examples.push(ex);
+    }
+    await importGitHubModel();
+    await saveState();
+  }
   return state;
 }
 
