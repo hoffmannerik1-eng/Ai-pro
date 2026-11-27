@@ -1,0 +1,11 @@
+name = "ai-pro"
+main = "worker.js"
+compatibility_date = "2026-11-28"
+
+[triggers]
+crons = ["0 */6 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ai-pro-memory"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
