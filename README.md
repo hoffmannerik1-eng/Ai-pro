@@ -1,47 +1,27 @@
-# AI PRO
+# AI PRO — GitHub-only neural learning project
 
-AI PRO is an experimental, self-hosted learning system built with a Cloudflare Worker and D1. It does **not** call Qwen, Gemini, OpenAI, or another hosted language model.
+AI PRO is an experimental learning prototype. It uses **GitHub only**: no Cloudflare, no hosted LLM, and no external AI API.
 
-## What is included
+## Architecture
+- **GitHub Pages** hosts the chat interface.
+- **Browser neural core** loads the small trained model from `model.json`.
+- **Local memory** stores facts and personal notes in the browser's localStorage. Use the export button to back it up.
+- **GitHub Actions** runs `train.mjs` every six hours and commits the updated model and training report.
 
-- A small neural classifier (256 hashed input features, 32 hidden units, softmax output).
-- Persistent knowledge, examples, feedback, conversation metadata, and learning-cycle logs in D1.
-- A Worker API for chat, feedback, status, history, and manual learning.
-- A scheduled Worker event every six hours (`0 */6 * * *`).
-- A dark dashboard in `index.html`.
+## Enable GitHub Pages
+Open repository **Settings → Pages** and choose **GitHub Actions** under Build and deployment. The `Publish AI PRO dashboard` workflow publishes `index.html`.
 
-## Important limitation
+## Automatic training
+The `AI PRO automatic neural training` workflow runs every six hours (UTC), when training data changes, or manually from **Actions → AI PRO automatic neural training → Run workflow**. GitHub scheduled workflows are best-effort and can be delayed; they are not a guaranteed clock.
 
-This is an honest first prototype, not a ChatGPT-scale language model. The neural network learns to classify short messages into a small set of intents. Answers are composed from starter knowledge and confirmed stored facts. It cannot yet freely reason or understand arbitrary language. The scheduled cycle trains on stored examples and runs simple self-tests; it does not magically create new model architecture or human-level intelligence.
+## What this AI can and cannot do
+The model is a small neural intent classifier (256 hashed input features, 32 hidden units). It can classify short messages into a limited set of intents. The interface can retrieve locally taught question/answer pairs. It is **not** a general-purpose language model and cannot independently reason or generate broad factual answers like ChatGPT. Training accuracy is measured on the same small training set, so it is not an independent benchmark.
 
-## Deploy
+Personal browser memory is not automatically uploaded to GitHub or shared between devices. The scheduled GitHub runner cannot read local browser storage. To add shared training examples, edit `training-data.json` in the repository.
 
-1. Create a Cloudflare D1 database named `ai-pro-memory`.
-2. Run `schema.sql` against that database.
-3. Copy the database ID into `wrangler.toml`, replacing `REPLACE_WITH_YOUR_D1_DATABASE_ID`.
-4. Install Wrangler and authenticate with Cloudflare.
-5. From this folder run:
-   ```bash
-   npx wrangler deploy
-   ```
-6. Open the dashboard and enter the deployed Worker URL, for example `https://ai-pro.<your-subdomain>.workers.dev`.
-
-The Worker needs its D1 binding named `DB`. The cron trigger is configured in `wrangler.toml`; Cloudflare runs it every six hours after deployment. Cron timing is UTC.
-
-## Local database setup
-
-```bash
-npx wrangler d1 execute ai-pro-memory --remote --file=./schema.sql
-```
-
-## API
-
-- `GET /api/status`
-- `GET /api/history`
-- `POST /api/chat` with `{"message":"Hallo" }`
-- `POST /api/feedback` with `{"message":"...","correction":"...","intent":"robot"}`
-- `POST /api/learn`
-
-## Security notes
-
-This initial prototype is intended for personal testing. Before exposing it publicly, add authentication, per-user rate limits, abuse protection, and stricter CORS rules. Do not store passwords or secrets in the browser or repository.
+## Files
+- `index.html`: dashboard and browser runtime.
+- `training-data.json`: curated examples for the shared model.
+- `train.mjs`: pure JavaScript training script using Node built-ins.
+- `model.json`: trained model loaded by the dashboard.
+- `training-report.json`: latest training run report.
