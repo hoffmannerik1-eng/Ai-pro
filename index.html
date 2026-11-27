@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b0a">
+<title>AI PRO — Neural Learning System</title>
+<style>
+:root{color-scheme:dark;--bg:#070b0a;--panel:#0d1411;--panel2:#101b16;--line:#1d3026;--green:#48ff9b;--muted:#8ca398;--white:#edf8f1;--red:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#163b29 0,transparent 42%),var(--bg);color:var(--white);font:15px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{height:76px;border-bottom:1px solid #1b2c23;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,70px);background:#070b0ad9;backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:2px}.mark{width:35px;height:35px;border:1px solid #3bff91;border-radius:11px;display:grid;place-items:center;color:var(--green);box-shadow:0 0 22px #36ff8b25;font-size:19px}
+.brand small{display:block;color:#779184;font-size:9px;letter-spacing:3px;font-weight:600;margin-top:3px}
+.status{font-size:11px;letter-spacing:1px;color:var(--green);display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+main{max-width:1200px;margin:0 auto;padding:34px 22px 50px}.hero{text-align:center;padding:24px 0 26px}.eyebrow{font-size:10px;letter-spacing:4px;color:var(--green);font-weight:700}.hero h1{font-size:clamp(34px,6vw,62px);letter-spacing:-2px;margin:13px 0 8px}.hero h1 span{color:var(--green);text-shadow:0 0 32px #42ff9633}.hero p{color:var(--muted);margin:0;font-size:14px}
+.orb-wrap{height:155px;display:grid;place-items:center;position:relative}.orb{width:112px;height:112px;border-radius:50%;border:1px solid #4dffa0;position:relative;background:radial-gradient(circle at 35% 30%,#72ffc1 0,#159b5c 12%,#092c1c 42%,#07100c 72%);box-shadow:0 0 24px #31ff8c35, inset 0 0 25px #49ff9a3c;animation:pulse 4s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:-12px;border:1px solid #37ff8b35;border-radius:50%;transform:rotateX(68deg)}.orb:after{inset:-22px;transform:rotateY(68deg);border-color:#37ff8b20}@keyframes pulse{50%{box-shadow:0 0 42px #31ff8c60,inset 0 0 34px #49ff9a70;transform:scale(1.035)}}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);gap:18px}.panel{background:linear-gradient(145deg,#101914,#0a100d);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 16px 50px #0003}.panel-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panel-head strong{font-size:12px;letter-spacing:1.6px}.panel-head span{font-size:10px;color:var(--muted)}
+.chat{height:410px;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:14px}.msg{max-width:85%;padding:13px 15px;border-radius:13px;line-height:1.55;font-size:13px;white-space:pre-wrap}.bot{align-self:flex-start;background:#13241a;border:1px solid #234331}.user{align-self:flex-end;background:#123d29;border:1px solid #28794c}.meta{font-size:9px;color:#8fb19d;margin-top:7px;letter-spacing:.6px}
+.composer{padding:14px;border-top:1px solid var(--line);display:flex;gap:9px}.composer input{flex:1;min-width:0;background:#080e0b;border:1px solid #294333;border-radius:11px;padding:14px;color:white;outline:none}.composer input:focus{border-color:var(--green)}button{border:1px solid #36d982;background:#1a5838;color:white;border-radius:10px;padding:0 17px;font-weight:700;cursor:pointer}button:hover{background:#237448}button:disabled{opacity:.5;cursor:wait}
+.side{display:flex;flex-direction:column;gap:14px}.metric{padding:17px 18px}.metric label{font-size:9px;letter-spacing:1.8px;color:var(--muted)}.metric strong{display:block;font-size:27px;margin-top:7px;color:var(--green);font-weight:650}.metric small{font-size:10px;color:#728b7d}
+.actions{padding:16px;display:grid;gap:9px}.actions button{height:43px;text-align:left;background:#101c15;border-color:#294333}.actions button:hover{border-color:var(--green)}.actions .primary{background:#174d30;border-color:#36d982}
+.events{padding:14px 17px}.event{padding:10px 0;border-bottom:1px solid #1b2c23;font-size:11px;color:#a6b8ad}.event:last-child{border:0}.event time{display:block;color:#6d8b79;font-size:9px;margin-top:4px}
+footer{text-align:center;color:#5e7668;font-size:10px;padding:22px 0 0;letter-spacing:.6px}.notice{font-size:10px;color:#799184;line-height:1.5;padding:0 18px 17px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side .panel:last-child{grid-column:1/-1}.chat{height:390px}}@media(max-width:480px){header{height:64px}.status{font-size:9px}.side{grid-template-columns:1fr 1fr}.hero{padding-top:12px}.orb-wrap{height:130px}.orb{width:94px;height:94px}.composer{padding:10px}.composer button{padding:0 12px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">✳</div><div>AI PRO<small>NEURAL LEARNING SYSTEM</small></div></div><div class="status"><i class="dot"></i><span id="live">VERBINDE...</span></div></header>
+<main>
+<section class="hero"><div class="eyebrow">AUTONOMOUS LEARNING CORE</div><h1>Dein eigenes <span>KI-System.</span></h1><p>Ein lernender Kern. Ein dauerhaftes Gedächtnis. Ein neuer Lernzyklus alle sechs Stunden.</p><div class="orb-wrap"><div class="orb"></div></div></section>
+<div class="grid">
+<section class="panel"><div class="panel-head"><strong>AI PRO / CHAT</strong><span>NEURAL CORE V1</span></div><div class="chat" id="chat"><div class="msg bot">System bereit. Ich bin AI PRO. Stell mir eine Frage oder bring mir etwas Neues bei.<div class="meta">SYSTEM INITIALISIERT</div></div></div><form class="composer" id="form"><input id="input" autocomplete="off" placeholder="Schreibe eine Nachricht an AI PRO..." maxlength="2000"><button id="send">Senden ↗</button></form></section>
+<aside class="side">
+<div class="panel metric"><label>GESPEICHERTES WISSEN</label><strong id="knowledge">—</strong><small>Einträge im Langzeitgedächtnis</small></div>
+<div class="panel metric"><label>TRAININGSSCHRITTE</label><strong id="trained">—</strong><small>Updates des neuronalen Netzes</small></div>
+<div class="panel metric"><label>LERNZYKLEN</label><strong id="cycles">—</strong><small>Automatisch alle 6 Stunden</small></div>
+<div class="panel"><div class="panel-head"><strong>SYSTEMKONTROLLE</strong><span>WORKER</span></div><div class="actions"><button class="primary" id="learn">⟳ Lernzyklus jetzt starten</button><button id="refresh">↻ Status aktualisieren</button></div><div class="notice">Der Worker läuft in der Cloud. Automatische Zyklen benötigen eine eingerichtete Cloudflare-D1-Datenbank und einen deployten Worker.</div></div>
+<div class="panel"><div class="panel-head"><strong>LETZTE SYSTEMEREIGNISSE</strong><span>LOG</span></div><div class="events" id="events"><div class="event">Warte auf Worker-Verbindung…</div></div></div>
+</aside>
+</div>
+<footer>AI PRO · EXPERIMENTELLES EIGENES LERNSYSTEM · KEINE EXTERNE KI-API</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);let endpoint=localStorage.getItem("aipro_endpoint")||"";
+function api(path,options={}){if(!endpoint)throw new Error("Worker-Adresse fehlt. Trage deine Worker-URL in den Einstellungen ein.");return fetch(endpoint.replace(/\/$/,"")+path,{...options,headers:{"content-type":"application/json",...(options.headers||{})}}).then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.detail||d.error||"Worker-Fehler");return d})}
+function add(text,who,meta=""){const el=document.createElement("div");el.className="msg "+who;el.textContent=text;if(meta){const m=document.createElement("div");m.className="meta";m.textContent=meta;el.append(m)}$("#chat").append(el);$("#chat").scrollTop=$("#chat").scrollHeight}
+async function status(){try{const s=await api("/api/status");$("#live").textContent="ONLINE";$("#knowledge").textContent=s.knowledge;$("#trained").textContent=s.trained;$("#cycles").textContent=s.cycles;const h=await api("/api/history");$("#events").replaceChildren();(h.events||[]).forEach(e=>{const d=document.createElement("div");d.className="event";d.textContent=e.type+" · "+e.detail;const t=document.createElement("time");t.textContent=new Date(e.created_at).toLocaleString("de-DE");d.append(t);$("#events").append(d)});if(!h.events?.length)$("#events").textContent="Noch keine Ereignisse."}catch(e){$("#live").textContent="NICHT VERBUNDEN";$("#knowledge").textContent="—";$("#trained").textContent="—";$("#cycles").textContent="—"}}
+$("#form").addEventListener("submit",async e=>{e.preventDefault();const message=$("#input").value.trim();if(!message)return;$("#input").value="";add(message,"user");$("#send").disabled=true;try{const r=await api("/api/chat",{method:"POST",body:JSON.stringify({message})});add(r.answer,"bot",r.intent.toUpperCase()+" · SICHERHEIT "+Math.round(r.confidence*100)+"%");}catch(err){add(err.message,"bot","VERBINDUNGS-HINWEIS")}finally{$("#send").disabled=false;$("#input").focus();status()}});
+$("#learn").onclick=async()=>{const b=$("#learn");b.disabled=true;b.textContent="⟳ LERNT...";try{const r=await api("/api/learn",{method:"POST",body:"{}"});add("Lernzyklus abgeschlossen. "+r.result.trainedExamples+" Beispiele trainiert; Selbsttests: "+r.result.selfTestsPassed+"/"+r.result.selfTests,"bot","LEARNING CORE");await status()}catch(e){add(e.message,"bot","WORKER-HINWEIS")}finally{b.disabled=false;b.textContent="⟳ Lernzyklus jetzt starten"}};
+$("#refresh").onclick=status;
+if(!endpoint){const saved=prompt("Bitte Worker-URL eingeben (z. B. https://ai-pro.DEIN-NAME.workers.dev):");if(saved){endpoint=saved.trim();localStorage.setItem("aipro_endpoint",endpoint)}}status();
+</script>
+</body></html>
