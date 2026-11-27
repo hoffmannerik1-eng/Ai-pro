@@ -1,18 +1,84 @@
 import fs from "node:fs";
-const data = JSON.parse(fs.readFileSync("training-data.json","utf8"));
-const input=256, hidden=32, labels=[...new Set(data.map(x=>x.intent))];
-let seed=20261128;
-function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
-const matrix=(r,c)=>Array.from({length:r},()=>Array.from({length:c},()=>((random()*2)-1)*.08));
-const model={version:1,input,hidden,labels,w1:matrix(hidden,input),b1:Array(hidden).fill(0),w2:matrix(labels.length,hidden),b2:Array(labels.length).fill(0),trained:0,trainedAt:new Date().toISOString()};
-const tokens=s=>(String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").match(/[a-z0-9äöüß]+/g)||[]).filter(w=>w.length>1);
-function hash(w){let h=2166136261;for(let i=0;i<w.length;i++)h=Math.imul(h^w.charCodeAt(i),16777619);return(h>>>0)%input}
-function vec(s){const x=Array(input).fill(0);for(const w of tokens(s))x[hash(w)]++;const n=Math.hypot(...x)||1;return x.map(v=>v/n)}
-function fwd(x){const h=model.w1.map((r,i)=>Math.tanh(r.reduce((a,w,j)=>a+w*x[j],model.b1[i])));const z=model.w2.map((r,i)=>r.reduce((a,w,j)=>a+w*h[j],model.b2[i]));const mx=Math.max(...z),e=z.map(v=>Math.exp(v-mx)),sum=e.reduce((a,b)=>a+b,0);return{h,p:e.map(v=>v/sum)}}
-function train(item){const x=vec(item.text),target=labels.indexOf(item.intent);if(target<0)return;const {h,p}=fwd(x),d=p.map((v,i)=>v-(i===target?1:0));const dh=model.b1.map((_,j)=>{let v=0;for(let k=0;k<d.length;k++)v+=d[k]*model.w2[k][j];return v*(1-h[j]*h[j])});for(let k=0;k<d.length;k++){for(let j=0;j<hidden;j++)model.w2[k][j]-=.035*d[k]*h[j];model.b2[k]-=.035*d[k]}for(let j=0;j<hidden;j++){for(let k=0;k<input;k++)model.w1[j][k]-=.035*dh[j]*x[k];model.b1[j]-=.035*dh[j]}model.trained++}
-for(let epoch=0;epoch<80;epoch++)for(const item of data)train(item);
-let correct=0;for(const item of data){const p=fwd(vec(item.text)).p,guess=labels[p.indexOf(Math.max(...p))];if(guess===item.intent)correct++}
-fs.writeFileSync("model.json",JSON.stringify(model));
-const report={trainedAt:model.trainedAt,examples:model.trained,accuracyOnTrainingData:Number((correct/data.length).toFixed(3)),note:"Training-set score only; not an independent benchmark.",model:"AI PRO small neural intent classifier v1"};
-fs.writeFileSync("training-report.json",JSON.stringify(report,null,2)+"\n");
-console.log(JSON.stringify(report));
+
+const DATA_PATH = "training-data.json";
+const MODEL_PATH = "model.json";
+const REPORT_PATH = "training-report.json";
+const baseData = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
+if (!Array.isArray(baseData) || baseData.length < 2) throw new Error("Zu wenige Trainingsbeispiele.");
+
+const INPUT = 256, HIDDEN = 32, EPOCHS = 90, LEARNING_RATE = 0.018, L2 = 0.00008;
+let seed = Number(process.env.GITHUB_RUN_NUMBER || 20261128) + 20261128;
+function random() { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; }
+function shuffle(items) {
+  const a = items.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const templates = [
+  q => "Kannst du mir erklären: " + q,
+  q => "Ich möchte wissen: " + q,
+  q => "Bitte beantworte diese Frage: " + q,
+  q => "Erzähl mir etwas zu diesem Thema: " + q,
+  q => "Was sollte ich darüber wissen: " + q
+];
+const expanded = [];
+for (const item of baseData) {
+  if (!item.text || !item.intent) continue;
+  expanded.push({ ...item, source: "base" });
+  for (const make of templates) expanded.push({ text: make(item.text), intent: item.intent, source: "generated" });
+}
+const labels = [...new Set(expanded.map(x => x.intent))].sort();
+const tokens = s => (String(s).toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").match(/[a-z0-9äöüß]+/g) || []).filter(w => w.length > 1);
+function hash(w) { let h = 2166136261; for (let i = 0; i < w.length; i++) h = Math.imul(h ^ w.charCodeAt(i), 16777619); return (h >>> 0) % INPUT; }
+function vec(s) {
+  const x = Array(INPUT).fill(0), ws = tokens(s);
+  for (let i = 0; i < ws.length; i++) { x[hash(ws[i])] += 1; if (i + 1 < ws.length) x[hash(ws[i] + "_" + ws[i + 1])] += 0.35; }
+  const n = Math.hypot(...x) || 1; return x.map(v => v / n);
+}
+function matrix(r, c, scale = 0.06) { return Array.from({ length: r }, () => Array.from({ length: c }, () => (random() * 2 - 1) * scale)); }
+let model = null;
+try { model = JSON.parse(fs.readFileSync(MODEL_PATH, "utf8")); } catch {}
+const compatible = model && model.input === INPUT && model.hidden === HIDDEN && Array.isArray(model.labels) &&
+  model.labels.length === labels.length && labels.every((x, i) => model.labels[i] === x) &&
+  model.w1?.length === HIDDEN && model.w2?.length === labels.length;
+if (!compatible) model = { version: 2, input: INPUT, hidden: HIDDEN, labels, w1: matrix(HIDDEN, INPUT), b1: Array(HIDDEN).fill(0), w2: matrix(labels.length, HIDDEN), b2: Array(labels.length).fill(0), trained: 0 };
+function forward(x) {
+  const h = model.w1.map((row, i) => Math.tanh(row.reduce((sum, w, j) => sum + w * x[j], model.b1[i])));
+  const z = model.w2.map((row, i) => row.reduce((sum, w, j) => sum + w * h[j], model.b2[i]));
+  const mx = Math.max(...z), ex = z.map(v => Math.exp(Math.max(-30, v - mx))), total = ex.reduce((a, b) => a + b, 0);
+  return { h, p: ex.map(v => v / total) };
+}
+function train(item) {
+  const x = vec(item.text), target = labels.indexOf(item.intent), { h, p } = forward(x);
+  const d = p.map((v, i) => v - (i === target ? 1 : 0)), dh = Array(HIDDEN).fill(0);
+  for (let j = 0; j < HIDDEN; j++) { let back = 0; for (let k = 0; k < d.length; k++) back += d[k] * model.w2[k][j]; dh[j] = back * (1 - h[j] * h[j]); }
+  for (let k = 0; k < d.length; k++) { for (let j = 0; j < HIDDEN; j++) model.w2[k][j] -= LEARNING_RATE * (d[k] * h[j] + L2 * model.w2[k][j]); model.b2[k] -= LEARNING_RATE * d[k]; }
+  for (let j = 0; j < HIDDEN; j++) { for (let k = 0; k < INPUT; k++) model.w1[j][k] -= LEARNING_RATE * (dh[j] * x[k] + L2 * model.w1[j][k]); model.b1[j] -= LEARNING_RATE * dh[j]; }
+  model.trained++;
+}
+function evaluate(items) {
+  let correct = 0;
+  for (const item of items) { const p = forward(vec(item.text)).p; if (labels[p.indexOf(Math.max(...p))] === item.intent) correct++; }
+  return items.length ? correct / items.length : 0;
+}
+const validation = [], trainSet = [];
+for (const intent of labels) {
+  const group = expanded.filter(x => x.intent === intent), originals = group.filter(x => x.source === "base");
+  const held = originals.length > 1 ? originals[originals.length - 1] : group[group.length - 1];
+  validation.push(held);
+  for (const item of group) if (item !== held) trainSet.push(item);
+}
+const before = evaluate(validation);
+for (let epoch = 0; epoch < EPOCHS; epoch++) for (const item of shuffle(trainSet)) train(item);
+const after = evaluate(validation);
+model.version = 2; model.trainedAt = new Date().toISOString(); model.lastRunExamples = trainSet.length; model.lastRunEpochs = EPOCHS;
+fs.writeFileSync(MODEL_PATH, JSON.stringify(model));
+const report = {
+  trainedAt: model.trainedAt, baseQuestions: baseData.length, generatedQuestionVariants: expanded.length - baseData.length,
+  trainingExamples: trainSet.length, validationExamples: validation.length,
+  validationAccuracyBefore: Number(before.toFixed(3)), validationAccuracyAfter: Number(after.toFixed(3)),
+  totalTrainingSteps: model.trained, model: "AI PRO incremental neural intent classifier v2",
+  note: "Varianten werden aus vorhandenen Beispielen gebildet. Keine neuen Fakten werden erfunden."
+};
+fs.writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2) + "\\n");
+console.log(JSON.stringify(report, null, 2));
