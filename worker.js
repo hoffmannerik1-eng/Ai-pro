@@ -372,6 +372,7 @@ async function handle(message) {
   switch (type) {
     case "init":
     case "status":
+      if (type === "init" && state.trainingSteps === 0 && await importGitHubModel()) await saveState();
       startAutoLoop();
       return { ready: true, name: "AI PRO", mode: "local-browser", cloudflare: false, autoIntervalMs: 6000, knowledgeCount: state.knowledge.length, examples: state.examples.length, cycles: state.cycles, trainingSteps: state.trainingSteps, tests: state.tests, parameters: DEFAULTS, updatedAt: state.updatedAt };
     case "chat":
