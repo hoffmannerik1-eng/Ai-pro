@@ -1,12 +1,12 @@
 {
-  "trainedAt": "2026-11-27T23:40:34.106Z",
+  "trainedAt": "2026-11-27T23:41:04.449Z",
   "baseQuestions": 29,
   "generatedQuestionVariants": 145,
   "trainingExamples": 164,
   "validationExamples": 10,
-  "validationAccuracyBefore": 0,
+  "validationAccuracyBefore": 0.9,
   "validationAccuracyAfter": 1,
-  "totalTrainingSteps": 14760,
+  "totalTrainingSteps": 29520,
   "model": "AI PRO incremental neural intent classifier v2",
   "note": "Varianten werden aus vorhandenen Beispielen gebildet. Keine neuen Fakten werden erfunden."
-}\n
+}
