@@ -92,6 +92,27 @@ jobs:
             }
             console.log("Answer engine tests passed.");
           '
+      - name: Test memory matching precision
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const source = fs.readFileSync("worker.js", "utf8");
+            const start = source.indexOf("const MATCH_STOPWORDS = new Set([");
+            const end = source.indexOf("function answer(", start);
+            if (start < 0 || end < 0) throw new Error("Memory matching functions are missing.");
+            const tokenize = text => String(text || "").toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9äöüß ]/gi, " ").split(/\\s+/).filter(w => w.length > 1);
+            const state = { knowledge: [
+              { question: "Was ist Photosynthese?", answer: "Pflanzen nutzen Lichtenergie." },
+              { question: "Wie funktioniert ein Roboter?", answer: "Sensoren und Aktoren arbeiten zusammen." }
+            ] };
+            const DEFAULTS = { knowledgeMatchThreshold: 0.22 };
+            const api = new Function("tokenize","state","DEFAULTS",source.slice(start,end)+"; return { similarity, findKnowledge };")(tokenize,state,DEFAULTS);
+            const relevant = api.findKnowledge("Wie funktioniert die Photosynthese?");
+            const unrelated = api.findKnowledge("Wie hoch ist der Eiffelturm?");
+            if (!relevant || relevant.answer !== "Pflanzen nutzen Lichtenergie.") throw new Error("Relevant memory was not found.");
+            if (unrelated) throw new Error("Unrelated question incorrectly matched stored knowledge.");
+            console.log("Memory matching precision tests passed.");
+          '
       - name: Check model architecture compatibility
         run: |
           node --input-type=module -e '
