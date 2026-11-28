@@ -41,5 +41,7 @@ jobs:
             if (!source.includes("hiddenSize: 256") || !trainer.includes("HIDDEN = 256")) {
               throw new Error("Browser worker and GitHub trainer architectures do not match.");
             }
-            console.log("Architecture OK: 384 inputs, 256 hidden neurons, 10 output labels.");
+            const parameters = 384 * 256 + 256 + 10 * 256 + 10;
+            if (parameters !== 101130) throw new Error("Unexpected parameter count: " + parameters);
+            console.log("Architecture OK: 384 inputs, 256 hidden neurons, 10 output labels, 101130 parameters.");
           '
