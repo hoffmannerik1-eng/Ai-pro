@@ -25,7 +25,7 @@ const DEFAULTS = {
   maxExamplesPerCycle: 160,
   maxAnswerLength: 900,
   maxKnowledgeEntries: 2000, autoIntervalMs: 6000, autoWeight: 0.7, userWeight: 1.35, seedWeight: 1,
-  knowledgeMatchThreshold: 0.22, autoGenerate: 1, shuffleTraining: 1
+  knowledgeMatchThreshold: 0.22, autoGenerate: 0, shuffleTraining: 1
 };
 
 const SEED = [
