@@ -53,8 +53,19 @@ const SEARCH_STOPWORDS = new Set([
 function cleanSearchText(value) {
   return String(value || "").replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
 }
+function normalizeSearchTerm(word) {
+  let token = String(word || "").toLowerCase();
+  if (token.length > 6 && /(ern|em|er|en|es|e|s)$/.test(token)) {
+    const stem = token.replace(/(ern|em|er|en|es|e|s)$/, "");
+    if (stem.length >= 4) token = stem;
+  }
+  return token;
+}
 function searchTerms(value) {
-  return [...new Set(words(cleanSearchText(value)).filter(w => !SEARCH_STOPWORDS.has(w) && w.length > 2))];
+  const shortTerms = new Set(["ki","ai","3d","vr","pc","us","eu"]);
+  return [...new Set(words(cleanSearchText(value))
+    .filter(w => !SEARCH_STOPWORDS.has(w) && (w.length > 2 || shortTerms.has(w)))
+    .map(normalizeSearchTerm))];
 }
 function termCoverage(queryTerms, text) {
   const available = new Set(searchTerms(text));
