@@ -56,7 +56,8 @@ async function webKnowledge(question) {
     return {title:page.title,text:page.extract,url:"https://de.wikipedia.org/wiki/"+encodeURIComponent(page.title.replace(/ /g,"_"))};
   } catch { return null; }
 }
-\nconst brainWorker = new Worker("./worker.js");
+
+const brainWorker = new Worker("./worker.js");
 let brainRequest = 0;
 const brainPending = new Map();
 function brainSend(type, payload = {}) {
