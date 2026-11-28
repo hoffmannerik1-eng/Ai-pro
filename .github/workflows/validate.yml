@@ -100,7 +100,7 @@ jobs:
             const start = source.indexOf("const MATCH_STOPWORDS = new Set([");
             const end = source.indexOf("function answer(", start);
             if (start < 0 || end < 0) throw new Error("Memory matching functions are missing.");
-            const tokenize = text => String(text || "").toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9äöüß ]/gi, " ").split(/\\s+/).filter(w => w.length > 1);
+            const tokenize = text => String(text || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9äöüß ]/gi, " ").split(/\s+/).filter(w => w.length > 1);
             const state = { knowledge: [
               { question: "Was ist Photosynthese?", answer: "Pflanzen nutzen Lichtenergie." },
               { question: "Wie funktioniert ein Roboter?", answer: "Sensoren und Aktoren arbeiten zusammen." }
