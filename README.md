@@ -5,9 +5,10 @@ AI PRO ist ein kleines, experimentelles Lernsystem. Es nutzt GitHub Pages, GitHu
 ## Funktionen
 
 - **Chat:** erkennt einige trainierte Themen und sucht passende Antworten im lokalen Wissensspeicher.
-- **Websuche:** wenn AI PRO keine sichere Antwort kennt, kann es die deutschsprachige Wikipedia durchsuchen. Gefundene Texte werden zusammen mit der Quellenadresse im lokalen Browser-Gedächtnis gespeichert.
+- **Websuche:** wenn AI PRO keine passende Antwort kennt, durchsucht es bis zu fünf deutschsprachige Wikipedia-Treffer. Der beste Treffer und weitere Artikel werden mit Quellenlinks angezeigt; der gewählte Text kann lokal mit Quellenadresse gespeichert werden.
+- **Wissensspeicher:** Fakten und Antworten bleiben getrennt vom Intent-Klassifikator. Neue Fakten erzeugen keine künstlichen Ausgabeklassen im neuronalen Netz.
 - **Wissen beibringen:** eigene Frage-Antwort-Paare werden lokal in IndexedDB gespeichert.
-- **Lokales Lernen:** der Browser-Worker trainiert aus gespeicherten Beispielen und testet den Klassifikator.
+- **Lokales Lernen:** der Browser-Worker verwaltet das lokale Wissensgedächtnis und kann den Klassifikator mit echten, passenden Beispielen trainieren. Automatisch umformulierte Scheinbeispiele sind standardmäßig deaktiviert.
 - **GitHub-Training:** GitHub Actions trainiert das gemeinsame Basismodell alle sechs Stunden sowie bei Änderungen am Trainingsdatensatz.
 - **Modell-Synchronisierung:** beim Öffnen prüft der Browser, ob GitHub ein neueres Basismodell veröffentlicht hat.
 
@@ -27,7 +28,9 @@ Der Browser-Worker trainiert zusätzlich lokal, solange die Seite geöffnet ist.
 
 Das Modell hat 384 Eingabewerte, 256 Hidden-Neuronen und 10 Ausgabeklassen (101.130 trainierbare Gewichte und Biaswerte). Es ist ein **Intent-Klassifikator**, kein ChatGPT-ähnliches Sprachmodell. Es kann keine beliebigen Texte eigenständig verfassen oder komplexe Aufgaben allgemein lösen.
 
-Die Wikipedia-Suche ist eine externe Wissensquelle, keine Google-Suche und keine KI-Antwortmaschine. Wikipedia-Inhalte können Fehler enthalten; wichtige Aussagen sollten anhand der verlinkten Quelle geprüft werden.
+Die Wikipedia-Suche ist eine externe Wissensquelle, keine Google-Suche und keine KI-Antwortmaschine. Mehrere Suchtreffer verbessern die Auswahl, garantieren aber keine Richtigkeit. Wikipedia-Inhalte können Fehler enthalten; wichtige Aussagen sollten anhand der verlinkten Quelle geprüft werden.
+
+Der gemeinsame Trainingsdatensatz enthält 90 deutsche Formulierungen aus zehn Intent-Klassen. Er verbessert die Erkennung dieser Themen und Frageformen, macht den Klassifikator aber nicht zu einem generativen Sprachmodell. Neu beigebrachte Fakten werden als Wissenseinträge gespeichert und nicht fälschlich als neue neuronale Antwortklassen behandelt.
 
 Automatisch erzeugte Fragevarianten helfen beim Erkennen ähnlicher Formulierungen, liefern aber keine neuen Fakten. Lokales Wissen bleibt im jeweiligen Browser und wird nicht automatisch an GitHub oder andere Geräte übertragen.
 
