@@ -25,7 +25,7 @@ Der Browser-Worker trainiert zusätzlich lokal, solange die Seite geöffnet ist.
 
 ## Grenzen — bitte beachten
 
-Das Modell hat 384 Eingabewerte, 48 Hidden-Neuronen und 10 Ausgabeklassen (18.970 trainierbare Gewichte und Biaswerte). Es ist ein **Intent-Klassifikator**, kein ChatGPT-ähnliches Sprachmodell. Es kann keine beliebigen Texte eigenständig verfassen oder komplexe Aufgaben allgemein lösen.
+Das Modell hat 384 Eingabewerte, 256 Hidden-Neuronen und 10 Ausgabeklassen (101.130 trainierbare Gewichte und Biaswerte). Es ist ein **Intent-Klassifikator**, kein ChatGPT-ähnliches Sprachmodell. Es kann keine beliebigen Texte eigenständig verfassen oder komplexe Aufgaben allgemein lösen.
 
 Die Wikipedia-Suche ist eine externe Wissensquelle, keine Google-Suche und keine KI-Antwortmaschine. Wikipedia-Inhalte können Fehler enthalten; wichtige Aussagen sollten anhand der verlinkten Quelle geprüft werden.
 
