@@ -1,0 +1,59 @@
+{
+  "added": 100000,
+  "total": 101000,
+  "byLabel": {
+    "greeting": {
+      "original": 100,
+      "generated": 10000,
+      "added": 10000
+    },
+    "identity": {
+      "original": 100,
+      "generated": 10000,
+      "added": 10000
+    },
+    "capabilities": {
+      "original": 100,
+      "generated": 10000,
+      "added": 10000
+    },
+    "robot": {
+      "original": 100,
+      "generated": 10000,
+      "added": 10000
+    },
+    "ai": {
+      "original": 100,
+      "generated": 10000,
+      "added": 10000
+    },
+    "github": {
+      "original": 100,
+      "generated": 10000,
+      "added": 10000
+    },
+    "neural": {
+      "original": 100,
+      "generated": 10000,
+      "added": 10000
+    },
+    "learning": {
+      "original": 100,
+      "generated": 10000,
+      "added": 10000
+    },
+    "thanks": {
+      "original": 100,
+      "generated": 10000,
+      "added": 10000
+    },
+    "bye": {
+      "original": 100,
+      "generated": 10000,
+      "added": 10000
+    }
+  },
+  "maxTotal": 101000,
+  "unique": 101000,
+  "note": "Generated rows are unique wording variants of existing examples, not new factual knowledge."
+}
