@@ -5,7 +5,7 @@ AI PRO ist ein kleines, experimentelles Lernsystem. Es nutzt GitHub Pages, GitHu
 ## Funktionen
 
 - **Chat:** erkennt einige trainierte Themen und sucht passende Antworten im lokalen Wissensspeicher.
-- **Antwort-Engine:** wenn AI PRO keine passende Antwort kennt, startet es bis zu zwei deutschsprachige Wikipedia-Suchen, führt Treffer zusammen und bewertet Titel sowie Textbezug. Es extrahiert bis zu vier passende Sätze aus dem besten Artikel, zeigt die Quelle und bis zu drei weitere Artikel. Bei schwacher Übereinstimmung gibt es keine erfundene Antwort und keinen automatischen Wissenseintrag.
+- **Antwort-Engine:** wenn AI PRO keine passende Antwort kennt, startet es bis zu zwei deutschsprachige Wikipedia-Suchen, führt Treffer zusammen und bewertet Titel sowie Textbezug. Ein BM25-ähnliches Ranking gewichtet Suchbegriffe, Titel, Textstellen und Satzrelevanz; einfache deutsche Wortendungen werden normalisiert. Es extrahiert bis zu vier passende Sätze aus dem besten Artikel, zeigt die Quelle und bis zu drei weitere Artikel. Bei schwacher Übereinstimmung gibt es keine erfundene Antwort und keinen automatischen Wissenseintrag. GitHub Actions prüft die Engine mit Beispiel-Fragen.
 - **Wissensspeicher:** Fakten und Antworten bleiben getrennt vom Intent-Klassifikator. Neue Fakten erzeugen keine künstlichen Ausgabeklassen im neuronalen Netz.
 - **Wissen beibringen:** eigene Frage-Antwort-Paare werden lokal in IndexedDB gespeichert.
 - **Lokales Lernen:** der Browser-Worker verwaltet das lokale Wissensgedächtnis und kann den Klassifikator mit echten, passenden Beispielen trainieren. Automatisch umformulierte Scheinbeispiele sind standardmäßig deaktiviert.
