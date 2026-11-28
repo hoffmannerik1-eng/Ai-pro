@@ -114,5 +114,249 @@
   {
     "text": "bis später",
     "intent": "bye"
+  },
+  {
+    "text": "moin",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten abend",
+    "intent": "greeting"
+  },
+  {
+    "text": "na hallo",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey ai pro",
+    "intent": "greeting"
+  },
+  {
+    "text": "hallo ai pro",
+    "intent": "greeting"
+  },
+  {
+    "text": "schön dich zu sehen",
+    "intent": "greeting"
+  },
+  {
+    "text": "wie gehts",
+    "intent": "greeting"
+  },
+  {
+    "text": "bist du eine künstliche intelligenz",
+    "intent": "identity"
+  },
+  {
+    "text": "mit wem schreibe ich",
+    "intent": "identity"
+  },
+  {
+    "text": "wer hat dich entwickelt",
+    "intent": "identity"
+  },
+  {
+    "text": "stell dich kurz vor",
+    "intent": "identity"
+  },
+  {
+    "text": "was genau bist du für ein system",
+    "intent": "identity"
+  },
+  {
+    "text": "wie soll ich dich nennen",
+    "intent": "identity"
+  },
+  {
+    "text": "wobei kannst du mir helfen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "kannst du fragen beantworten",
+    "intent": "capabilities"
+  },
+  {
+    "text": "kannst du im internet suchen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "kannst du dir dinge merken",
+    "intent": "capabilities"
+  },
+  {
+    "text": "welche aufgaben kannst du übernehmen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "was sind deine möglichkeiten",
+    "intent": "capabilities"
+  },
+  {
+    "text": "wie bewegen sich roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "welche teile hat ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "wo werden roboter eingesetzt",
+    "intent": "robot"
+  },
+  {
+    "text": "können roboter selbstständig arbeiten",
+    "intent": "robot"
+  },
+  {
+    "text": "was machen sensoren bei robotern",
+    "intent": "robot"
+  },
+  {
+    "text": "was sind aktoren bei einem roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "wie lernt eine künstliche intelligenz",
+    "intent": "ai"
+  },
+  {
+    "text": "wo wird künstliche intelligenz verwendet",
+    "intent": "ai"
+  },
+  {
+    "text": "kann eine ki selbst denken",
+    "intent": "ai"
+  },
+  {
+    "text": "was ist maschinelles lernen",
+    "intent": "ai"
+  },
+  {
+    "text": "was ist der unterschied zwischen ki und roboter",
+    "intent": "ai"
+  },
+  {
+    "text": "wie erkennt eine ki muster",
+    "intent": "ai"
+  },
+  {
+    "text": "wie speichere ich code auf github",
+    "intent": "github"
+  },
+  {
+    "text": "was ist ein github repository",
+    "intent": "github"
+  },
+  {
+    "text": "wie funktionieren github actions",
+    "intent": "github"
+  },
+  {
+    "text": "kann github meine website veröffentlichen",
+    "intent": "github"
+  },
+  {
+    "text": "was bedeutet commit bei github",
+    "intent": "github"
+  },
+  {
+    "text": "wie lade ich ein projekt zu github hoch",
+    "intent": "github"
+  },
+  {
+    "text": "was sind neuronen in einem netz",
+    "intent": "neural"
+  },
+  {
+    "text": "was sind gewichte in einem neuronalen netz",
+    "intent": "neural"
+  },
+  {
+    "text": "was bedeutet training bei neuronalen netzen",
+    "intent": "neural"
+  },
+  {
+    "text": "wie lernt ein neuronales netz aus beispielen",
+    "intent": "neural"
+  },
+  {
+    "text": "was ist ein trainingsdatensatz",
+    "intent": "neural"
+  },
+  {
+    "text": "was bedeutet overfitting",
+    "intent": "neural"
+  },
+  {
+    "text": "kannst du aus meinen antworten lernen",
+    "intent": "learning"
+  },
+  {
+    "text": "wie speicherst du neues wissen",
+    "intent": "learning"
+  },
+  {
+    "text": "was passiert beim trainieren",
+    "intent": "learning"
+  },
+  {
+    "text": "wie überprüfst du deine antworten",
+    "intent": "learning"
+  },
+  {
+    "text": "kannst du dein wissen aktualisieren",
+    "intent": "learning"
+  },
+  {
+    "text": "wie funktioniert dein lernprozess",
+    "intent": "learning"
+  },
+  {
+    "text": "danke für die erklärung",
+    "intent": "thanks"
+  },
+  {
+    "text": "super danke",
+    "intent": "thanks"
+  },
+  {
+    "text": "das war hilfreich",
+    "intent": "thanks"
+  },
+  {
+    "text": "vielen lieben dank",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke dir",
+    "intent": "thanks"
+  },
+  {
+    "text": "perfekt das hilft",
+    "intent": "thanks"
+  },
+  {
+    "text": "bis dann",
+    "intent": "bye"
+  },
+  {
+    "text": "mach es gut",
+    "intent": "bye"
+  },
+  {
+    "text": "wir sprechen später",
+    "intent": "bye"
+  },
+  {
+    "text": "ich bin dann weg",
+    "intent": "bye"
+  },
+  {
+    "text": "ciao",
+    "intent": "bye"
+  },
+  {
+    "text": "bis zum nächsten mal",
+    "intent": "bye"
   }
 ]
