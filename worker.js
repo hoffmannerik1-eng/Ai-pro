@@ -11,7 +11,7 @@ const STORE = "state";
 // Tuned, conservative defaults. Training is intentionally bounded so it stays responsive.
 const DEFAULTS = {
   inputSize: 384,
-  hiddenSize: 2560,
+  hiddenSize: 48,
   learningRate: 0.025,
   minLearningRate: 0.002,
   momentum: 0.82,
@@ -167,9 +167,11 @@ async function loadState() {
     req.onerror = () => reject(req.error);
   });
   db.close();
-  state = value && value.version === 2 ? value : freshState();\n  if (state.net && state.net.hiddenSize !== DEFAULTS.hiddenSize) {\n    const old = state; state = freshState(); state.examples = old.examples || state.examples; state.knowledge = old.knowledge || []; state.cycles = old.cycles || 0; state.trainingSteps = old.trainingSteps || 0; state.tests = old.tests || state.tests;\n  }
+  state = value && value.version === 2 ? value : freshState();
+  let migrated = false;
+  if (state.net && state.net.hiddenSize !== DEFAULTS.hiddenSize) {\n    const old = state; state = freshState(); state.examples = old.examples || state.examples; state.knowledge = old.knowledge || []; state.cycles = old.cycles || 0; state.trainingSteps = old.trainingSteps || 0; state.tests = old.tests || state.tests;\n  }
   if (value && value.parameters) Object.assign(DEFAULTS, value.parameters);
-  if (!value || value.version !== 2) {
+  if (!value || value.version !== 2 || migrated) {
     if (value && Array.isArray(value.knowledge)) state.knowledge = value.knowledge;
     if (value && Array.isArray(value.examples)) {
       const known = new Set(state.examples.map(e => e.input.toLowerCase()));
@@ -376,7 +378,8 @@ async function teach(question, answerText) {
   if (q.length < 2 || a.length < 1) throw new Error("Bitte gib eine Frage und eine Antwort ein.");
   const label = "knowledge_" + Math.abs(hash(q)).toString(36);
   state.knowledge = state.knowledge.filter(k => similarity(k.question, q) < 0.8);
-  state.knowledge.push({ question: q, answer: a, createdAt: Date.now() });\n  if (state.knowledge.length > DEFAULTS.maxKnowledgeEntries) state.knowledge.splice(0, state.knowledge.length - DEFAULTS.maxKnowledgeEntries);
+  state.knowledge.push({ question: q, answer: a, createdAt: Date.now() });
+  if (state.knowledge.length > DEFAULTS.maxKnowledgeEntries) state.knowledge.splice(0, state.knowledge.length - DEFAULTS.maxKnowledgeEntries);
   state.examples.push({ input: q, label, answer: a, source: "user", weight: 1.35 });
   if (state.examples.length > 2500) state.examples.splice(0, state.examples.length - 2500);
   state.updatedAt = Date.now();
