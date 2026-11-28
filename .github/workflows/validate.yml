@@ -52,6 +52,20 @@ jobs:
             if (rows.some(x => x.generated && !x.parentText)) throw new Error("Generated example is missing its original-question group.");
             console.log("Training data OK:", rows.length, "unique questions across", labels.size, "intent classes.");
           '
+      - name: Test example generation and model training
+        run: |
+          node generate-examples.mjs
+          node train.mjs
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const data = JSON.parse(fs.readFileSync("training-data.json", "utf8"));
+            const report = JSON.parse(fs.readFileSync("training-report.json", "utf8"));
+            const keys = new Set(data.map(x => String(x.text).toLowerCase().replace(/\\s+/g, " ").trim()));
+            if (keys.size !== data.length) throw new Error("Generator created duplicate examples.");
+            if (!report.trainingExamples || !report.validationExamples) throw new Error("Trainer produced an empty split.");
+            if (!Number.isFinite(report.validationAccuracyAfter)) throw new Error("Trainer did not report validation accuracy.");
+            console.log("Generator/trainer OK:", report.totalExamples, "examples;", report.trainingExamples, "train;", report.validationExamples, "validation.");
+          '
       - name: Test answer engine ranking
         run: |
           node --input-type=module -e '
