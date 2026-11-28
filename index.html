@@ -46,7 +46,17 @@ function showParameters(params){
  const note=document.createElement("div");note.className="note full";note.textContent="51 live veränderbare Parameter · ca. 1.011.210 Modellparameter · 384 Eingänge · 48 Hidden-Neuronen";host.append(note);
 }
 
-const brainWorker = new Worker("./worker.js");
+
+async function webKnowledge(question) {
+  try {
+    const api = "https://de.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(question)+"&gsrlimit=3&prop=extracts&exintro=1&explaintext=1&exchars=1800&format=json&origin=*";
+    const res = await fetch(api); if(!res.ok) return null;
+    const data = await res.json(); const pages=Object.values(data.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));
+    const page=pages.find(p=>p.extract && p.extract.length>100); if(!page) return null;
+    return {title:page.title,text:page.extract,url:"https://de.wikipedia.org/wiki/"+encodeURIComponent(page.title.replace(/ /g,"_"))};
+  } catch { return null; }
+}
+\nconst brainWorker = new Worker("./worker.js");
 let brainRequest = 0;
 const brainPending = new Map();
 function brainSend(type, payload = {}) {
@@ -96,7 +106,15 @@ $("#form").onsubmit = async e => {
   add(question, "user");
   try {
     const r = await brainSend("chat", { text: question });
-    add(r.answer, "bot", (r.source || "NEURAL CORE").toUpperCase() + " · " + Math.round((r.confidence || 0) * 100) + "%");
+    if (r.source === "unknown") {
+      add("Ich suche im Web nach einer verlässlichen Quelle …", "bot", "WEB-SUCHE");
+      const found = await webKnowledge(question);
+      if (found) {
+        try { await brainSend("teach", { question, answer: found.text }); } catch {}
+        add(found.text + "\\n\\nQuelle: " + found.title + " · " + found.url, "bot", "WEB-WISSEN · WIKIPEDIA");
+        log("Webwissen gefunden und im lokalen Gedächtnis gespeichert");
+      } else add("Ich konnte gerade keine passende Wikipedia-Seite finden. " + r.answer, "bot", "WEB-SUCHE FEHLGESCHLAGEN");
+    } else add(r.answer, "bot", (r.source || "NEURAL CORE").toUpperCase() + " · " + Math.round((r.confidence || 0) * 100) + "%");
   } catch (error) { add("Der Lern-Worker ist gerade nicht erreichbar: " + error.message, "bot", "SYSTEM"); }
 };
 $("#teach").onclick = async () => {
