@@ -1,15 +1,8 @@
-name: AI PRO continuous training (up to 6 hours)
+name: AI PRO autonomous training worker (up to 6 hours)
 on:
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "training-data.json"
-      - "train.mjs"
-      - "training-config.json"
-      - ".github/workflows/train.yml"
 permissions:
   contents: write
 concurrency:
@@ -28,52 +21,76 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run repeated training cycles until time budget
+      - name: Preserve the current model
+        run: cp model.json best-model.json
+      - name: Generate examples, train candidates, and keep only improvements
         shell: bash
         run: |
-          set -e
+          set -euo pipefail
           START=$(date +%s)
           MAX_SECONDS=21000
           CYCLE=0
+          BEST_SCORE=""
+          BEST_CYCLE=0
           while true; do
             NOW=$(date +%s)
             ELAPSED=$((NOW-START))
             if [ "$ELAPSED" -ge "$MAX_SECONDS" ]; then
-              echo "Time budget reached after $CYCLE cycles."
+              echo "Training window finished after $CYCLE cycles."
               break
             fi
             CYCLE=$((CYCLE+1))
             export CYCLE
-            echo "=== Training cycle $CYCLE ==="
+            echo "=== Worker cycle $CYCLE ==="
+            node generate-examples.mjs
             node train.mjs
-            cp model.json model-cycle.json
-            cp training-report.json report-cycle.json
-            # Keep the cycle with the highest validation accuracy; break ties by lower loss-free simplicity (earlier cycle).
-            if [ ! -f best-report.json ]; then
-              cp model-cycle.json best-model.json
-              cp report-cycle.json best-report.json
+            cp model.json candidate-model.json
+            cp training-report.json candidate-report.json
+            AFTER=$(node -e "const r=require('./candidate-report.json'); console.log(Number(r.validationAccuracyAfter||0))")
+            BEFORE=$(node -e "const r=require('./candidate-report.json'); console.log(Number(r.validationAccuracyBefore||0))")
+            if [ -z "$BEST_SCORE" ]; then
+              BEST_SCORE="$BEFORE"
+              cp candidate-report.json baseline-report.json
+            fi
+            if node -e "process.exit(Number('$AFTER')>Number('$BEST_SCORE')?0:1)"; then
+              BEST_SCORE="$AFTER"
+              BEST_CYCLE="$CYCLE"
+              cp candidate-model.json best-model.json
+              cp candidate-report.json best-report.json
+              echo "New best model accepted: $AFTER"
             else
-              CUR=$(node -e "const r=require('./report-cycle.json'); console.log(r.validationAccuracyAfter||0)")
-              BEST=$(node -e "const r=require('./best-report.json'); console.log(r.validationAccuracyAfter||0)")
-              if node -e "process.exit(Number('$CUR')>Number('$BEST')?0:1)"; then
-                cp model-cycle.json best-model.json
-                cp report-cycle.json best-report.json
-              fi
+              echo "Candidate $AFTER did not beat best score $BEST_SCORE. Keeping previous model."
             fi
             cp best-model.json model.json
-            sleep 30
+            export BEST_SCORE BEST_CYCLE
+            sleep 20
           done
           cp best-model.json model.json
-          cp best-report.json training-report.json
-          node -e "const fs=require('fs');const r=JSON.parse(fs.readFileSync('training-report.json'));r.continuousRunCycles=Number(process.env.CYCLE||0);r.continuousRunFinishedAt=new Date().toISOString();fs.writeFileSync('training-report.json',JSON.stringify(r,null,2)+'\\n')"
-      - name: Save best model and report
+          if [ -f best-report.json ]; then
+            cp best-report.json training-report.json
+          else
+            cp baseline-report.json training-report.json
+          fi
+          export BEST_SCORE BEST_CYCLE CYCLE
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const path = "training-report.json";
+            const report = JSON.parse(fs.readFileSync(path, "utf8"));
+            report.workerCycles = Number(process.env.CYCLE || 0);
+            report.bestCycle = Number(process.env.BEST_CYCLE || 0);
+            report.bestValidationAccuracy = Number(process.env.BEST_SCORE || report.validationAccuracyBefore || 0);
+            report.workerFinishedAt = new Date().toISOString();
+            report.selectionRule = "A candidate replaces the current best only when its held-out validation accuracy is higher.";
+            fs.writeFileSync(path, JSON.stringify(report, null, 2) + "\n");
+          '
+      - name: Save generated examples and best tested model
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add model.json training-report.json
+          git add training-data.json model.json training-report.json
           if git diff --cached --quiet; then
-            echo "No model changes to commit."
+            echo "No changes to save."
           else
-            git commit -m "AI PRO: continuous training run"
+            git commit -m "AI PRO: autonomous example generation and best-model selection"
             git push
           fi
