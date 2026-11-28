@@ -122,66 +122,107 @@ function answerSentences(query, extract) {
   }
   return selected.sort((a,b) => a.index-b.index).map(x => x.sentence);
 }
-async function wikiSearch(query) {
-  const url = "https://de.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(query)+"&srlimit=10&srprop=snippet&format=json&origin=*";
+async function wikiSearch(query, language = "de") {
+  const host = language + ".wikipedia.org";
+  const url = "https://" + host + "/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(query)+"&srlimit=8&srprop=snippet&format=json&origin=*";
   const response = await fetch(url, { headers: { "Accept": "application/json" } });
-  if (!response.ok) throw new Error("Wikipedia-Suche antwortet nicht");
+  if (!response.ok) throw new Error(language.toUpperCase()+" Wikipedia antwortet nicht");
   const data = await response.json();
-  return data.query?.search || [];
+  return (data.query?.search || []).map(item => ({...item, language}));
+}
+async function wikidataSearch(query) {
+  const url = "https://www.wikidata.org/w/api.php?action=wbsearchentities&search="+encodeURIComponent(query)+"&language=de&uselang=de&type=item&limit=8&format=json&origin=*";
+  const response = await fetch(url, {headers: {"Accept":"application/json"}});
+  if (!response.ok) throw new Error("Wikidata antwortet nicht");
+  const data = await response.json();
+  return data.search || [];
 }
 async function webKnowledge(question) {
-  try {
-    const terms = searchTerms(question);
-    if (!terms.length) return null;
-    const compactQuery = terms.slice(0, 8).join(" ");
-    const queries = [...new Set([question, compactQuery].filter(Boolean))];
-    const collected = new Map();
+  const terms = searchTerms(question);
+  if (!terms.length) return null;
+  const compactQuery = terms.slice(0, 8).join(" ");
+  const queries = [...new Set([question, compactQuery].filter(Boolean))];
+  const collected = new Map();
+  const sources = [
+    {language:"de", host:"de.wikipedia.org"},
+    {language:"en", host:"en.wikipedia.org"}
+  ];
+  const errors = [];
+  for (const source of sources) {
     for (const query of queries) {
-      const results = await wikiSearch(query);
-      for (const item of results) {
-        const old = collected.get(item.pageid);
-        const score = relevance(question, item.title, item.snippet || "");
-        if (!old || score > old.score) collected.set(item.pageid, { ...item, score });
-      }
+      try {
+        const results = await wikiSearch(query, source.language);
+        for (const item of results) {
+          const key = source.language + ":" + item.pageid;
+          const score = relevance(question, item.title, item.snippet || "");
+          const old = collected.get(key);
+          if (!old || score > old.score) collected.set(key, {...item, score, host:source.host});
+        }
+      } catch (error) { errors.push(error.message); }
     }
-    const candidates = [...collected.values()].sort((a,b) => b.score-a.score).slice(0, 6);
-    if (!candidates.length) return null;
-    const ids = candidates.map(x => x.pageid).join("|");
-    const detailUrl = "https://de.wikipedia.org/w/api.php?action=query&pageids="+ids+"&prop=extracts&explaintext=1&exchars=9000&format=json&origin=*";
-    const detailResponse = await fetch(detailUrl, { headers: { "Accept": "application/json" } });
-    if (!detailResponse.ok) return null;
-    const detail = await detailResponse.json();
-    const pages = Object.values(detail.query?.pages || {}).map(page => {
-      const candidate = candidates.find(x => x.pageid === page.pageid);
-      const extract = cleanSearchText(page.extract || "");
-      const sentences = answerSentences(question, extract);
-      const coverage = sentences.length ? Math.max(...sentences.map(sentence => termCoverage(terms, sentence))) : 0;
-      const titleScore = candidate?.score || 0;
-      const sentenceScore = sentences.length ? sentences.reduce((sum, sentence) => sum + relevance(question, page.title, sentence), 0) / sentences.length : 0;
-      const score = Math.min(1, titleScore * 0.42 + coverage * 0.36 + sentenceScore * 0.22);
-      return {
-        title: page.title,
-        score,
-        sentences,
-        url: "https://de.wikipedia.org/wiki/" + encodeURIComponent(String(page.title || "").replace(/ /g, "_"))
-      };
-    }).sort((a,b) => b.score-a.score);
-    const best = pages[0];
-    const related = pages.slice(1,4).map(p => ({ title:p.title, url:p.url }));
-    if (!best) return null;
-    const answerable = best.score >= 0.27 && best.sentences.length > 0;
-    return {
-      title: best.title,
-      text: answerable ? best.sentences.join(" ") : "",
-      url: best.url,
-      score: best.score,
-      answerable,
-      related
-    };
-  } catch (error) {
-    log("Websuche: " + (error.message || "Fehler"));
+  }
+  const candidates = [...collected.values()].sort((a,b) => b.score-a.score).slice(0, 8);
+  const pages = [];
+  for (const language of ["de","en"]) {
+    const group = candidates.filter(x => x.language === language);
+    if (!group.length) continue;
+    try {
+      const ids = group.map(x => x.pageid).join("|");
+      const url = "https://"+language+".wikipedia.org/w/api.php?action=query&pageids="+ids+"&prop=extracts&explaintext=1&exchars=10000&format=json&origin=*";
+      const response = await fetch(url,{headers:{"Accept":"application/json"}});
+      if (!response.ok) throw new Error(language.toUpperCase()+" Artikel konnten nicht geladen werden");
+      const detail = await response.json();
+      for (const page of Object.values(detail.query?.pages || {})) {
+        const candidate = group.find(x => x.pageid === page.pageid);
+        const extract = cleanSearchText(page.extract || "");
+        const sentences = answerSentences(question, extract);
+        const coverage = sentences.length ? Math.max(...sentences.map(sentence => termCoverage(terms,sentence))) : 0;
+        const titleScore = candidate?.score || 0;
+        const sentenceScore = sentences.length ? sentences.reduce((sum,sentence)=>sum+relevance(question,page.title,sentence),0)/sentences.length : 0;
+        const score = Math.min(1,titleScore*.42+coverage*.36+sentenceScore*.22);
+        pages.push({title:page.title,score,sentences,url:"https://"+language+".wikipedia.org/wiki/"+encodeURIComponent(String(page.title||"").replace(/ /g,"_")),language});
+      }
+    } catch(error) { errors.push(error.message); }
+  }
+  // Wikidata liefert deutsche Kurzbeschreibungen und hilft bei Themen,
+  // für die die Wikipedia-Suche keinen passenden Artikel findet.
+  const wikiBest = pages.sort((a,b)=>b.score-a.score)[0];
+  if (!wikiBest || wikiBest.score < .27 || !wikiBest.sentences.length) {
+    for (const query of queries) {
+      try {
+        const entities = await wikidataSearch(query);
+        for (const entity of entities) {
+          const description = cleanSearchText(entity.description || "");
+          if (!description) continue;
+          const score = Math.min(1,relevance(question,entity.label||"",description)*.65 + termCoverage(terms,description)*.35);
+          pages.push({
+            title:entity.label || "Wikidata-Eintrag",
+            score,
+            sentences:[description],
+            url:entity.concepturi || "https://www.wikidata.org/",
+            language:"Wikidata"
+          });
+        }
+        break;
+      } catch(error) { errors.push(error.message); }
+    }
+  }
+  const ranked = pages.sort((a,b)=>b.score-a.score);
+  const best = ranked[0];
+  const related = ranked.slice(1,4).filter(p=>p.url!==best?.url).map(p=>({title:p.title,url:p.url}));
+  if (!best) {
+    if (errors.length) log("Websuche: "+errors.join(" · "));
     return null;
   }
+  const answerable = best.score >= .27 && best.sentences.length > 0;
+  return {
+    title:best.title,
+    text:answerable ? best.sentences.join(" ") : "",
+    url:best.url,
+    score:best.score,
+    answerable,
+    related
+  };
 }
 
 const brainWorker = new Worker("./worker.js");
