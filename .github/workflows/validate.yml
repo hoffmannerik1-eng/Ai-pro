@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "training-data.json"
       - "worker.js"
       - "train.mjs"
       - "index.html"
@@ -32,6 +33,17 @@ jobs:
             fs.writeFileSync("/tmp/ai-pro-dashboard.js", scripts.at(-1)[1]);
           '
           node --check /tmp/ai-pro-dashboard.js
+      - name: Check training data quality
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const rows = JSON.parse(fs.readFileSync("training-data.json", "utf8"));
+            const labels = new Set(rows.map(x => x.intent));
+            if (rows.length < 60 || labels.size !== 10 || rows.some(x => !x.text || !x.intent)) {
+              throw new Error("Training data is incomplete or has unexpected intent labels.");
+            }
+            console.log("Training data OK:", rows.length, "questions across", labels.size, "intent classes.");
+          '
       - name: Check model architecture compatibility
         run: |
           node --input-type=module -e '
