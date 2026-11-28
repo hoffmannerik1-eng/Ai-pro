@@ -1,134 +1,6 @@
 [
   {
-    "text": "hallo guten tag hi hey",
-    "intent": "greeting"
-  },
-  {
-    "text": "guten morgen",
-    "intent": "greeting"
-  },
-  {
-    "text": "servus",
-    "intent": "greeting"
-  },
-  {
-    "text": "wer bist du",
-    "intent": "identity"
-  },
-  {
-    "text": "wie heißt du",
-    "intent": "identity"
-  },
-  {
-    "text": "was ist dein name",
-    "intent": "identity"
-  },
-  {
-    "text": "was kannst du machen",
-    "intent": "capabilities"
-  },
-  {
-    "text": "welche funktionen hast du",
-    "intent": "capabilities"
-  },
-  {
-    "text": "was ist ein roboter",
-    "intent": "robot"
-  },
-  {
-    "text": "erkläre roboter",
-    "intent": "robot"
-  },
-  {
-    "text": "wie funktioniert ein roboter",
-    "intent": "robot"
-  },
-  {
-    "text": "was ist künstliche intelligenz",
-    "intent": "ai"
-  },
-  {
-    "text": "erkläre ki",
-    "intent": "ai"
-  },
-  {
-    "text": "was bedeutet künstliche intelligenz",
-    "intent": "ai"
-  },
-  {
-    "text": "was ist github",
-    "intent": "github"
-  },
-  {
-    "text": "wofür braucht man github",
-    "intent": "github"
-  },
-  {
-    "text": "was kann github",
-    "intent": "github"
-  },
-  {
-    "text": "was ist ein neuronales netz",
-    "intent": "neural"
-  },
-  {
-    "text": "wie funktioniert ein neuronales netz",
-    "intent": "neural"
-  },
-  {
-    "text": "erkläre neuronale netze",
-    "intent": "neural"
-  },
-  {
-    "text": "wie lernst du",
-    "intent": "learning"
-  },
-  {
-    "text": "wie trainierst du",
-    "intent": "learning"
-  },
-  {
-    "text": "wie wirst du besser",
-    "intent": "learning"
-  },
-  {
-    "text": "danke",
-    "intent": "thanks"
-  },
-  {
-    "text": "vielen dank",
-    "intent": "thanks"
-  },
-  {
-    "text": "das hilft mir danke",
-    "intent": "thanks"
-  },
-  {
-    "text": "tschüss",
-    "intent": "bye"
-  },
-  {
-    "text": "auf wiedersehen",
-    "intent": "bye"
-  },
-  {
-    "text": "bis später",
-    "intent": "bye"
-  },
-  {
-    "text": "moin",
-    "intent": "greeting"
-  },
-  {
-    "text": "guten abend",
-    "intent": "greeting"
-  },
-  {
-    "text": "na hallo",
-    "intent": "greeting"
-  },
-  {
-    "text": "hey ai pro",
+    "text": "hallo",
     "intent": "greeting"
   },
   {
@@ -136,19 +8,555 @@
     "intent": "greeting"
   },
   {
-    "text": "schön dich zu sehen",
+    "text": "hallo zusammen",
     "intent": "greeting"
   },
   {
-    "text": "wie gehts",
+    "text": "hallo wie geht es dir",
     "intent": "greeting"
   },
   {
-    "text": "bist du eine künstliche intelligenz",
+    "text": "hallo ich bin wieder da",
+    "intent": "greeting"
+  },
+  {
+    "text": "hallo schön dich zu sehen",
+    "intent": "greeting"
+  },
+  {
+    "text": "hallo bist du da",
+    "intent": "greeting"
+  },
+  {
+    "text": "hallo alles klar",
+    "intent": "greeting"
+  },
+  {
+    "text": "hallo ich grüße dich",
+    "intent": "greeting"
+  },
+  {
+    "text": "hallo guten tag dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "hi",
+    "intent": "greeting"
+  },
+  {
+    "text": "hi ai pro",
+    "intent": "greeting"
+  },
+  {
+    "text": "hi zusammen",
+    "intent": "greeting"
+  },
+  {
+    "text": "hi wie geht es dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "hi ich bin wieder da",
+    "intent": "greeting"
+  },
+  {
+    "text": "hi schön dich zu sehen",
+    "intent": "greeting"
+  },
+  {
+    "text": "hi bist du da",
+    "intent": "greeting"
+  },
+  {
+    "text": "hi alles klar",
+    "intent": "greeting"
+  },
+  {
+    "text": "hi ich grüße dich",
+    "intent": "greeting"
+  },
+  {
+    "text": "hi guten tag dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey ai pro",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey zusammen",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey wie geht es dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey ich bin wieder da",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey schön dich zu sehen",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey bist du da",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey alles klar",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey ich grüße dich",
+    "intent": "greeting"
+  },
+  {
+    "text": "hey guten tag dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten morgen",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten morgen ai pro",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten morgen zusammen",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten morgen wie geht es dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten morgen ich bin wieder da",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten morgen schön dich zu sehen",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten morgen bist du da",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten morgen alles klar",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten morgen ich grüße dich",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten morgen guten tag dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten tag",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten tag ai pro",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten tag zusammen",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten tag wie geht es dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten tag ich bin wieder da",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten tag schön dich zu sehen",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten tag bist du da",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten tag alles klar",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten tag ich grüße dich",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten tag guten tag dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten abend",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten abend ai pro",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten abend zusammen",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten abend wie geht es dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten abend ich bin wieder da",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten abend schön dich zu sehen",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten abend bist du da",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten abend alles klar",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten abend ich grüße dich",
+    "intent": "greeting"
+  },
+  {
+    "text": "guten abend guten tag dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "moin",
+    "intent": "greeting"
+  },
+  {
+    "text": "moin ai pro",
+    "intent": "greeting"
+  },
+  {
+    "text": "moin zusammen",
+    "intent": "greeting"
+  },
+  {
+    "text": "moin wie geht es dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "moin ich bin wieder da",
+    "intent": "greeting"
+  },
+  {
+    "text": "moin schön dich zu sehen",
+    "intent": "greeting"
+  },
+  {
+    "text": "moin bist du da",
+    "intent": "greeting"
+  },
+  {
+    "text": "moin alles klar",
+    "intent": "greeting"
+  },
+  {
+    "text": "moin ich grüße dich",
+    "intent": "greeting"
+  },
+  {
+    "text": "moin guten tag dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "servus",
+    "intent": "greeting"
+  },
+  {
+    "text": "servus ai pro",
+    "intent": "greeting"
+  },
+  {
+    "text": "servus zusammen",
+    "intent": "greeting"
+  },
+  {
+    "text": "servus wie geht es dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "servus ich bin wieder da",
+    "intent": "greeting"
+  },
+  {
+    "text": "servus schön dich zu sehen",
+    "intent": "greeting"
+  },
+  {
+    "text": "servus bist du da",
+    "intent": "greeting"
+  },
+  {
+    "text": "servus alles klar",
+    "intent": "greeting"
+  },
+  {
+    "text": "servus ich grüße dich",
+    "intent": "greeting"
+  },
+  {
+    "text": "servus guten tag dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "na",
+    "intent": "greeting"
+  },
+  {
+    "text": "na ai pro",
+    "intent": "greeting"
+  },
+  {
+    "text": "na zusammen",
+    "intent": "greeting"
+  },
+  {
+    "text": "na wie geht es dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "na ich bin wieder da",
+    "intent": "greeting"
+  },
+  {
+    "text": "na schön dich zu sehen",
+    "intent": "greeting"
+  },
+  {
+    "text": "na bist du da",
+    "intent": "greeting"
+  },
+  {
+    "text": "na alles klar",
+    "intent": "greeting"
+  },
+  {
+    "text": "na ich grüße dich",
+    "intent": "greeting"
+  },
+  {
+    "text": "na guten tag dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "grüß dich",
+    "intent": "greeting"
+  },
+  {
+    "text": "grüß dich ai pro",
+    "intent": "greeting"
+  },
+  {
+    "text": "grüß dich zusammen",
+    "intent": "greeting"
+  },
+  {
+    "text": "grüß dich wie geht es dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "grüß dich ich bin wieder da",
+    "intent": "greeting"
+  },
+  {
+    "text": "grüß dich schön dich zu sehen",
+    "intent": "greeting"
+  },
+  {
+    "text": "grüß dich bist du da",
+    "intent": "greeting"
+  },
+  {
+    "text": "grüß dich alles klar",
+    "intent": "greeting"
+  },
+  {
+    "text": "grüß dich ich grüße dich",
+    "intent": "greeting"
+  },
+  {
+    "text": "grüß dich guten tag dir",
+    "intent": "greeting"
+  },
+  {
+    "text": "wer bist du",
     "intent": "identity"
   },
   {
-    "text": "mit wem schreibe ich",
+    "text": "kannst du sagen wer bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "ich möchte wissen wer bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "beantworte bitte: wer bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "eine frage: wer bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "erzähl mir kurz wer bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du mir erklären wer bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "ich frage mich wer bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "sag mir bitte wer bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du dich vorstellen: wer bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "wie heißt du",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du sagen wie heißt du",
+    "intent": "identity"
+  },
+  {
+    "text": "ich möchte wissen wie heißt du",
+    "intent": "identity"
+  },
+  {
+    "text": "beantworte bitte: wie heißt du",
+    "intent": "identity"
+  },
+  {
+    "text": "eine frage: wie heißt du",
+    "intent": "identity"
+  },
+  {
+    "text": "erzähl mir kurz wie heißt du",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du mir erklären wie heißt du",
+    "intent": "identity"
+  },
+  {
+    "text": "ich frage mich wie heißt du",
+    "intent": "identity"
+  },
+  {
+    "text": "sag mir bitte wie heißt du",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du dich vorstellen: wie heißt du",
+    "intent": "identity"
+  },
+  {
+    "text": "was ist dein name",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du sagen was ist dein name",
+    "intent": "identity"
+  },
+  {
+    "text": "ich möchte wissen was ist dein name",
+    "intent": "identity"
+  },
+  {
+    "text": "beantworte bitte: was ist dein name",
+    "intent": "identity"
+  },
+  {
+    "text": "eine frage: was ist dein name",
+    "intent": "identity"
+  },
+  {
+    "text": "erzähl mir kurz was ist dein name",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du mir erklären was ist dein name",
+    "intent": "identity"
+  },
+  {
+    "text": "ich frage mich was ist dein name",
+    "intent": "identity"
+  },
+  {
+    "text": "sag mir bitte was ist dein name",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du dich vorstellen: was ist dein name",
+    "intent": "identity"
+  },
+  {
+    "text": "was für ein system bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du sagen was für ein system bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "ich möchte wissen was für ein system bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "beantworte bitte: was für ein system bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "eine frage: was für ein system bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "erzähl mir kurz was für ein system bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du mir erklären was für ein system bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "ich frage mich was für ein system bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "sag mir bitte was für ein system bist du",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du dich vorstellen: was für ein system bist du",
     "intent": "identity"
   },
   {
@@ -156,11 +564,199 @@
     "intent": "identity"
   },
   {
-    "text": "stell dich kurz vor",
+    "text": "kannst du sagen wer hat dich entwickelt",
     "intent": "identity"
   },
   {
-    "text": "was genau bist du für ein system",
+    "text": "ich möchte wissen wer hat dich entwickelt",
+    "intent": "identity"
+  },
+  {
+    "text": "beantworte bitte: wer hat dich entwickelt",
+    "intent": "identity"
+  },
+  {
+    "text": "eine frage: wer hat dich entwickelt",
+    "intent": "identity"
+  },
+  {
+    "text": "erzähl mir kurz wer hat dich entwickelt",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du mir erklären wer hat dich entwickelt",
+    "intent": "identity"
+  },
+  {
+    "text": "ich frage mich wer hat dich entwickelt",
+    "intent": "identity"
+  },
+  {
+    "text": "sag mir bitte wer hat dich entwickelt",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du dich vorstellen: wer hat dich entwickelt",
+    "intent": "identity"
+  },
+  {
+    "text": "bist du eine ki",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du sagen bist du eine ki",
+    "intent": "identity"
+  },
+  {
+    "text": "ich möchte wissen bist du eine ki",
+    "intent": "identity"
+  },
+  {
+    "text": "beantworte bitte: bist du eine ki",
+    "intent": "identity"
+  },
+  {
+    "text": "eine frage: bist du eine ki",
+    "intent": "identity"
+  },
+  {
+    "text": "erzähl mir kurz bist du eine ki",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du mir erklären bist du eine ki",
+    "intent": "identity"
+  },
+  {
+    "text": "ich frage mich bist du eine ki",
+    "intent": "identity"
+  },
+  {
+    "text": "sag mir bitte bist du eine ki",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du dich vorstellen: bist du eine ki",
+    "intent": "identity"
+  },
+  {
+    "text": "mit wem schreibe ich",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du sagen mit wem schreibe ich",
+    "intent": "identity"
+  },
+  {
+    "text": "ich möchte wissen mit wem schreibe ich",
+    "intent": "identity"
+  },
+  {
+    "text": "beantworte bitte: mit wem schreibe ich",
+    "intent": "identity"
+  },
+  {
+    "text": "eine frage: mit wem schreibe ich",
+    "intent": "identity"
+  },
+  {
+    "text": "erzähl mir kurz mit wem schreibe ich",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du mir erklären mit wem schreibe ich",
+    "intent": "identity"
+  },
+  {
+    "text": "ich frage mich mit wem schreibe ich",
+    "intent": "identity"
+  },
+  {
+    "text": "sag mir bitte mit wem schreibe ich",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du dich vorstellen: mit wem schreibe ich",
+    "intent": "identity"
+  },
+  {
+    "text": "stell dich vor",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du sagen stell dich vor",
+    "intent": "identity"
+  },
+  {
+    "text": "ich möchte wissen stell dich vor",
+    "intent": "identity"
+  },
+  {
+    "text": "beantworte bitte: stell dich vor",
+    "intent": "identity"
+  },
+  {
+    "text": "eine frage: stell dich vor",
+    "intent": "identity"
+  },
+  {
+    "text": "erzähl mir kurz stell dich vor",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du mir erklären stell dich vor",
+    "intent": "identity"
+  },
+  {
+    "text": "ich frage mich stell dich vor",
+    "intent": "identity"
+  },
+  {
+    "text": "sag mir bitte stell dich vor",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du dich vorstellen: stell dich vor",
+    "intent": "identity"
+  },
+  {
+    "text": "was bist du genau",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du sagen was bist du genau",
+    "intent": "identity"
+  },
+  {
+    "text": "ich möchte wissen was bist du genau",
+    "intent": "identity"
+  },
+  {
+    "text": "beantworte bitte: was bist du genau",
+    "intent": "identity"
+  },
+  {
+    "text": "eine frage: was bist du genau",
+    "intent": "identity"
+  },
+  {
+    "text": "erzähl mir kurz was bist du genau",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du mir erklären was bist du genau",
+    "intent": "identity"
+  },
+  {
+    "text": "ich frage mich was bist du genau",
+    "intent": "identity"
+  },
+  {
+    "text": "sag mir bitte was bist du genau",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du dich vorstellen: was bist du genau",
     "intent": "identity"
   },
   {
@@ -168,7 +764,159 @@
     "intent": "identity"
   },
   {
-    "text": "wobei kannst du mir helfen",
+    "text": "kannst du sagen wie soll ich dich nennen",
+    "intent": "identity"
+  },
+  {
+    "text": "ich möchte wissen wie soll ich dich nennen",
+    "intent": "identity"
+  },
+  {
+    "text": "beantworte bitte: wie soll ich dich nennen",
+    "intent": "identity"
+  },
+  {
+    "text": "eine frage: wie soll ich dich nennen",
+    "intent": "identity"
+  },
+  {
+    "text": "erzähl mir kurz wie soll ich dich nennen",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du mir erklären wie soll ich dich nennen",
+    "intent": "identity"
+  },
+  {
+    "text": "ich frage mich wie soll ich dich nennen",
+    "intent": "identity"
+  },
+  {
+    "text": "sag mir bitte wie soll ich dich nennen",
+    "intent": "identity"
+  },
+  {
+    "text": "kannst du dich vorstellen: wie soll ich dich nennen",
+    "intent": "identity"
+  },
+  {
+    "text": "was kannst du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "kannst du mir sagen was kannst du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ich möchte wissen was kannst du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "erkläre mir bitte was kannst du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "eine frage zu deinen funktionen: was kannst du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ist es möglich dass du was kannst du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "bist du in der lage was kannst du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "hilfst du auch bei der frage: was kannst du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "was ist mit der funktion: was kannst du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "beschreibe bitte was kannst du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "wobei kannst du helfen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "kannst du mir sagen wobei kannst du helfen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ich möchte wissen wobei kannst du helfen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "erkläre mir bitte wobei kannst du helfen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "eine frage zu deinen funktionen: wobei kannst du helfen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ist es möglich dass du wobei kannst du helfen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "bist du in der lage wobei kannst du helfen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "hilfst du auch bei der frage: wobei kannst du helfen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "was ist mit der funktion: wobei kannst du helfen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "beschreibe bitte wobei kannst du helfen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "welche funktionen hast du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "kannst du mir sagen welche funktionen hast du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ich möchte wissen welche funktionen hast du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "erkläre mir bitte welche funktionen hast du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "eine frage zu deinen funktionen: welche funktionen hast du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ist es möglich dass du welche funktionen hast du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "bist du in der lage welche funktionen hast du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "hilfst du auch bei der frage: welche funktionen hast du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "was ist mit der funktion: welche funktionen hast du",
+    "intent": "capabilities"
+  },
+  {
+    "text": "beschreibe bitte welche funktionen hast du",
     "intent": "capabilities"
   },
   {
@@ -176,23 +924,359 @@
     "intent": "capabilities"
   },
   {
+    "text": "kannst du mir sagen kannst du fragen beantworten",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ich möchte wissen kannst du fragen beantworten",
+    "intent": "capabilities"
+  },
+  {
+    "text": "erkläre mir bitte kannst du fragen beantworten",
+    "intent": "capabilities"
+  },
+  {
+    "text": "eine frage zu deinen funktionen: kannst du fragen beantworten",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ist es möglich dass du kannst du fragen beantworten",
+    "intent": "capabilities"
+  },
+  {
+    "text": "bist du in der lage kannst du fragen beantworten",
+    "intent": "capabilities"
+  },
+  {
+    "text": "hilfst du auch bei der frage: kannst du fragen beantworten",
+    "intent": "capabilities"
+  },
+  {
+    "text": "was ist mit der funktion: kannst du fragen beantworten",
+    "intent": "capabilities"
+  },
+  {
+    "text": "beschreibe bitte kannst du fragen beantworten",
+    "intent": "capabilities"
+  },
+  {
     "text": "kannst du im internet suchen",
     "intent": "capabilities"
   },
   {
-    "text": "kannst du dir dinge merken",
+    "text": "kannst du mir sagen kannst du im internet suchen",
     "intent": "capabilities"
   },
   {
-    "text": "welche aufgaben kannst du übernehmen",
+    "text": "ich möchte wissen kannst du im internet suchen",
     "intent": "capabilities"
   },
   {
-    "text": "was sind deine möglichkeiten",
+    "text": "erkläre mir bitte kannst du im internet suchen",
     "intent": "capabilities"
   },
   {
-    "text": "wie bewegen sich roboter",
+    "text": "eine frage zu deinen funktionen: kannst du im internet suchen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ist es möglich dass du kannst du im internet suchen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "bist du in der lage kannst du im internet suchen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "hilfst du auch bei der frage: kannst du im internet suchen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "was ist mit der funktion: kannst du im internet suchen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "beschreibe bitte kannst du im internet suchen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "kannst du dir etwas merken",
+    "intent": "capabilities"
+  },
+  {
+    "text": "kannst du mir sagen kannst du dir etwas merken",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ich möchte wissen kannst du dir etwas merken",
+    "intent": "capabilities"
+  },
+  {
+    "text": "erkläre mir bitte kannst du dir etwas merken",
+    "intent": "capabilities"
+  },
+  {
+    "text": "eine frage zu deinen funktionen: kannst du dir etwas merken",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ist es möglich dass du kannst du dir etwas merken",
+    "intent": "capabilities"
+  },
+  {
+    "text": "bist du in der lage kannst du dir etwas merken",
+    "intent": "capabilities"
+  },
+  {
+    "text": "hilfst du auch bei der frage: kannst du dir etwas merken",
+    "intent": "capabilities"
+  },
+  {
+    "text": "was ist mit der funktion: kannst du dir etwas merken",
+    "intent": "capabilities"
+  },
+  {
+    "text": "beschreibe bitte kannst du dir etwas merken",
+    "intent": "capabilities"
+  },
+  {
+    "text": "kannst du texte schreiben",
+    "intent": "capabilities"
+  },
+  {
+    "text": "kannst du mir sagen kannst du texte schreiben",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ich möchte wissen kannst du texte schreiben",
+    "intent": "capabilities"
+  },
+  {
+    "text": "erkläre mir bitte kannst du texte schreiben",
+    "intent": "capabilities"
+  },
+  {
+    "text": "eine frage zu deinen funktionen: kannst du texte schreiben",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ist es möglich dass du kannst du texte schreiben",
+    "intent": "capabilities"
+  },
+  {
+    "text": "bist du in der lage kannst du texte schreiben",
+    "intent": "capabilities"
+  },
+  {
+    "text": "hilfst du auch bei der frage: kannst du texte schreiben",
+    "intent": "capabilities"
+  },
+  {
+    "text": "was ist mit der funktion: kannst du texte schreiben",
+    "intent": "capabilities"
+  },
+  {
+    "text": "beschreibe bitte kannst du texte schreiben",
+    "intent": "capabilities"
+  },
+  {
+    "text": "kannst du programmieren",
+    "intent": "capabilities"
+  },
+  {
+    "text": "kannst du mir sagen kannst du programmieren",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ich möchte wissen kannst du programmieren",
+    "intent": "capabilities"
+  },
+  {
+    "text": "erkläre mir bitte kannst du programmieren",
+    "intent": "capabilities"
+  },
+  {
+    "text": "eine frage zu deinen funktionen: kannst du programmieren",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ist es möglich dass du kannst du programmieren",
+    "intent": "capabilities"
+  },
+  {
+    "text": "bist du in der lage kannst du programmieren",
+    "intent": "capabilities"
+  },
+  {
+    "text": "hilfst du auch bei der frage: kannst du programmieren",
+    "intent": "capabilities"
+  },
+  {
+    "text": "was ist mit der funktion: kannst du programmieren",
+    "intent": "capabilities"
+  },
+  {
+    "text": "beschreibe bitte kannst du programmieren",
+    "intent": "capabilities"
+  },
+  {
+    "text": "was kannst du alles machen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "kannst du mir sagen was kannst du alles machen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ich möchte wissen was kannst du alles machen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "erkläre mir bitte was kannst du alles machen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "eine frage zu deinen funktionen: was kannst du alles machen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ist es möglich dass du was kannst du alles machen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "bist du in der lage was kannst du alles machen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "hilfst du auch bei der frage: was kannst du alles machen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "was ist mit der funktion: was kannst du alles machen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "beschreibe bitte was kannst du alles machen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "welche aufgaben kannst du lösen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "kannst du mir sagen welche aufgaben kannst du lösen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ich möchte wissen welche aufgaben kannst du lösen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "erkläre mir bitte welche aufgaben kannst du lösen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "eine frage zu deinen funktionen: welche aufgaben kannst du lösen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "ist es möglich dass du welche aufgaben kannst du lösen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "bist du in der lage welche aufgaben kannst du lösen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "hilfst du auch bei der frage: welche aufgaben kannst du lösen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "was ist mit der funktion: welche aufgaben kannst du lösen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "beschreibe bitte welche aufgaben kannst du lösen",
+    "intent": "capabilities"
+  },
+  {
+    "text": "was ist ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "erkläre mir was ist ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "ich möchte mehr über was ist ein roboter wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "kannst du was ist ein roboter beschreiben",
+    "intent": "robot"
+  },
+  {
+    "text": "meine frage lautet: was ist ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "bitte beantworte: was ist ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "was sollte ich über was ist ein roboter wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "gib mir eine einfache erklärung zu was ist ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "erzähl mir etwas über was ist ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "hilf mir zu verstehen: was ist ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "wie funktioniert ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "erkläre mir wie funktioniert ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "ich möchte mehr über wie funktioniert ein roboter wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "kannst du wie funktioniert ein roboter beschreiben",
+    "intent": "robot"
+  },
+  {
+    "text": "meine frage lautet: wie funktioniert ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "bitte beantworte: wie funktioniert ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "was sollte ich über wie funktioniert ein roboter wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "gib mir eine einfache erklärung zu wie funktioniert ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "erzähl mir etwas über wie funktioniert ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "hilf mir zu verstehen: wie funktioniert ein roboter",
     "intent": "robot"
   },
   {
@@ -200,7 +1284,199 @@
     "intent": "robot"
   },
   {
+    "text": "erkläre mir welche teile hat ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "ich möchte mehr über welche teile hat ein roboter wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "kannst du welche teile hat ein roboter beschreiben",
+    "intent": "robot"
+  },
+  {
+    "text": "meine frage lautet: welche teile hat ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "bitte beantworte: welche teile hat ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "was sollte ich über welche teile hat ein roboter wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "gib mir eine einfache erklärung zu welche teile hat ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "erzähl mir etwas über welche teile hat ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "hilf mir zu verstehen: welche teile hat ein roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "was machen roboter sensor",
+    "intent": "robot"
+  },
+  {
+    "text": "erkläre mir was machen roboter sensor",
+    "intent": "robot"
+  },
+  {
+    "text": "ich möchte mehr über was machen roboter sensor wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "kannst du was machen roboter sensor beschreiben",
+    "intent": "robot"
+  },
+  {
+    "text": "meine frage lautet: was machen roboter sensor",
+    "intent": "robot"
+  },
+  {
+    "text": "bitte beantworte: was machen roboter sensor",
+    "intent": "robot"
+  },
+  {
+    "text": "was sollte ich über was machen roboter sensor wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "gib mir eine einfache erklärung zu was machen roboter sensor",
+    "intent": "robot"
+  },
+  {
+    "text": "erzähl mir etwas über was machen roboter sensor",
+    "intent": "robot"
+  },
+  {
+    "text": "hilf mir zu verstehen: was machen roboter sensor",
+    "intent": "robot"
+  },
+  {
+    "text": "was sind aktoren",
+    "intent": "robot"
+  },
+  {
+    "text": "erkläre mir was sind aktoren",
+    "intent": "robot"
+  },
+  {
+    "text": "ich möchte mehr über was sind aktoren wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "kannst du was sind aktoren beschreiben",
+    "intent": "robot"
+  },
+  {
+    "text": "meine frage lautet: was sind aktoren",
+    "intent": "robot"
+  },
+  {
+    "text": "bitte beantworte: was sind aktoren",
+    "intent": "robot"
+  },
+  {
+    "text": "was sollte ich über was sind aktoren wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "gib mir eine einfache erklärung zu was sind aktoren",
+    "intent": "robot"
+  },
+  {
+    "text": "erzähl mir etwas über was sind aktoren",
+    "intent": "robot"
+  },
+  {
+    "text": "hilf mir zu verstehen: was sind aktoren",
+    "intent": "robot"
+  },
+  {
     "text": "wo werden roboter eingesetzt",
+    "intent": "robot"
+  },
+  {
+    "text": "erkläre mir wo werden roboter eingesetzt",
+    "intent": "robot"
+  },
+  {
+    "text": "ich möchte mehr über wo werden roboter eingesetzt wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "kannst du wo werden roboter eingesetzt beschreiben",
+    "intent": "robot"
+  },
+  {
+    "text": "meine frage lautet: wo werden roboter eingesetzt",
+    "intent": "robot"
+  },
+  {
+    "text": "bitte beantworte: wo werden roboter eingesetzt",
+    "intent": "robot"
+  },
+  {
+    "text": "was sollte ich über wo werden roboter eingesetzt wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "gib mir eine einfache erklärung zu wo werden roboter eingesetzt",
+    "intent": "robot"
+  },
+  {
+    "text": "erzähl mir etwas über wo werden roboter eingesetzt",
+    "intent": "robot"
+  },
+  {
+    "text": "hilf mir zu verstehen: wo werden roboter eingesetzt",
+    "intent": "robot"
+  },
+  {
+    "text": "wie bewegen sich roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "erkläre mir wie bewegen sich roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "ich möchte mehr über wie bewegen sich roboter wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "kannst du wie bewegen sich roboter beschreiben",
+    "intent": "robot"
+  },
+  {
+    "text": "meine frage lautet: wie bewegen sich roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "bitte beantworte: wie bewegen sich roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "was sollte ich über wie bewegen sich roboter wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "gib mir eine einfache erklärung zu wie bewegen sich roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "erzähl mir etwas über wie bewegen sich roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "hilf mir zu verstehen: wie bewegen sich roboter",
     "intent": "robot"
   },
   {
@@ -208,23 +1484,239 @@
     "intent": "robot"
   },
   {
-    "text": "was machen sensoren bei robotern",
+    "text": "erkläre mir können roboter selbstständig arbeiten",
     "intent": "robot"
   },
   {
-    "text": "was sind aktoren bei einem roboter",
+    "text": "ich möchte mehr über können roboter selbstständig arbeiten wissen",
     "intent": "robot"
   },
   {
-    "text": "wie lernt eine künstliche intelligenz",
+    "text": "kannst du können roboter selbstständig arbeiten beschreiben",
+    "intent": "robot"
+  },
+  {
+    "text": "meine frage lautet: können roboter selbstständig arbeiten",
+    "intent": "robot"
+  },
+  {
+    "text": "bitte beantworte: können roboter selbstständig arbeiten",
+    "intent": "robot"
+  },
+  {
+    "text": "was sollte ich über können roboter selbstständig arbeiten wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "gib mir eine einfache erklärung zu können roboter selbstständig arbeiten",
+    "intent": "robot"
+  },
+  {
+    "text": "erzähl mir etwas über können roboter selbstständig arbeiten",
+    "intent": "robot"
+  },
+  {
+    "text": "hilf mir zu verstehen: können roboter selbstständig arbeiten",
+    "intent": "robot"
+  },
+  {
+    "text": "wie erkennt ein roboter hindernisse",
+    "intent": "robot"
+  },
+  {
+    "text": "erkläre mir wie erkennt ein roboter hindernisse",
+    "intent": "robot"
+  },
+  {
+    "text": "ich möchte mehr über wie erkennt ein roboter hindernisse wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "kannst du wie erkennt ein roboter hindernisse beschreiben",
+    "intent": "robot"
+  },
+  {
+    "text": "meine frage lautet: wie erkennt ein roboter hindernisse",
+    "intent": "robot"
+  },
+  {
+    "text": "bitte beantworte: wie erkennt ein roboter hindernisse",
+    "intent": "robot"
+  },
+  {
+    "text": "was sollte ich über wie erkennt ein roboter hindernisse wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "gib mir eine einfache erklärung zu wie erkennt ein roboter hindernisse",
+    "intent": "robot"
+  },
+  {
+    "text": "erzähl mir etwas über wie erkennt ein roboter hindernisse",
+    "intent": "robot"
+  },
+  {
+    "text": "hilf mir zu verstehen: wie erkennt ein roboter hindernisse",
+    "intent": "robot"
+  },
+  {
+    "text": "was ist ein industrieller roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "erkläre mir was ist ein industrieller roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "ich möchte mehr über was ist ein industrieller roboter wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "kannst du was ist ein industrieller roboter beschreiben",
+    "intent": "robot"
+  },
+  {
+    "text": "meine frage lautet: was ist ein industrieller roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "bitte beantworte: was ist ein industrieller roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "was sollte ich über was ist ein industrieller roboter wissen",
+    "intent": "robot"
+  },
+  {
+    "text": "gib mir eine einfache erklärung zu was ist ein industrieller roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "erzähl mir etwas über was ist ein industrieller roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "hilf mir zu verstehen: was ist ein industrieller roboter",
+    "intent": "robot"
+  },
+  {
+    "text": "was ist künstliche intelligenz",
     "intent": "ai"
   },
   {
-    "text": "wo wird künstliche intelligenz verwendet",
+    "text": "erkläre bitte was ist künstliche intelligenz",
     "intent": "ai"
   },
   {
-    "text": "kann eine ki selbst denken",
+    "text": "ich möchte verstehen: was ist künstliche intelligenz",
+    "intent": "ai"
+  },
+  {
+    "text": "kannst du mir was ist künstliche intelligenz erklären",
+    "intent": "ai"
+  },
+  {
+    "text": "meine frage ist was ist künstliche intelligenz",
+    "intent": "ai"
+  },
+  {
+    "text": "was sollte man über was ist künstliche intelligenz wissen",
+    "intent": "ai"
+  },
+  {
+    "text": "gib eine einfache erklärung zu was ist künstliche intelligenz",
+    "intent": "ai"
+  },
+  {
+    "text": "erzähl mir mehr über was ist künstliche intelligenz",
+    "intent": "ai"
+  },
+  {
+    "text": "bitte beantworte die frage: was ist künstliche intelligenz",
+    "intent": "ai"
+  },
+  {
+    "text": "ich lerne gerade über was ist künstliche intelligenz",
+    "intent": "ai"
+  },
+  {
+    "text": "was bedeutet ki",
+    "intent": "ai"
+  },
+  {
+    "text": "erkläre bitte was bedeutet ki",
+    "intent": "ai"
+  },
+  {
+    "text": "ich möchte verstehen: was bedeutet ki",
+    "intent": "ai"
+  },
+  {
+    "text": "kannst du mir was bedeutet ki erklären",
+    "intent": "ai"
+  },
+  {
+    "text": "meine frage ist was bedeutet ki",
+    "intent": "ai"
+  },
+  {
+    "text": "was sollte man über was bedeutet ki wissen",
+    "intent": "ai"
+  },
+  {
+    "text": "gib eine einfache erklärung zu was bedeutet ki",
+    "intent": "ai"
+  },
+  {
+    "text": "erzähl mir mehr über was bedeutet ki",
+    "intent": "ai"
+  },
+  {
+    "text": "bitte beantworte die frage: was bedeutet ki",
+    "intent": "ai"
+  },
+  {
+    "text": "ich lerne gerade über was bedeutet ki",
+    "intent": "ai"
+  },
+  {
+    "text": "wie lernt eine ki",
+    "intent": "ai"
+  },
+  {
+    "text": "erkläre bitte wie lernt eine ki",
+    "intent": "ai"
+  },
+  {
+    "text": "ich möchte verstehen: wie lernt eine ki",
+    "intent": "ai"
+  },
+  {
+    "text": "kannst du mir wie lernt eine ki erklären",
+    "intent": "ai"
+  },
+  {
+    "text": "meine frage ist wie lernt eine ki",
+    "intent": "ai"
+  },
+  {
+    "text": "was sollte man über wie lernt eine ki wissen",
+    "intent": "ai"
+  },
+  {
+    "text": "gib eine einfache erklärung zu wie lernt eine ki",
+    "intent": "ai"
+  },
+  {
+    "text": "erzähl mir mehr über wie lernt eine ki",
+    "intent": "ai"
+  },
+  {
+    "text": "bitte beantworte die frage: wie lernt eine ki",
+    "intent": "ai"
+  },
+  {
+    "text": "ich lerne gerade über wie lernt eine ki",
     "intent": "ai"
   },
   {
@@ -232,43 +1724,799 @@
     "intent": "ai"
   },
   {
-    "text": "was ist der unterschied zwischen ki und roboter",
+    "text": "erkläre bitte was ist maschinelles lernen",
     "intent": "ai"
   },
   {
-    "text": "wie erkennt eine ki muster",
+    "text": "ich möchte verstehen: was ist maschinelles lernen",
     "intent": "ai"
   },
   {
-    "text": "wie speichere ich code auf github",
+    "text": "kannst du mir was ist maschinelles lernen erklären",
+    "intent": "ai"
+  },
+  {
+    "text": "meine frage ist was ist maschinelles lernen",
+    "intent": "ai"
+  },
+  {
+    "text": "was sollte man über was ist maschinelles lernen wissen",
+    "intent": "ai"
+  },
+  {
+    "text": "gib eine einfache erklärung zu was ist maschinelles lernen",
+    "intent": "ai"
+  },
+  {
+    "text": "erzähl mir mehr über was ist maschinelles lernen",
+    "intent": "ai"
+  },
+  {
+    "text": "bitte beantworte die frage: was ist maschinelles lernen",
+    "intent": "ai"
+  },
+  {
+    "text": "ich lerne gerade über was ist maschinelles lernen",
+    "intent": "ai"
+  },
+  {
+    "text": "wo wird ki verwendet",
+    "intent": "ai"
+  },
+  {
+    "text": "erkläre bitte wo wird ki verwendet",
+    "intent": "ai"
+  },
+  {
+    "text": "ich möchte verstehen: wo wird ki verwendet",
+    "intent": "ai"
+  },
+  {
+    "text": "kannst du mir wo wird ki verwendet erklären",
+    "intent": "ai"
+  },
+  {
+    "text": "meine frage ist wo wird ki verwendet",
+    "intent": "ai"
+  },
+  {
+    "text": "was sollte man über wo wird ki verwendet wissen",
+    "intent": "ai"
+  },
+  {
+    "text": "gib eine einfache erklärung zu wo wird ki verwendet",
+    "intent": "ai"
+  },
+  {
+    "text": "erzähl mir mehr über wo wird ki verwendet",
+    "intent": "ai"
+  },
+  {
+    "text": "bitte beantworte die frage: wo wird ki verwendet",
+    "intent": "ai"
+  },
+  {
+    "text": "ich lerne gerade über wo wird ki verwendet",
+    "intent": "ai"
+  },
+  {
+    "text": "kann eine ki selbst denken",
+    "intent": "ai"
+  },
+  {
+    "text": "erkläre bitte kann eine ki selbst denken",
+    "intent": "ai"
+  },
+  {
+    "text": "ich möchte verstehen: kann eine ki selbst denken",
+    "intent": "ai"
+  },
+  {
+    "text": "kannst du mir kann eine ki selbst denken erklären",
+    "intent": "ai"
+  },
+  {
+    "text": "meine frage ist kann eine ki selbst denken",
+    "intent": "ai"
+  },
+  {
+    "text": "was sollte man über kann eine ki selbst denken wissen",
+    "intent": "ai"
+  },
+  {
+    "text": "gib eine einfache erklärung zu kann eine ki selbst denken",
+    "intent": "ai"
+  },
+  {
+    "text": "erzähl mir mehr über kann eine ki selbst denken",
+    "intent": "ai"
+  },
+  {
+    "text": "bitte beantworte die frage: kann eine ki selbst denken",
+    "intent": "ai"
+  },
+  {
+    "text": "ich lerne gerade über kann eine ki selbst denken",
+    "intent": "ai"
+  },
+  {
+    "text": "wie erkennt ki muster",
+    "intent": "ai"
+  },
+  {
+    "text": "erkläre bitte wie erkennt ki muster",
+    "intent": "ai"
+  },
+  {
+    "text": "ich möchte verstehen: wie erkennt ki muster",
+    "intent": "ai"
+  },
+  {
+    "text": "kannst du mir wie erkennt ki muster erklären",
+    "intent": "ai"
+  },
+  {
+    "text": "meine frage ist wie erkennt ki muster",
+    "intent": "ai"
+  },
+  {
+    "text": "was sollte man über wie erkennt ki muster wissen",
+    "intent": "ai"
+  },
+  {
+    "text": "gib eine einfache erklärung zu wie erkennt ki muster",
+    "intent": "ai"
+  },
+  {
+    "text": "erzähl mir mehr über wie erkennt ki muster",
+    "intent": "ai"
+  },
+  {
+    "text": "bitte beantworte die frage: wie erkennt ki muster",
+    "intent": "ai"
+  },
+  {
+    "text": "ich lerne gerade über wie erkennt ki muster",
+    "intent": "ai"
+  },
+  {
+    "text": "was ist generative ki",
+    "intent": "ai"
+  },
+  {
+    "text": "erkläre bitte was ist generative ki",
+    "intent": "ai"
+  },
+  {
+    "text": "ich möchte verstehen: was ist generative ki",
+    "intent": "ai"
+  },
+  {
+    "text": "kannst du mir was ist generative ki erklären",
+    "intent": "ai"
+  },
+  {
+    "text": "meine frage ist was ist generative ki",
+    "intent": "ai"
+  },
+  {
+    "text": "was sollte man über was ist generative ki wissen",
+    "intent": "ai"
+  },
+  {
+    "text": "gib eine einfache erklärung zu was ist generative ki",
+    "intent": "ai"
+  },
+  {
+    "text": "erzähl mir mehr über was ist generative ki",
+    "intent": "ai"
+  },
+  {
+    "text": "bitte beantworte die frage: was ist generative ki",
+    "intent": "ai"
+  },
+  {
+    "text": "ich lerne gerade über was ist generative ki",
+    "intent": "ai"
+  },
+  {
+    "text": "was sind daten für ki",
+    "intent": "ai"
+  },
+  {
+    "text": "erkläre bitte was sind daten für ki",
+    "intent": "ai"
+  },
+  {
+    "text": "ich möchte verstehen: was sind daten für ki",
+    "intent": "ai"
+  },
+  {
+    "text": "kannst du mir was sind daten für ki erklären",
+    "intent": "ai"
+  },
+  {
+    "text": "meine frage ist was sind daten für ki",
+    "intent": "ai"
+  },
+  {
+    "text": "was sollte man über was sind daten für ki wissen",
+    "intent": "ai"
+  },
+  {
+    "text": "gib eine einfache erklärung zu was sind daten für ki",
+    "intent": "ai"
+  },
+  {
+    "text": "erzähl mir mehr über was sind daten für ki",
+    "intent": "ai"
+  },
+  {
+    "text": "bitte beantworte die frage: was sind daten für ki",
+    "intent": "ai"
+  },
+  {
+    "text": "ich lerne gerade über was sind daten für ki",
+    "intent": "ai"
+  },
+  {
+    "text": "welche grenzen hat künstliche intelligenz",
+    "intent": "ai"
+  },
+  {
+    "text": "erkläre bitte welche grenzen hat künstliche intelligenz",
+    "intent": "ai"
+  },
+  {
+    "text": "ich möchte verstehen: welche grenzen hat künstliche intelligenz",
+    "intent": "ai"
+  },
+  {
+    "text": "kannst du mir welche grenzen hat künstliche intelligenz erklären",
+    "intent": "ai"
+  },
+  {
+    "text": "meine frage ist welche grenzen hat künstliche intelligenz",
+    "intent": "ai"
+  },
+  {
+    "text": "was sollte man über welche grenzen hat künstliche intelligenz wissen",
+    "intent": "ai"
+  },
+  {
+    "text": "gib eine einfache erklärung zu welche grenzen hat künstliche intelligenz",
+    "intent": "ai"
+  },
+  {
+    "text": "erzähl mir mehr über welche grenzen hat künstliche intelligenz",
+    "intent": "ai"
+  },
+  {
+    "text": "bitte beantworte die frage: welche grenzen hat künstliche intelligenz",
+    "intent": "ai"
+  },
+  {
+    "text": "ich lerne gerade über welche grenzen hat künstliche intelligenz",
+    "intent": "ai"
+  },
+  {
+    "text": "was ist github",
     "intent": "github"
   },
   {
-    "text": "was ist ein github repository",
+    "text": "erkläre mir was ist github",
     "intent": "github"
   },
   {
-    "text": "wie funktionieren github actions",
+    "text": "ich habe eine frage: was ist github",
     "intent": "github"
   },
   {
-    "text": "kann github meine website veröffentlichen",
+    "text": "wie geht was ist github",
     "intent": "github"
   },
   {
-    "text": "was bedeutet commit bei github",
+    "text": "kannst du was ist github einfach erklären",
     "intent": "github"
   },
   {
-    "text": "wie lade ich ein projekt zu github hoch",
+    "text": "was muss ich über was ist github wissen",
     "intent": "github"
   },
   {
-    "text": "was sind neuronen in einem netz",
+    "text": "hilf mir bei was ist github",
+    "intent": "github"
+  },
+  {
+    "text": "ich möchte verstehen: was ist github",
+    "intent": "github"
+  },
+  {
+    "text": "bitte erkläre was ist github schritt für schritt",
+    "intent": "github"
+  },
+  {
+    "text": "erzähl mir etwas zu was ist github",
+    "intent": "github"
+  },
+  {
+    "text": "was ist ein repository",
+    "intent": "github"
+  },
+  {
+    "text": "erkläre mir was ist ein repository",
+    "intent": "github"
+  },
+  {
+    "text": "ich habe eine frage: was ist ein repository",
+    "intent": "github"
+  },
+  {
+    "text": "wie geht was ist ein repository",
+    "intent": "github"
+  },
+  {
+    "text": "kannst du was ist ein repository einfach erklären",
+    "intent": "github"
+  },
+  {
+    "text": "was muss ich über was ist ein repository wissen",
+    "intent": "github"
+  },
+  {
+    "text": "hilf mir bei was ist ein repository",
+    "intent": "github"
+  },
+  {
+    "text": "ich möchte verstehen: was ist ein repository",
+    "intent": "github"
+  },
+  {
+    "text": "bitte erkläre was ist ein repository schritt für schritt",
+    "intent": "github"
+  },
+  {
+    "text": "erzähl mir etwas zu was ist ein repository",
+    "intent": "github"
+  },
+  {
+    "text": "wie funktioniert github actions",
+    "intent": "github"
+  },
+  {
+    "text": "erkläre mir wie funktioniert github actions",
+    "intent": "github"
+  },
+  {
+    "text": "ich habe eine frage: wie funktioniert github actions",
+    "intent": "github"
+  },
+  {
+    "text": "wie geht wie funktioniert github actions",
+    "intent": "github"
+  },
+  {
+    "text": "kannst du wie funktioniert github actions einfach erklären",
+    "intent": "github"
+  },
+  {
+    "text": "was muss ich über wie funktioniert github actions wissen",
+    "intent": "github"
+  },
+  {
+    "text": "hilf mir bei wie funktioniert github actions",
+    "intent": "github"
+  },
+  {
+    "text": "ich möchte verstehen: wie funktioniert github actions",
+    "intent": "github"
+  },
+  {
+    "text": "bitte erkläre wie funktioniert github actions schritt für schritt",
+    "intent": "github"
+  },
+  {
+    "text": "erzähl mir etwas zu wie funktioniert github actions",
+    "intent": "github"
+  },
+  {
+    "text": "was ist ein commit",
+    "intent": "github"
+  },
+  {
+    "text": "erkläre mir was ist ein commit",
+    "intent": "github"
+  },
+  {
+    "text": "ich habe eine frage: was ist ein commit",
+    "intent": "github"
+  },
+  {
+    "text": "wie geht was ist ein commit",
+    "intent": "github"
+  },
+  {
+    "text": "kannst du was ist ein commit einfach erklären",
+    "intent": "github"
+  },
+  {
+    "text": "was muss ich über was ist ein commit wissen",
+    "intent": "github"
+  },
+  {
+    "text": "hilf mir bei was ist ein commit",
+    "intent": "github"
+  },
+  {
+    "text": "ich möchte verstehen: was ist ein commit",
+    "intent": "github"
+  },
+  {
+    "text": "bitte erkläre was ist ein commit schritt für schritt",
+    "intent": "github"
+  },
+  {
+    "text": "erzähl mir etwas zu was ist ein commit",
+    "intent": "github"
+  },
+  {
+    "text": "wie veröffentliche ich eine website",
+    "intent": "github"
+  },
+  {
+    "text": "erkläre mir wie veröffentliche ich eine website",
+    "intent": "github"
+  },
+  {
+    "text": "ich habe eine frage: wie veröffentliche ich eine website",
+    "intent": "github"
+  },
+  {
+    "text": "wie geht wie veröffentliche ich eine website",
+    "intent": "github"
+  },
+  {
+    "text": "kannst du wie veröffentliche ich eine website einfach erklären",
+    "intent": "github"
+  },
+  {
+    "text": "was muss ich über wie veröffentliche ich eine website wissen",
+    "intent": "github"
+  },
+  {
+    "text": "hilf mir bei wie veröffentliche ich eine website",
+    "intent": "github"
+  },
+  {
+    "text": "ich möchte verstehen: wie veröffentliche ich eine website",
+    "intent": "github"
+  },
+  {
+    "text": "bitte erkläre wie veröffentliche ich eine website schritt für schritt",
+    "intent": "github"
+  },
+  {
+    "text": "erzähl mir etwas zu wie veröffentliche ich eine website",
+    "intent": "github"
+  },
+  {
+    "text": "wie lade ich code hoch",
+    "intent": "github"
+  },
+  {
+    "text": "erkläre mir wie lade ich code hoch",
+    "intent": "github"
+  },
+  {
+    "text": "ich habe eine frage: wie lade ich code hoch",
+    "intent": "github"
+  },
+  {
+    "text": "wie geht wie lade ich code hoch",
+    "intent": "github"
+  },
+  {
+    "text": "kannst du wie lade ich code hoch einfach erklären",
+    "intent": "github"
+  },
+  {
+    "text": "was muss ich über wie lade ich code hoch wissen",
+    "intent": "github"
+  },
+  {
+    "text": "hilf mir bei wie lade ich code hoch",
+    "intent": "github"
+  },
+  {
+    "text": "ich möchte verstehen: wie lade ich code hoch",
+    "intent": "github"
+  },
+  {
+    "text": "bitte erkläre wie lade ich code hoch schritt für schritt",
+    "intent": "github"
+  },
+  {
+    "text": "erzähl mir etwas zu wie lade ich code hoch",
+    "intent": "github"
+  },
+  {
+    "text": "was ist ein branch",
+    "intent": "github"
+  },
+  {
+    "text": "erkläre mir was ist ein branch",
+    "intent": "github"
+  },
+  {
+    "text": "ich habe eine frage: was ist ein branch",
+    "intent": "github"
+  },
+  {
+    "text": "wie geht was ist ein branch",
+    "intent": "github"
+  },
+  {
+    "text": "kannst du was ist ein branch einfach erklären",
+    "intent": "github"
+  },
+  {
+    "text": "was muss ich über was ist ein branch wissen",
+    "intent": "github"
+  },
+  {
+    "text": "hilf mir bei was ist ein branch",
+    "intent": "github"
+  },
+  {
+    "text": "ich möchte verstehen: was ist ein branch",
+    "intent": "github"
+  },
+  {
+    "text": "bitte erkläre was ist ein branch schritt für schritt",
+    "intent": "github"
+  },
+  {
+    "text": "erzähl mir etwas zu was ist ein branch",
+    "intent": "github"
+  },
+  {
+    "text": "wofür braucht man github pages",
+    "intent": "github"
+  },
+  {
+    "text": "erkläre mir wofür braucht man github pages",
+    "intent": "github"
+  },
+  {
+    "text": "ich habe eine frage: wofür braucht man github pages",
+    "intent": "github"
+  },
+  {
+    "text": "wie geht wofür braucht man github pages",
+    "intent": "github"
+  },
+  {
+    "text": "kannst du wofür braucht man github pages einfach erklären",
+    "intent": "github"
+  },
+  {
+    "text": "was muss ich über wofür braucht man github pages wissen",
+    "intent": "github"
+  },
+  {
+    "text": "hilf mir bei wofür braucht man github pages",
+    "intent": "github"
+  },
+  {
+    "text": "ich möchte verstehen: wofür braucht man github pages",
+    "intent": "github"
+  },
+  {
+    "text": "bitte erkläre wofür braucht man github pages schritt für schritt",
+    "intent": "github"
+  },
+  {
+    "text": "erzähl mir etwas zu wofür braucht man github pages",
+    "intent": "github"
+  },
+  {
+    "text": "wie funktioniert versionskontrolle",
+    "intent": "github"
+  },
+  {
+    "text": "erkläre mir wie funktioniert versionskontrolle",
+    "intent": "github"
+  },
+  {
+    "text": "ich habe eine frage: wie funktioniert versionskontrolle",
+    "intent": "github"
+  },
+  {
+    "text": "wie geht wie funktioniert versionskontrolle",
+    "intent": "github"
+  },
+  {
+    "text": "kannst du wie funktioniert versionskontrolle einfach erklären",
+    "intent": "github"
+  },
+  {
+    "text": "was muss ich über wie funktioniert versionskontrolle wissen",
+    "intent": "github"
+  },
+  {
+    "text": "hilf mir bei wie funktioniert versionskontrolle",
+    "intent": "github"
+  },
+  {
+    "text": "ich möchte verstehen: wie funktioniert versionskontrolle",
+    "intent": "github"
+  },
+  {
+    "text": "bitte erkläre wie funktioniert versionskontrolle schritt für schritt",
+    "intent": "github"
+  },
+  {
+    "text": "erzähl mir etwas zu wie funktioniert versionskontrolle",
+    "intent": "github"
+  },
+  {
+    "text": "wie erstelle ich ein github projekt",
+    "intent": "github"
+  },
+  {
+    "text": "erkläre mir wie erstelle ich ein github projekt",
+    "intent": "github"
+  },
+  {
+    "text": "ich habe eine frage: wie erstelle ich ein github projekt",
+    "intent": "github"
+  },
+  {
+    "text": "wie geht wie erstelle ich ein github projekt",
+    "intent": "github"
+  },
+  {
+    "text": "kannst du wie erstelle ich ein github projekt einfach erklären",
+    "intent": "github"
+  },
+  {
+    "text": "was muss ich über wie erstelle ich ein github projekt wissen",
+    "intent": "github"
+  },
+  {
+    "text": "hilf mir bei wie erstelle ich ein github projekt",
+    "intent": "github"
+  },
+  {
+    "text": "ich möchte verstehen: wie erstelle ich ein github projekt",
+    "intent": "github"
+  },
+  {
+    "text": "bitte erkläre wie erstelle ich ein github projekt schritt für schritt",
+    "intent": "github"
+  },
+  {
+    "text": "erzähl mir etwas zu wie erstelle ich ein github projekt",
+    "intent": "github"
+  },
+  {
+    "text": "was ist ein neuronales netz",
     "intent": "neural"
   },
   {
-    "text": "was sind gewichte in einem neuronalen netz",
+    "text": "erkläre bitte was ist ein neuronales netz",
+    "intent": "neural"
+  },
+  {
+    "text": "ich möchte verstehen: was ist ein neuronales netz",
+    "intent": "neural"
+  },
+  {
+    "text": "kannst du was ist ein neuronales netz einfach erklären",
+    "intent": "neural"
+  },
+  {
+    "text": "meine frage lautet was ist ein neuronales netz",
+    "intent": "neural"
+  },
+  {
+    "text": "was sollte ich über was ist ein neuronales netz wissen",
+    "intent": "neural"
+  },
+  {
+    "text": "gib mir ein beispiel für was ist ein neuronales netz",
+    "intent": "neural"
+  },
+  {
+    "text": "erzähl mir mehr über was ist ein neuronales netz",
+    "intent": "neural"
+  },
+  {
+    "text": "bitte erkläre was ist ein neuronales netz für anfänger",
+    "intent": "neural"
+  },
+  {
+    "text": "hilf mir bei dem thema was ist ein neuronales netz",
+    "intent": "neural"
+  },
+  {
+    "text": "wie funktionieren neuronen",
+    "intent": "neural"
+  },
+  {
+    "text": "erkläre bitte wie funktionieren neuronen",
+    "intent": "neural"
+  },
+  {
+    "text": "ich möchte verstehen: wie funktionieren neuronen",
+    "intent": "neural"
+  },
+  {
+    "text": "kannst du wie funktionieren neuronen einfach erklären",
+    "intent": "neural"
+  },
+  {
+    "text": "meine frage lautet wie funktionieren neuronen",
+    "intent": "neural"
+  },
+  {
+    "text": "was sollte ich über wie funktionieren neuronen wissen",
+    "intent": "neural"
+  },
+  {
+    "text": "gib mir ein beispiel für wie funktionieren neuronen",
+    "intent": "neural"
+  },
+  {
+    "text": "erzähl mir mehr über wie funktionieren neuronen",
+    "intent": "neural"
+  },
+  {
+    "text": "bitte erkläre wie funktionieren neuronen für anfänger",
+    "intent": "neural"
+  },
+  {
+    "text": "hilf mir bei dem thema wie funktionieren neuronen",
+    "intent": "neural"
+  },
+  {
+    "text": "was sind gewichte im netz",
+    "intent": "neural"
+  },
+  {
+    "text": "erkläre bitte was sind gewichte im netz",
+    "intent": "neural"
+  },
+  {
+    "text": "ich möchte verstehen: was sind gewichte im netz",
+    "intent": "neural"
+  },
+  {
+    "text": "kannst du was sind gewichte im netz einfach erklären",
+    "intent": "neural"
+  },
+  {
+    "text": "meine frage lautet was sind gewichte im netz",
+    "intent": "neural"
+  },
+  {
+    "text": "was sollte ich über was sind gewichte im netz wissen",
+    "intent": "neural"
+  },
+  {
+    "text": "gib mir ein beispiel für was sind gewichte im netz",
+    "intent": "neural"
+  },
+  {
+    "text": "erzähl mir mehr über was sind gewichte im netz",
+    "intent": "neural"
+  },
+  {
+    "text": "bitte erkläre was sind gewichte im netz für anfänger",
+    "intent": "neural"
+  },
+  {
+    "text": "hilf mir bei dem thema was sind gewichte im netz",
     "intent": "neural"
   },
   {
@@ -276,7 +2524,39 @@
     "intent": "neural"
   },
   {
-    "text": "wie lernt ein neuronales netz aus beispielen",
+    "text": "erkläre bitte was bedeutet training bei neuronalen netzen",
+    "intent": "neural"
+  },
+  {
+    "text": "ich möchte verstehen: was bedeutet training bei neuronalen netzen",
+    "intent": "neural"
+  },
+  {
+    "text": "kannst du was bedeutet training bei neuronalen netzen einfach erklären",
+    "intent": "neural"
+  },
+  {
+    "text": "meine frage lautet was bedeutet training bei neuronalen netzen",
+    "intent": "neural"
+  },
+  {
+    "text": "was sollte ich über was bedeutet training bei neuronalen netzen wissen",
+    "intent": "neural"
+  },
+  {
+    "text": "gib mir ein beispiel für was bedeutet training bei neuronalen netzen",
+    "intent": "neural"
+  },
+  {
+    "text": "erzähl mir mehr über was bedeutet training bei neuronalen netzen",
+    "intent": "neural"
+  },
+  {
+    "text": "bitte erkläre was bedeutet training bei neuronalen netzen für anfänger",
+    "intent": "neural"
+  },
+  {
+    "text": "hilf mir bei dem thema was bedeutet training bei neuronalen netzen",
     "intent": "neural"
   },
   {
@@ -284,11 +2564,399 @@
     "intent": "neural"
   },
   {
-    "text": "was bedeutet overfitting",
+    "text": "erkläre bitte was ist ein trainingsdatensatz",
     "intent": "neural"
   },
   {
+    "text": "ich möchte verstehen: was ist ein trainingsdatensatz",
+    "intent": "neural"
+  },
+  {
+    "text": "kannst du was ist ein trainingsdatensatz einfach erklären",
+    "intent": "neural"
+  },
+  {
+    "text": "meine frage lautet was ist ein trainingsdatensatz",
+    "intent": "neural"
+  },
+  {
+    "text": "was sollte ich über was ist ein trainingsdatensatz wissen",
+    "intent": "neural"
+  },
+  {
+    "text": "gib mir ein beispiel für was ist ein trainingsdatensatz",
+    "intent": "neural"
+  },
+  {
+    "text": "erzähl mir mehr über was ist ein trainingsdatensatz",
+    "intent": "neural"
+  },
+  {
+    "text": "bitte erkläre was ist ein trainingsdatensatz für anfänger",
+    "intent": "neural"
+  },
+  {
+    "text": "hilf mir bei dem thema was ist ein trainingsdatensatz",
+    "intent": "neural"
+  },
+  {
+    "text": "was ist overfitting",
+    "intent": "neural"
+  },
+  {
+    "text": "erkläre bitte was ist overfitting",
+    "intent": "neural"
+  },
+  {
+    "text": "ich möchte verstehen: was ist overfitting",
+    "intent": "neural"
+  },
+  {
+    "text": "kannst du was ist overfitting einfach erklären",
+    "intent": "neural"
+  },
+  {
+    "text": "meine frage lautet was ist overfitting",
+    "intent": "neural"
+  },
+  {
+    "text": "was sollte ich über was ist overfitting wissen",
+    "intent": "neural"
+  },
+  {
+    "text": "gib mir ein beispiel für was ist overfitting",
+    "intent": "neural"
+  },
+  {
+    "text": "erzähl mir mehr über was ist overfitting",
+    "intent": "neural"
+  },
+  {
+    "text": "bitte erkläre was ist overfitting für anfänger",
+    "intent": "neural"
+  },
+  {
+    "text": "hilf mir bei dem thema was ist overfitting",
+    "intent": "neural"
+  },
+  {
+    "text": "was ist eine aktivierungsfunktion",
+    "intent": "neural"
+  },
+  {
+    "text": "erkläre bitte was ist eine aktivierungsfunktion",
+    "intent": "neural"
+  },
+  {
+    "text": "ich möchte verstehen: was ist eine aktivierungsfunktion",
+    "intent": "neural"
+  },
+  {
+    "text": "kannst du was ist eine aktivierungsfunktion einfach erklären",
+    "intent": "neural"
+  },
+  {
+    "text": "meine frage lautet was ist eine aktivierungsfunktion",
+    "intent": "neural"
+  },
+  {
+    "text": "was sollte ich über was ist eine aktivierungsfunktion wissen",
+    "intent": "neural"
+  },
+  {
+    "text": "gib mir ein beispiel für was ist eine aktivierungsfunktion",
+    "intent": "neural"
+  },
+  {
+    "text": "erzähl mir mehr über was ist eine aktivierungsfunktion",
+    "intent": "neural"
+  },
+  {
+    "text": "bitte erkläre was ist eine aktivierungsfunktion für anfänger",
+    "intent": "neural"
+  },
+  {
+    "text": "hilf mir bei dem thema was ist eine aktivierungsfunktion",
+    "intent": "neural"
+  },
+  {
+    "text": "wie funktioniert backpropagation",
+    "intent": "neural"
+  },
+  {
+    "text": "erkläre bitte wie funktioniert backpropagation",
+    "intent": "neural"
+  },
+  {
+    "text": "ich möchte verstehen: wie funktioniert backpropagation",
+    "intent": "neural"
+  },
+  {
+    "text": "kannst du wie funktioniert backpropagation einfach erklären",
+    "intent": "neural"
+  },
+  {
+    "text": "meine frage lautet wie funktioniert backpropagation",
+    "intent": "neural"
+  },
+  {
+    "text": "was sollte ich über wie funktioniert backpropagation wissen",
+    "intent": "neural"
+  },
+  {
+    "text": "gib mir ein beispiel für wie funktioniert backpropagation",
+    "intent": "neural"
+  },
+  {
+    "text": "erzähl mir mehr über wie funktioniert backpropagation",
+    "intent": "neural"
+  },
+  {
+    "text": "bitte erkläre wie funktioniert backpropagation für anfänger",
+    "intent": "neural"
+  },
+  {
+    "text": "hilf mir bei dem thema wie funktioniert backpropagation",
+    "intent": "neural"
+  },
+  {
+    "text": "was ist ein input layer",
+    "intent": "neural"
+  },
+  {
+    "text": "erkläre bitte was ist ein input layer",
+    "intent": "neural"
+  },
+  {
+    "text": "ich möchte verstehen: was ist ein input layer",
+    "intent": "neural"
+  },
+  {
+    "text": "kannst du was ist ein input layer einfach erklären",
+    "intent": "neural"
+  },
+  {
+    "text": "meine frage lautet was ist ein input layer",
+    "intent": "neural"
+  },
+  {
+    "text": "was sollte ich über was ist ein input layer wissen",
+    "intent": "neural"
+  },
+  {
+    "text": "gib mir ein beispiel für was ist ein input layer",
+    "intent": "neural"
+  },
+  {
+    "text": "erzähl mir mehr über was ist ein input layer",
+    "intent": "neural"
+  },
+  {
+    "text": "bitte erkläre was ist ein input layer für anfänger",
+    "intent": "neural"
+  },
+  {
+    "text": "hilf mir bei dem thema was ist ein input layer",
+    "intent": "neural"
+  },
+  {
+    "text": "was ist ein hidden layer",
+    "intent": "neural"
+  },
+  {
+    "text": "erkläre bitte was ist ein hidden layer",
+    "intent": "neural"
+  },
+  {
+    "text": "ich möchte verstehen: was ist ein hidden layer",
+    "intent": "neural"
+  },
+  {
+    "text": "kannst du was ist ein hidden layer einfach erklären",
+    "intent": "neural"
+  },
+  {
+    "text": "meine frage lautet was ist ein hidden layer",
+    "intent": "neural"
+  },
+  {
+    "text": "was sollte ich über was ist ein hidden layer wissen",
+    "intent": "neural"
+  },
+  {
+    "text": "gib mir ein beispiel für was ist ein hidden layer",
+    "intent": "neural"
+  },
+  {
+    "text": "erzähl mir mehr über was ist ein hidden layer",
+    "intent": "neural"
+  },
+  {
+    "text": "bitte erkläre was ist ein hidden layer für anfänger",
+    "intent": "neural"
+  },
+  {
+    "text": "hilf mir bei dem thema was ist ein hidden layer",
+    "intent": "neural"
+  },
+  {
+    "text": "wie lernst du",
+    "intent": "learning"
+  },
+  {
+    "text": "erkläre mir wie lernst du",
+    "intent": "learning"
+  },
+  {
+    "text": "ich möchte wissen wie lernst du",
+    "intent": "learning"
+  },
+  {
+    "text": "kannst du beschreiben wie lernst du",
+    "intent": "learning"
+  },
+  {
+    "text": "meine frage zum lernen: wie lernst du",
+    "intent": "learning"
+  },
+  {
+    "text": "wie genau funktioniert wie lernst du",
+    "intent": "learning"
+  },
+  {
+    "text": "bitte erkläre wie lernst du einfach",
+    "intent": "learning"
+  },
+  {
+    "text": "erzähl mir mehr über wie lernst du",
+    "intent": "learning"
+  },
+  {
+    "text": "was passiert wenn wie lernst du",
+    "intent": "learning"
+  },
+  {
+    "text": "hilf mir zu verstehen: wie lernst du",
+    "intent": "learning"
+  },
+  {
+    "text": "wie trainierst du",
+    "intent": "learning"
+  },
+  {
+    "text": "erkläre mir wie trainierst du",
+    "intent": "learning"
+  },
+  {
+    "text": "ich möchte wissen wie trainierst du",
+    "intent": "learning"
+  },
+  {
+    "text": "kannst du beschreiben wie trainierst du",
+    "intent": "learning"
+  },
+  {
+    "text": "meine frage zum lernen: wie trainierst du",
+    "intent": "learning"
+  },
+  {
+    "text": "wie genau funktioniert wie trainierst du",
+    "intent": "learning"
+  },
+  {
+    "text": "bitte erkläre wie trainierst du einfach",
+    "intent": "learning"
+  },
+  {
+    "text": "erzähl mir mehr über wie trainierst du",
+    "intent": "learning"
+  },
+  {
+    "text": "was passiert wenn wie trainierst du",
+    "intent": "learning"
+  },
+  {
+    "text": "hilf mir zu verstehen: wie trainierst du",
+    "intent": "learning"
+  },
+  {
+    "text": "wie wirst du besser",
+    "intent": "learning"
+  },
+  {
+    "text": "erkläre mir wie wirst du besser",
+    "intent": "learning"
+  },
+  {
+    "text": "ich möchte wissen wie wirst du besser",
+    "intent": "learning"
+  },
+  {
+    "text": "kannst du beschreiben wie wirst du besser",
+    "intent": "learning"
+  },
+  {
+    "text": "meine frage zum lernen: wie wirst du besser",
+    "intent": "learning"
+  },
+  {
+    "text": "wie genau funktioniert wie wirst du besser",
+    "intent": "learning"
+  },
+  {
+    "text": "bitte erkläre wie wirst du besser einfach",
+    "intent": "learning"
+  },
+  {
+    "text": "erzähl mir mehr über wie wirst du besser",
+    "intent": "learning"
+  },
+  {
+    "text": "was passiert wenn wie wirst du besser",
+    "intent": "learning"
+  },
+  {
+    "text": "hilf mir zu verstehen: wie wirst du besser",
+    "intent": "learning"
+  },
+  {
     "text": "kannst du aus meinen antworten lernen",
+    "intent": "learning"
+  },
+  {
+    "text": "erkläre mir kannst du aus meinen antworten lernen",
+    "intent": "learning"
+  },
+  {
+    "text": "ich möchte wissen kannst du aus meinen antworten lernen",
+    "intent": "learning"
+  },
+  {
+    "text": "kannst du beschreiben kannst du aus meinen antworten lernen",
+    "intent": "learning"
+  },
+  {
+    "text": "meine frage zum lernen: kannst du aus meinen antworten lernen",
+    "intent": "learning"
+  },
+  {
+    "text": "wie genau funktioniert kannst du aus meinen antworten lernen",
+    "intent": "learning"
+  },
+  {
+    "text": "bitte erkläre kannst du aus meinen antworten lernen einfach",
+    "intent": "learning"
+  },
+  {
+    "text": "erzähl mir mehr über kannst du aus meinen antworten lernen",
+    "intent": "learning"
+  },
+  {
+    "text": "was passiert wenn kannst du aus meinen antworten lernen",
+    "intent": "learning"
+  },
+  {
+    "text": "hilf mir zu verstehen: kannst du aus meinen antworten lernen",
     "intent": "learning"
   },
   {
@@ -296,15 +2964,79 @@
     "intent": "learning"
   },
   {
-    "text": "was passiert beim trainieren",
+    "text": "erkläre mir wie speicherst du neues wissen",
     "intent": "learning"
   },
   {
-    "text": "wie überprüfst du deine antworten",
+    "text": "ich möchte wissen wie speicherst du neues wissen",
     "intent": "learning"
   },
   {
-    "text": "kannst du dein wissen aktualisieren",
+    "text": "kannst du beschreiben wie speicherst du neues wissen",
+    "intent": "learning"
+  },
+  {
+    "text": "meine frage zum lernen: wie speicherst du neues wissen",
+    "intent": "learning"
+  },
+  {
+    "text": "wie genau funktioniert wie speicherst du neues wissen",
+    "intent": "learning"
+  },
+  {
+    "text": "bitte erkläre wie speicherst du neues wissen einfach",
+    "intent": "learning"
+  },
+  {
+    "text": "erzähl mir mehr über wie speicherst du neues wissen",
+    "intent": "learning"
+  },
+  {
+    "text": "was passiert wenn wie speicherst du neues wissen",
+    "intent": "learning"
+  },
+  {
+    "text": "hilf mir zu verstehen: wie speicherst du neues wissen",
+    "intent": "learning"
+  },
+  {
+    "text": "wie überprüfst du antworten",
+    "intent": "learning"
+  },
+  {
+    "text": "erkläre mir wie überprüfst du antworten",
+    "intent": "learning"
+  },
+  {
+    "text": "ich möchte wissen wie überprüfst du antworten",
+    "intent": "learning"
+  },
+  {
+    "text": "kannst du beschreiben wie überprüfst du antworten",
+    "intent": "learning"
+  },
+  {
+    "text": "meine frage zum lernen: wie überprüfst du antworten",
+    "intent": "learning"
+  },
+  {
+    "text": "wie genau funktioniert wie überprüfst du antworten",
+    "intent": "learning"
+  },
+  {
+    "text": "bitte erkläre wie überprüfst du antworten einfach",
+    "intent": "learning"
+  },
+  {
+    "text": "erzähl mir mehr über wie überprüfst du antworten",
+    "intent": "learning"
+  },
+  {
+    "text": "was passiert wenn wie überprüfst du antworten",
+    "intent": "learning"
+  },
+  {
+    "text": "hilf mir zu verstehen: wie überprüfst du antworten",
     "intent": "learning"
   },
   {
@@ -312,7 +3044,359 @@
     "intent": "learning"
   },
   {
+    "text": "erkläre mir wie funktioniert dein lernprozess",
+    "intent": "learning"
+  },
+  {
+    "text": "ich möchte wissen wie funktioniert dein lernprozess",
+    "intent": "learning"
+  },
+  {
+    "text": "kannst du beschreiben wie funktioniert dein lernprozess",
+    "intent": "learning"
+  },
+  {
+    "text": "meine frage zum lernen: wie funktioniert dein lernprozess",
+    "intent": "learning"
+  },
+  {
+    "text": "wie genau funktioniert wie funktioniert dein lernprozess",
+    "intent": "learning"
+  },
+  {
+    "text": "bitte erkläre wie funktioniert dein lernprozess einfach",
+    "intent": "learning"
+  },
+  {
+    "text": "erzähl mir mehr über wie funktioniert dein lernprozess",
+    "intent": "learning"
+  },
+  {
+    "text": "was passiert wenn wie funktioniert dein lernprozess",
+    "intent": "learning"
+  },
+  {
+    "text": "hilf mir zu verstehen: wie funktioniert dein lernprozess",
+    "intent": "learning"
+  },
+  {
+    "text": "kannst du dein wissen aktualisieren",
+    "intent": "learning"
+  },
+  {
+    "text": "erkläre mir kannst du dein wissen aktualisieren",
+    "intent": "learning"
+  },
+  {
+    "text": "ich möchte wissen kannst du dein wissen aktualisieren",
+    "intent": "learning"
+  },
+  {
+    "text": "kannst du beschreiben kannst du dein wissen aktualisieren",
+    "intent": "learning"
+  },
+  {
+    "text": "meine frage zum lernen: kannst du dein wissen aktualisieren",
+    "intent": "learning"
+  },
+  {
+    "text": "wie genau funktioniert kannst du dein wissen aktualisieren",
+    "intent": "learning"
+  },
+  {
+    "text": "bitte erkläre kannst du dein wissen aktualisieren einfach",
+    "intent": "learning"
+  },
+  {
+    "text": "erzähl mir mehr über kannst du dein wissen aktualisieren",
+    "intent": "learning"
+  },
+  {
+    "text": "was passiert wenn kannst du dein wissen aktualisieren",
+    "intent": "learning"
+  },
+  {
+    "text": "hilf mir zu verstehen: kannst du dein wissen aktualisieren",
+    "intent": "learning"
+  },
+  {
+    "text": "was passiert beim trainieren",
+    "intent": "learning"
+  },
+  {
+    "text": "erkläre mir was passiert beim trainieren",
+    "intent": "learning"
+  },
+  {
+    "text": "ich möchte wissen was passiert beim trainieren",
+    "intent": "learning"
+  },
+  {
+    "text": "kannst du beschreiben was passiert beim trainieren",
+    "intent": "learning"
+  },
+  {
+    "text": "meine frage zum lernen: was passiert beim trainieren",
+    "intent": "learning"
+  },
+  {
+    "text": "wie genau funktioniert was passiert beim trainieren",
+    "intent": "learning"
+  },
+  {
+    "text": "bitte erkläre was passiert beim trainieren einfach",
+    "intent": "learning"
+  },
+  {
+    "text": "erzähl mir mehr über was passiert beim trainieren",
+    "intent": "learning"
+  },
+  {
+    "text": "was passiert wenn was passiert beim trainieren",
+    "intent": "learning"
+  },
+  {
+    "text": "hilf mir zu verstehen: was passiert beim trainieren",
+    "intent": "learning"
+  },
+  {
+    "text": "wie nutzt du feedback",
+    "intent": "learning"
+  },
+  {
+    "text": "erkläre mir wie nutzt du feedback",
+    "intent": "learning"
+  },
+  {
+    "text": "ich möchte wissen wie nutzt du feedback",
+    "intent": "learning"
+  },
+  {
+    "text": "kannst du beschreiben wie nutzt du feedback",
+    "intent": "learning"
+  },
+  {
+    "text": "meine frage zum lernen: wie nutzt du feedback",
+    "intent": "learning"
+  },
+  {
+    "text": "wie genau funktioniert wie nutzt du feedback",
+    "intent": "learning"
+  },
+  {
+    "text": "bitte erkläre wie nutzt du feedback einfach",
+    "intent": "learning"
+  },
+  {
+    "text": "erzähl mir mehr über wie nutzt du feedback",
+    "intent": "learning"
+  },
+  {
+    "text": "was passiert wenn wie nutzt du feedback",
+    "intent": "learning"
+  },
+  {
+    "text": "hilf mir zu verstehen: wie nutzt du feedback",
+    "intent": "learning"
+  },
+  {
+    "text": "danke",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke ai pro",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke für deine hilfe",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke für die antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke das war nett",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke das hat geholfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke ich verstehe es jetzt",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke für die schnelle antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke wirklich hilfreich",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke bis hierhin",
+    "intent": "thanks"
+  },
+  {
+    "text": "vielen dank",
+    "intent": "thanks"
+  },
+  {
+    "text": "vielen dank ai pro",
+    "intent": "thanks"
+  },
+  {
+    "text": "vielen dank für deine hilfe",
+    "intent": "thanks"
+  },
+  {
+    "text": "vielen dank für die antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "vielen dank das war nett",
+    "intent": "thanks"
+  },
+  {
+    "text": "vielen dank das hat geholfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "vielen dank ich verstehe es jetzt",
+    "intent": "thanks"
+  },
+  {
+    "text": "vielen dank für die schnelle antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "vielen dank wirklich hilfreich",
+    "intent": "thanks"
+  },
+  {
+    "text": "vielen dank bis hierhin",
+    "intent": "thanks"
+  },
+  {
+    "text": "dankeschön",
+    "intent": "thanks"
+  },
+  {
+    "text": "dankeschön ai pro",
+    "intent": "thanks"
+  },
+  {
+    "text": "dankeschön für deine hilfe",
+    "intent": "thanks"
+  },
+  {
+    "text": "dankeschön für die antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "dankeschön das war nett",
+    "intent": "thanks"
+  },
+  {
+    "text": "dankeschön das hat geholfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "dankeschön ich verstehe es jetzt",
+    "intent": "thanks"
+  },
+  {
+    "text": "dankeschön für die schnelle antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "dankeschön wirklich hilfreich",
+    "intent": "thanks"
+  },
+  {
+    "text": "dankeschön bis hierhin",
+    "intent": "thanks"
+  },
+  {
+    "text": "das hilft mir",
+    "intent": "thanks"
+  },
+  {
+    "text": "das hilft mir ai pro",
+    "intent": "thanks"
+  },
+  {
+    "text": "das hilft mir für deine hilfe",
+    "intent": "thanks"
+  },
+  {
+    "text": "das hilft mir für die antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "das hilft mir das war nett",
+    "intent": "thanks"
+  },
+  {
+    "text": "das hilft mir das hat geholfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "das hilft mir ich verstehe es jetzt",
+    "intent": "thanks"
+  },
+  {
+    "text": "das hilft mir für die schnelle antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "das hilft mir wirklich hilfreich",
+    "intent": "thanks"
+  },
+  {
+    "text": "das hilft mir bis hierhin",
+    "intent": "thanks"
+  },
+  {
     "text": "danke für die erklärung",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke für die erklärung ai pro",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke für die erklärung für deine hilfe",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke für die erklärung für die antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke für die erklärung das war nett",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke für die erklärung das hat geholfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke für die erklärung ich verstehe es jetzt",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke für die erklärung für die schnelle antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke für die erklärung wirklich hilfreich",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke für die erklärung bis hierhin",
     "intent": "thanks"
   },
   {
@@ -320,15 +3404,79 @@
     "intent": "thanks"
   },
   {
-    "text": "das war hilfreich",
+    "text": "super danke ai pro",
     "intent": "thanks"
   },
   {
-    "text": "vielen lieben dank",
+    "text": "super danke für deine hilfe",
     "intent": "thanks"
   },
   {
-    "text": "danke dir",
+    "text": "super danke für die antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "super danke das war nett",
+    "intent": "thanks"
+  },
+  {
+    "text": "super danke das hat geholfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "super danke ich verstehe es jetzt",
+    "intent": "thanks"
+  },
+  {
+    "text": "super danke für die schnelle antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "super danke wirklich hilfreich",
+    "intent": "thanks"
+  },
+  {
+    "text": "super danke bis hierhin",
+    "intent": "thanks"
+  },
+  {
+    "text": "sehr hilfreich",
+    "intent": "thanks"
+  },
+  {
+    "text": "sehr hilfreich ai pro",
+    "intent": "thanks"
+  },
+  {
+    "text": "sehr hilfreich für deine hilfe",
+    "intent": "thanks"
+  },
+  {
+    "text": "sehr hilfreich für die antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "sehr hilfreich das war nett",
+    "intent": "thanks"
+  },
+  {
+    "text": "sehr hilfreich das hat geholfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "sehr hilfreich ich verstehe es jetzt",
+    "intent": "thanks"
+  },
+  {
+    "text": "sehr hilfreich für die schnelle antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "sehr hilfreich wirklich hilfreich",
+    "intent": "thanks"
+  },
+  {
+    "text": "sehr hilfreich bis hierhin",
     "intent": "thanks"
   },
   {
@@ -336,7 +3484,279 @@
     "intent": "thanks"
   },
   {
+    "text": "perfekt das hilft ai pro",
+    "intent": "thanks"
+  },
+  {
+    "text": "perfekt das hilft für deine hilfe",
+    "intent": "thanks"
+  },
+  {
+    "text": "perfekt das hilft für die antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "perfekt das hilft das war nett",
+    "intent": "thanks"
+  },
+  {
+    "text": "perfekt das hilft das hat geholfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "perfekt das hilft ich verstehe es jetzt",
+    "intent": "thanks"
+  },
+  {
+    "text": "perfekt das hilft für die schnelle antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "perfekt das hilft wirklich hilfreich",
+    "intent": "thanks"
+  },
+  {
+    "text": "perfekt das hilft bis hierhin",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke dir",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke dir ai pro",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke dir für deine hilfe",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke dir für die antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke dir das war nett",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke dir das hat geholfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke dir ich verstehe es jetzt",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke dir für die schnelle antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke dir wirklich hilfreich",
+    "intent": "thanks"
+  },
+  {
+    "text": "danke dir bis hierhin",
+    "intent": "thanks"
+  },
+  {
+    "text": "ich weiß das zu schätzen",
+    "intent": "thanks"
+  },
+  {
+    "text": "ich weiß das zu schätzen ai pro",
+    "intent": "thanks"
+  },
+  {
+    "text": "ich weiß das zu schätzen für deine hilfe",
+    "intent": "thanks"
+  },
+  {
+    "text": "ich weiß das zu schätzen für die antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "ich weiß das zu schätzen das war nett",
+    "intent": "thanks"
+  },
+  {
+    "text": "ich weiß das zu schätzen das hat geholfen",
+    "intent": "thanks"
+  },
+  {
+    "text": "ich weiß das zu schätzen ich verstehe es jetzt",
+    "intent": "thanks"
+  },
+  {
+    "text": "ich weiß das zu schätzen für die schnelle antwort",
+    "intent": "thanks"
+  },
+  {
+    "text": "ich weiß das zu schätzen wirklich hilfreich",
+    "intent": "thanks"
+  },
+  {
+    "text": "ich weiß das zu schätzen bis hierhin",
+    "intent": "thanks"
+  },
+  {
+    "text": "tschüss",
+    "intent": "bye"
+  },
+  {
+    "text": "tschüss ai pro",
+    "intent": "bye"
+  },
+  {
+    "text": "tschüss und danke",
+    "intent": "bye"
+  },
+  {
+    "text": "tschüss wir sehen uns",
+    "intent": "bye"
+  },
+  {
+    "text": "tschüss bis bald",
+    "intent": "bye"
+  },
+  {
+    "text": "tschüss ich gehe jetzt",
+    "intent": "bye"
+  },
+  {
+    "text": "tschüss schönen tag noch",
+    "intent": "bye"
+  },
+  {
+    "text": "tschüss schönen abend",
+    "intent": "bye"
+  },
+  {
+    "text": "tschüss bis morgen",
+    "intent": "bye"
+  },
+  {
+    "text": "tschüss pass auf dich auf",
+    "intent": "bye"
+  },
+  {
+    "text": "auf wiedersehen",
+    "intent": "bye"
+  },
+  {
+    "text": "auf wiedersehen ai pro",
+    "intent": "bye"
+  },
+  {
+    "text": "auf wiedersehen und danke",
+    "intent": "bye"
+  },
+  {
+    "text": "auf wiedersehen wir sehen uns",
+    "intent": "bye"
+  },
+  {
+    "text": "auf wiedersehen bis bald",
+    "intent": "bye"
+  },
+  {
+    "text": "auf wiedersehen ich gehe jetzt",
+    "intent": "bye"
+  },
+  {
+    "text": "auf wiedersehen schönen tag noch",
+    "intent": "bye"
+  },
+  {
+    "text": "auf wiedersehen schönen abend",
+    "intent": "bye"
+  },
+  {
+    "text": "auf wiedersehen bis morgen",
+    "intent": "bye"
+  },
+  {
+    "text": "auf wiedersehen pass auf dich auf",
+    "intent": "bye"
+  },
+  {
+    "text": "bis später",
+    "intent": "bye"
+  },
+  {
+    "text": "bis später ai pro",
+    "intent": "bye"
+  },
+  {
+    "text": "bis später und danke",
+    "intent": "bye"
+  },
+  {
+    "text": "bis später wir sehen uns",
+    "intent": "bye"
+  },
+  {
+    "text": "bis später bis bald",
+    "intent": "bye"
+  },
+  {
+    "text": "bis später ich gehe jetzt",
+    "intent": "bye"
+  },
+  {
+    "text": "bis später schönen tag noch",
+    "intent": "bye"
+  },
+  {
+    "text": "bis später schönen abend",
+    "intent": "bye"
+  },
+  {
+    "text": "bis später bis morgen",
+    "intent": "bye"
+  },
+  {
+    "text": "bis später pass auf dich auf",
+    "intent": "bye"
+  },
+  {
     "text": "bis dann",
+    "intent": "bye"
+  },
+  {
+    "text": "bis dann ai pro",
+    "intent": "bye"
+  },
+  {
+    "text": "bis dann und danke",
+    "intent": "bye"
+  },
+  {
+    "text": "bis dann wir sehen uns",
+    "intent": "bye"
+  },
+  {
+    "text": "bis dann bis bald",
+    "intent": "bye"
+  },
+  {
+    "text": "bis dann ich gehe jetzt",
+    "intent": "bye"
+  },
+  {
+    "text": "bis dann schönen tag noch",
+    "intent": "bye"
+  },
+  {
+    "text": "bis dann schönen abend",
+    "intent": "bye"
+  },
+  {
+    "text": "bis dann bis morgen",
+    "intent": "bye"
+  },
+  {
+    "text": "bis dann pass auf dich auf",
     "intent": "bye"
   },
   {
@@ -344,11 +3764,39 @@
     "intent": "bye"
   },
   {
-    "text": "wir sprechen später",
+    "text": "mach es gut ai pro",
     "intent": "bye"
   },
   {
-    "text": "ich bin dann weg",
+    "text": "mach es gut und danke",
+    "intent": "bye"
+  },
+  {
+    "text": "mach es gut wir sehen uns",
+    "intent": "bye"
+  },
+  {
+    "text": "mach es gut bis bald",
+    "intent": "bye"
+  },
+  {
+    "text": "mach es gut ich gehe jetzt",
+    "intent": "bye"
+  },
+  {
+    "text": "mach es gut schönen tag noch",
+    "intent": "bye"
+  },
+  {
+    "text": "mach es gut schönen abend",
+    "intent": "bye"
+  },
+  {
+    "text": "mach es gut bis morgen",
+    "intent": "bye"
+  },
+  {
+    "text": "mach es gut pass auf dich auf",
     "intent": "bye"
   },
   {
@@ -356,7 +3804,199 @@
     "intent": "bye"
   },
   {
+    "text": "ciao ai pro",
+    "intent": "bye"
+  },
+  {
+    "text": "ciao und danke",
+    "intent": "bye"
+  },
+  {
+    "text": "ciao wir sehen uns",
+    "intent": "bye"
+  },
+  {
+    "text": "ciao bis bald",
+    "intent": "bye"
+  },
+  {
+    "text": "ciao ich gehe jetzt",
+    "intent": "bye"
+  },
+  {
+    "text": "ciao schönen tag noch",
+    "intent": "bye"
+  },
+  {
+    "text": "ciao schönen abend",
+    "intent": "bye"
+  },
+  {
+    "text": "ciao bis morgen",
+    "intent": "bye"
+  },
+  {
+    "text": "ciao pass auf dich auf",
+    "intent": "bye"
+  },
+  {
     "text": "bis zum nächsten mal",
+    "intent": "bye"
+  },
+  {
+    "text": "bis zum nächsten mal ai pro",
+    "intent": "bye"
+  },
+  {
+    "text": "bis zum nächsten mal und danke",
+    "intent": "bye"
+  },
+  {
+    "text": "bis zum nächsten mal wir sehen uns",
+    "intent": "bye"
+  },
+  {
+    "text": "bis zum nächsten mal bis bald",
+    "intent": "bye"
+  },
+  {
+    "text": "bis zum nächsten mal ich gehe jetzt",
+    "intent": "bye"
+  },
+  {
+    "text": "bis zum nächsten mal schönen tag noch",
+    "intent": "bye"
+  },
+  {
+    "text": "bis zum nächsten mal schönen abend",
+    "intent": "bye"
+  },
+  {
+    "text": "bis zum nächsten mal bis morgen",
+    "intent": "bye"
+  },
+  {
+    "text": "bis zum nächsten mal pass auf dich auf",
+    "intent": "bye"
+  },
+  {
+    "text": "wir sprechen später",
+    "intent": "bye"
+  },
+  {
+    "text": "wir sprechen später ai pro",
+    "intent": "bye"
+  },
+  {
+    "text": "wir sprechen später und danke",
+    "intent": "bye"
+  },
+  {
+    "text": "wir sprechen später wir sehen uns",
+    "intent": "bye"
+  },
+  {
+    "text": "wir sprechen später bis bald",
+    "intent": "bye"
+  },
+  {
+    "text": "wir sprechen später ich gehe jetzt",
+    "intent": "bye"
+  },
+  {
+    "text": "wir sprechen später schönen tag noch",
+    "intent": "bye"
+  },
+  {
+    "text": "wir sprechen später schönen abend",
+    "intent": "bye"
+  },
+  {
+    "text": "wir sprechen später bis morgen",
+    "intent": "bye"
+  },
+  {
+    "text": "wir sprechen später pass auf dich auf",
+    "intent": "bye"
+  },
+  {
+    "text": "ich bin dann weg",
+    "intent": "bye"
+  },
+  {
+    "text": "ich bin dann weg ai pro",
+    "intent": "bye"
+  },
+  {
+    "text": "ich bin dann weg und danke",
+    "intent": "bye"
+  },
+  {
+    "text": "ich bin dann weg wir sehen uns",
+    "intent": "bye"
+  },
+  {
+    "text": "ich bin dann weg bis bald",
+    "intent": "bye"
+  },
+  {
+    "text": "ich bin dann weg ich gehe jetzt",
+    "intent": "bye"
+  },
+  {
+    "text": "ich bin dann weg schönen tag noch",
+    "intent": "bye"
+  },
+  {
+    "text": "ich bin dann weg schönen abend",
+    "intent": "bye"
+  },
+  {
+    "text": "ich bin dann weg bis morgen",
+    "intent": "bye"
+  },
+  {
+    "text": "ich bin dann weg pass auf dich auf",
+    "intent": "bye"
+  },
+  {
+    "text": "gute nacht",
+    "intent": "bye"
+  },
+  {
+    "text": "gute nacht ai pro",
+    "intent": "bye"
+  },
+  {
+    "text": "gute nacht und danke",
+    "intent": "bye"
+  },
+  {
+    "text": "gute nacht wir sehen uns",
+    "intent": "bye"
+  },
+  {
+    "text": "gute nacht bis bald",
+    "intent": "bye"
+  },
+  {
+    "text": "gute nacht ich gehe jetzt",
+    "intent": "bye"
+  },
+  {
+    "text": "gute nacht schönen tag noch",
+    "intent": "bye"
+  },
+  {
+    "text": "gute nacht schönen abend",
+    "intent": "bye"
+  },
+  {
+    "text": "gute nacht bis morgen",
+    "intent": "bye"
+  },
+  {
+    "text": "gute nacht pass auf dich auf",
     "intent": "bye"
   }
 ]
