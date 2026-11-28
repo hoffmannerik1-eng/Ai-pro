@@ -108,7 +108,7 @@ const report = {
   trainedAt: model.trainedAt, liveParameters: { ...PARAMS }, baseQuestions: baseData.length, generatedQuestionVariants: expanded.length - baseData.length,
   trainingExamples: trainSet.length, validationExamples: validation.length,
   validationAccuracyBefore: Number(before.toFixed(3)), validationAccuracyAfter: Number(after.toFixed(3)),
-  totalTrainingSteps: model.trained, model: "AI PRO incremental neural intent classifier v2",
+  totalTrainingSteps: model.trained, parameterCount: INPUT * HIDDEN + HIDDEN + labels.length * HIDDEN + labels.length, model: "AI PRO incremental neural intent classifier v2",
   note: "Varianten werden aus vorhandenen Beispielen gebildet. Keine neuen Fakten werden erfunden."
 };
 fs.writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2) + "\n");
