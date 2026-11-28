@@ -43,7 +43,7 @@ function showParameters(params){
   slider.addEventListener("change",async()=>{try{const updated=await brainSend("parameters",{parameters:{[key]:Number(slider.value)}});output.textContent=String(updated[key]);log("Live geändert: "+label+" = "+updated[key]);}catch(err){log("Parameterfehler: "+err.message);}});
   wrap.append(title,slider,output);host.append(wrap);
  }
- const note=document.createElement("div");note.className="note full";note.textContent="19 live veränderbare Parameter · ca. 101.130 Modellparameter · 384 Eingänge · 256 Hidden-Neuronen";host.append(note);
+ const note=document.createElement("div");note.className="note full";note.textContent="18 live veränderbare Parameter · ca. 101.130 Modellparameter · 384 Eingänge · 256 Hidden-Neuronen";host.append(note);
 }
 
 
