@@ -6,6 +6,9 @@ on:
       - "training-data.json"
       - "worker.js"
       - "train.mjs"
+      - "generate-examples.mjs"
+      - "training-config.json"
+      - ".github/workflows/train.yml"
       - "index.html"
       - ".github/workflows/validate.yml"
   workflow_dispatch:
@@ -23,6 +26,7 @@ jobs:
         run: |
           node --check worker.js
           node --check train.mjs
+          node --check generate-examples.mjs
       - name: Check embedded dashboard JavaScript
         run: |
           node --input-type=module -e '
@@ -39,10 +43,14 @@ jobs:
             import fs from "node:fs";
             const rows = JSON.parse(fs.readFileSync("training-data.json", "utf8"));
             const labels = new Set(rows.map(x => x.intent));
-            if (rows.length < 60 || labels.size !== 10 || rows.some(x => !x.text || !x.intent)) {
+            const normalized = s => String(s).toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9äöüß]+/g, " ").trim();
+            const unique = new Set(rows.map(x => normalized(x.text)));
+            if (rows.length < 60 || rows.length > 6000 || labels.size !== 10 || rows.some(x => !x.text || !x.intent)) {
               throw new Error("Training data is incomplete or has unexpected intent labels.");
             }
-            console.log("Training data OK:", rows.length, "questions across", labels.size, "intent classes.");
+            if (unique.size !== rows.length) throw new Error("Duplicate training examples found.");
+            if (rows.some(x => x.generated && !x.parentText)) throw new Error("Generated example is missing its original-question group.");
+            console.log("Training data OK:", rows.length, "unique questions across", labels.size, "intent classes.");
           '
       - name: Test answer engine ranking
         run: |
