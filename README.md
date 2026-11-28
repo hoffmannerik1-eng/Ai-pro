@@ -5,7 +5,7 @@ AI PRO ist ein kleines, experimentelles Lernsystem. Es nutzt GitHub Pages, GitHu
 ## Funktionen
 
 - **Chat:** erkennt einige trainierte Themen und sucht passende Antworten im lokalen Wissensspeicher.
-- **Websuche:** wenn AI PRO keine passende Antwort kennt, durchsucht es bis zu fünf deutschsprachige Wikipedia-Treffer. Der beste Treffer und weitere Artikel werden mit Quellenlinks angezeigt; der gewählte Text kann lokal mit Quellenadresse gespeichert werden.
+- **Antwort-Engine:** wenn AI PRO keine passende Antwort kennt, startet es bis zu zwei deutschsprachige Wikipedia-Suchen, führt Treffer zusammen und bewertet Titel sowie Textbezug. Es extrahiert bis zu vier passende Sätze aus dem besten Artikel, zeigt die Quelle und bis zu drei weitere Artikel. Bei schwacher Übereinstimmung gibt es keine erfundene Antwort und keinen automatischen Wissenseintrag.
 - **Wissensspeicher:** Fakten und Antworten bleiben getrennt vom Intent-Klassifikator. Neue Fakten erzeugen keine künstlichen Ausgabeklassen im neuronalen Netz.
 - **Wissen beibringen:** eigene Frage-Antwort-Paare werden lokal in IndexedDB gespeichert.
 - **Lokales Lernen:** der Browser-Worker verwaltet das lokale Wissensgedächtnis und kann den Klassifikator mit echten, passenden Beispielen trainieren. Automatisch umformulierte Scheinbeispiele sind standardmäßig deaktiviert.
@@ -28,7 +28,7 @@ Der Browser-Worker trainiert zusätzlich lokal, solange die Seite geöffnet ist.
 
 Das Modell hat 384 Eingabewerte, 256 Hidden-Neuronen und 10 Ausgabeklassen (101.130 trainierbare Gewichte und Biaswerte). Es ist ein **Intent-Klassifikator**, kein ChatGPT-ähnliches Sprachmodell. Es kann keine beliebigen Texte eigenständig verfassen oder komplexe Aufgaben allgemein lösen.
 
-Die Wikipedia-Suche ist eine externe Wissensquelle, keine Google-Suche und keine KI-Antwortmaschine. Mehrere Suchtreffer verbessern die Auswahl, garantieren aber keine Richtigkeit. Wikipedia-Inhalte können Fehler enthalten; wichtige Aussagen sollten anhand der verlinkten Quelle geprüft werden.
+Die Antwort-Engine nutzt Wikipedia als externe Wissensquelle, nicht Google und kein generatives Sprachmodell. Die Relevanzbewertung wählt passende Suchtreffer und Sätze aus; sie versteht Inhalte nicht wie ein großes Sprachmodell und kann Zusammenhänge falsch einordnen. Wikipedia-Inhalte können Fehler enthalten; wichtige Aussagen sollten anhand der verlinkten Quelle geprüft werden. Bei niedriger Trefferqualität zeigt AI PRO nur mögliche Artikel und speichert keine Antwort.
 
 Der gemeinsame Trainingsdatensatz enthält 90 deutsche Formulierungen aus zehn Intent-Klassen. Er verbessert die Erkennung dieser Themen und Frageformen, macht den Klassifikator aber nicht zu einem generativen Sprachmodell. Neu beigebrachte Fakten werden als Wissenseinträge gespeichert und nicht fälschlich als neue neuronale Antwortklassen behandelt.
 
