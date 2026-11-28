@@ -48,9 +48,17 @@ const labels = [...new Set(expanded.map(x => x.intent))];
 const tokens = s => (String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").match(/[a-z0-9äöüß]+/g) || []).filter(w => w.length > 1);
 function hash(w) { let h = 2166136261; for (let i = 0; i < w.length; i++) h = Math.imul(h ^ w.charCodeAt(i), 16777619); return (h >>> 0) % INPUT; }
 function vec(s) {
-  const x = Array(INPUT).fill(0), ws = tokens(s);
-  for (let i = 0; i < ws.length; i++) { x[hash(ws[i])] += 1; if (i + 1 < ws.length) x[hash(ws[i] + "_" + ws[i + 1])] += 0.35; }
-  const n = Math.hypot(...x) || 1; return x.map(v => v / n);
+  const x = Array(INPUT).fill(0), ws = tokens(s), scale = 1 / Math.sqrt(ws.length || 1);
+  for (let i = 0; i < ws.length; i++) {
+    x[hash(ws[i])] += scale;
+    if (i + 1 < ws.length) {
+      const pair = ws[i] + "_" + ws[i + 1];
+      let p = 5381;
+      for (let j = 0; j < pair.length; j++) p = Math.imul(p, 33) ^ pair.charCodeAt(j);
+      x[(p >>> 0) % INPUT] += 0.35 * scale;
+    }
+  }
+  return x;
 }
 function matrix(r, c, scale = 0.06) { return Array.from({ length: r }, () => Array.from({ length: c }, () => (random() * 2 - 1) * scale)); }
 let model = null;
