@@ -1,20 +1,25 @@
 {
-  "trainedAt": "2026-11-28T17:47:35.315Z",
+  "trainedAt": "2026-11-28T21:57:05.915Z",
   "liveParameters": {
-    "epochs": 90,
-    "learningRate": 0.018,
-    "l2": 0.00008,
+    "epochs": 10,
+    "learningRate": 0.012,
+    "l2": 0.0002,
     "validationRatio": 0.2,
-    "generatedVariants": 5
+    "generatedVariants": 0
   },
-  "baseQuestions": 90,
-  "generatedQuestionVariants": 450,
-  "trainingExamples": 430,
-  "validationExamples": 110,
-  "validationAccuracyBefore": 0.436,
-  "validationAccuracyAfter": 0.864,
-  "totalTrainingSteps": 63180,
+  "totalExamples": 101000,
+  "originalExamples": 1000,
+  "generatedExamples": 100000,
+  "sampledGeneratedExamples": 4000,
+  "trainingExamples": 3985,
+  "validationExamples": 1015,
+  "validationAccuracyBefore": 0.747,
+  "validationAccuracyAfter": 0.997,
+  "totalTrainingSteps": 103030,
   "parameterCount": 101130,
   "model": "AI PRO incremental neural intent classifier v2",
-  "note": "Varianten werden aus vorhandenen Beispielen gebildet. Keine neuen Fakten werden erfunden."
+  "validationMethod": "Grouped by original question; paraphrases of the same question never cross train/validation split.",
+  "note": "Generated examples are wording variants of existing questions, not new factual knowledge.",
+  "candidateImproved": true,
+  "modelSelection": "Candidate kept: held-out accuracy improved."
 }

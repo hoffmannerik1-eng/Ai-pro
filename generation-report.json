@@ -1,56 +1,56 @@
 {
-  "added": 100000,
+  "added": 0,
   "total": 101000,
   "byLabel": {
     "greeting": {
       "original": 100,
       "generated": 10000,
-      "added": 10000
+      "added": 0
     },
     "identity": {
       "original": 100,
       "generated": 10000,
-      "added": 10000
+      "added": 0
     },
     "capabilities": {
       "original": 100,
       "generated": 10000,
-      "added": 10000
+      "added": 0
     },
     "robot": {
       "original": 100,
       "generated": 10000,
-      "added": 10000
+      "added": 0
     },
     "ai": {
       "original": 100,
       "generated": 10000,
-      "added": 10000
+      "added": 0
     },
     "github": {
       "original": 100,
       "generated": 10000,
-      "added": 10000
+      "added": 0
     },
     "neural": {
       "original": 100,
       "generated": 10000,
-      "added": 10000
+      "added": 0
     },
     "learning": {
       "original": 100,
       "generated": 10000,
-      "added": 10000
+      "added": 0
     },
     "thanks": {
       "original": 100,
       "generated": 10000,
-      "added": 10000
+      "added": 0
     },
     "bye": {
       "original": 100,
       "generated": 10000,
-      "added": 10000
+      "added": 0
     }
   },
   "maxTotal": 101000,
