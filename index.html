@@ -50,35 +50,69 @@ function showParameters(params){
 const SEARCH_STOPWORDS = new Set([
   "aber","alle","also","als","am","an","and","auf","aus","bei","bin","bis","bitte","das","dass","dein","deine","dem","den","der","des","die","dies","diese","ein","eine","einer","eines","er","es","für","gibt","hat","haben","ich","im","in","ist","kann","kannst","mit","nach","nicht","oder","sind","so","über","um","und","von","war","was","wie","wieso","wird","wir","wo","zu","zum","zur"
 ]);
+function cleanSearchText(value) {
+  return String(value || "").replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
+}
 function searchTerms(value) {
-  return [...new Set(words(value).filter(w => !SEARCH_STOPWORDS.has(w) && w.length > 2))];
+  return [...new Set(words(cleanSearchText(value)).filter(w => !SEARCH_STOPWORDS.has(w) && w.length > 2))];
+}
+function termCoverage(queryTerms, text) {
+  const available = new Set(searchTerms(text));
+  return queryTerms.length ? queryTerms.filter(term => available.has(term)).length / queryTerms.length : 0;
+}
+function bm25Score(queryTerms, text, idf = {}) {
+  const tokens = searchTerms(text);
+  if (!tokens.length || !queryTerms.length) return 0;
+  const counts = new Map();
+  for (const token of tokens) counts.set(token, (counts.get(token) || 0) + 1);
+  let score = 0;
+  const k1 = 1.35, b = 0.72, averageLength = 34;
+  for (const term of queryTerms) {
+    const frequency = counts.get(term) || 0;
+    if (!frequency) continue;
+    const weight = idf[term] || 1;
+    score += weight * (frequency * (k1 + 1)) / (frequency + k1 * (1 - b + b * tokens.length / averageLength));
+  }
+  return score;
 }
 function relevance(query, title, snippet = "") {
-  const q = searchTerms(query), t = searchTerms(title), s = searchTerms(snippet);
-  if (!q.length) return 0;
-  const titleHits = q.filter(w => t.includes(w)).length;
-  const snippetHits = q.filter(w => s.includes(w)).length;
-  const titleCoverage = titleHits / q.length;
-  const snippetCoverage = snippetHits / q.length;
-  const titlePrecision = titleHits / Math.max(1, t.length);
-  const phrase = String(title).toLowerCase().includes(String(query).toLowerCase()) ? 0.2 : 0;
-  return Math.min(1, titleCoverage * 0.58 + snippetCoverage * 0.22 + titlePrecision * 0.12 + phrase);
+  const terms = searchTerms(query);
+  if (!terms.length) return 0;
+  const cleanTitle = cleanSearchText(title);
+  const cleanSnippet = cleanSearchText(snippet);
+  const titleTerms = searchTerms(cleanTitle);
+  const titleCoverage = termCoverage(terms, cleanTitle);
+  const snippetCoverage = termCoverage(terms, cleanSnippet);
+  const titlePrecision = titleCoverage ? terms.filter(w => titleTerms.includes(w)).length / Math.max(1, titleTerms.length) : 0;
+  const phrase = cleanTitle.toLowerCase().includes(String(query).toLowerCase().trim()) ? 0.16 : 0;
+  const lexical = Math.min(1, bm25Score(terms, cleanTitle + " " + cleanSnippet) / Math.max(1.5, terms.length * 1.35));
+  return Math.min(1, titleCoverage * 0.48 + snippetCoverage * 0.27 + titlePrecision * 0.09 + lexical * 0.16 + phrase);
 }
 function answerSentences(query, extract) {
   const terms = searchTerms(query);
-  const sentences = String(extract || "").replace(/\s+/g, " ").split(/(?<=[.!?])\s+/).filter(s => s.length > 45 && s.length < 650);
+  const sentences = cleanSearchText(extract).split(/(?<=[.!?])\s+/).filter(s => s.length > 40 && s.length < 850);
+  if (!terms.length || !sentences.length) return [];
+  const documentFrequency = {};
+  for (const term of terms) documentFrequency[term] = sentences.filter(s => searchTerms(s).includes(term)).length;
+  const idf = {};
+  for (const term of terms) idf[term] = Math.log(1 + (sentences.length - documentFrequency[term] + 0.5) / (documentFrequency[term] + 0.5));
   const ranked = sentences.map((sentence, index) => {
-    const tokens = searchTerms(sentence);
-    const hits = terms.filter(w => tokens.includes(w)).length;
-    const coverage = hits / Math.max(1, terms.length);
-    const density = hits / Math.max(1, tokens.length);
-    return { sentence, index, score: coverage * 0.78 + density * 0.22 };
-  }).filter(x => x.score >= 0.12).sort((a,b) => b.score-a.score || a.index-b.index);
-  const chosen = ranked.slice(0, 4).sort((a,b) => a.index-b.index);
-  return chosen.map(x => x.sentence);
+    const coverage = termCoverage(terms, sentence);
+    const density = Math.min(1, bm25Score(terms, sentence, idf) / Math.max(1.2, terms.length * 0.9));
+    const definitionCue = /ist|sind|bezeichnet|beschreibt|nennt man|entsteht|besteht aus|dient dazu/i.test(sentence) ? 0.035 : 0;
+    return { sentence, index, coverage, score: coverage * 0.68 + density * 0.27 + definitionCue };
+  }).filter(x => x.coverage >= 0.25 && x.score >= 0.18)
+    .sort((a,b) => b.score-a.score || a.index-b.index);
+  const selected = [];
+  for (const item of ranked) {
+    if (selected.length >= 4) break;
+    if (selected.some(x => x.index === item.index || Math.abs(x.index - item.index) === 1)) continue;
+    selected.push(item);
+  }
+  return selected.sort((a,b) => a.index-b.index).map(x => x.sentence);
 }
 async function wikiSearch(query) {
-  const url = "https://de.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(query)+"&srlimit=8&srprop=snippet&format=json&origin=*";
+  const url = "https://de.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(query)+"&srlimit=10&srprop=snippet&format=json&origin=*";
   const response = await fetch(url, { headers: { "Accept": "application/json" } });
   if (!response.ok) throw new Error("Wikipedia-Suche antwortet nicht");
   const data = await response.json();
@@ -88,7 +122,7 @@ async function webKnowledge(question) {
   try {
     const terms = searchTerms(question);
     if (!terms.length) return null;
-    const compactQuery = terms.slice(0, 7).join(" ");
+    const compactQuery = terms.slice(0, 8).join(" ");
     const queries = [...new Set([question, compactQuery].filter(Boolean))];
     const collected = new Map();
     for (const query of queries) {
@@ -99,22 +133,24 @@ async function webKnowledge(question) {
         if (!old || score > old.score) collected.set(item.pageid, { ...item, score });
       }
     }
-    const candidates = [...collected.values()].sort((a,b) => b.score-a.score).slice(0, 5);
+    const candidates = [...collected.values()].sort((a,b) => b.score-a.score).slice(0, 6);
     if (!candidates.length) return null;
     const ids = candidates.map(x => x.pageid).join("|");
-    const detailUrl = "https://de.wikipedia.org/w/api.php?action=query&pageids="+ids+"&prop=extracts&exintro=1&explaintext=1&exchars=5000&format=json&origin=*";
+    const detailUrl = "https://de.wikipedia.org/w/api.php?action=query&pageids="+ids+"&prop=extracts&explaintext=1&exchars=9000&format=json&origin=*";
     const detailResponse = await fetch(detailUrl, { headers: { "Accept": "application/json" } });
     if (!detailResponse.ok) return null;
     const detail = await detailResponse.json();
     const pages = Object.values(detail.query?.pages || {}).map(page => {
       const candidate = candidates.find(x => x.pageid === page.pageid);
-      const extract = String(page.extract || "").trim();
+      const extract = cleanSearchText(page.extract || "");
       const sentences = answerSentences(question, extract);
-      const contentScore = sentences.length ? Math.max(...sentences.map(s => relevance(question, page.title, s))) : 0;
+      const coverage = sentences.length ? Math.max(...sentences.map(sentence => termCoverage(terms, sentence))) : 0;
+      const titleScore = candidate?.score || 0;
+      const sentenceScore = sentences.length ? sentences.reduce((sum, sentence) => sum + relevance(question, page.title, sentence), 0) / sentences.length : 0;
+      const score = Math.min(1, titleScore * 0.42 + coverage * 0.36 + sentenceScore * 0.22);
       return {
         title: page.title,
-        extract,
-        score: Math.min(1, (candidate?.score || 0) * 0.72 + contentScore * 0.28),
+        score,
         sentences,
         url: "https://de.wikipedia.org/wiki/" + encodeURIComponent(String(page.title || "").replace(/ /g, "_"))
       };
@@ -122,7 +158,7 @@ async function webKnowledge(question) {
     const best = pages[0];
     const related = pages.slice(1,4).map(p => ({ title:p.title, url:p.url }));
     if (!best) return null;
-    const answerable = best.score >= 0.20 && best.sentences.length > 0;
+    const answerable = best.score >= 0.27 && best.sentences.length > 0;
     return {
       title: best.title,
       text: answerable ? best.sentences.join(" ") : "",
