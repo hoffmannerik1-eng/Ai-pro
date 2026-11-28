@@ -47,28 +47,94 @@ function showParameters(params){
 }
 
 
+const SEARCH_STOPWORDS = new Set([
+  "aber","alle","also","als","am","an","and","auf","aus","bei","bin","bis","bitte","das","dass","dein","deine","dem","den","der","des","die","dies","diese","ein","eine","einer","eines","er","es","für","gibt","hat","haben","ich","im","in","ist","kann","kannst","mit","nach","nicht","oder","sind","so","über","um","und","von","war","was","wie","wieso","wird","wir","wo","zu","zum","zur"
+]);
+function searchTerms(value) {
+  return [...new Set(words(value).filter(w => !SEARCH_STOPWORDS.has(w) && w.length > 2))];
+}
+function relevance(query, title, snippet = "") {
+  const q = searchTerms(query), t = searchTerms(title), s = searchTerms(snippet);
+  if (!q.length) return 0;
+  const titleHits = q.filter(w => t.includes(w)).length;
+  const snippetHits = q.filter(w => s.includes(w)).length;
+  const titleCoverage = titleHits / q.length;
+  const snippetCoverage = snippetHits / q.length;
+  const titlePrecision = titleHits / Math.max(1, t.length);
+  const phrase = String(title).toLowerCase().includes(String(query).toLowerCase()) ? 0.2 : 0;
+  return Math.min(1, titleCoverage * 0.58 + snippetCoverage * 0.22 + titlePrecision * 0.12 + phrase);
+}
+function answerSentences(query, extract) {
+  const terms = searchTerms(query);
+  const sentences = String(extract || "").replace(/\s+/g, " ").split(/(?<=[.!?])\s+/).filter(s => s.length > 45 && s.length < 650);
+  const ranked = sentences.map((sentence, index) => {
+    const tokens = searchTerms(sentence);
+    const hits = terms.filter(w => tokens.includes(w)).length;
+    const coverage = hits / Math.max(1, terms.length);
+    const density = hits / Math.max(1, tokens.length);
+    return { sentence, index, score: coverage * 0.78 + density * 0.22 };
+  }).filter(x => x.score >= 0.12).sort((a,b) => b.score-a.score || a.index-b.index);
+  const chosen = ranked.slice(0, 4).sort((a,b) => a.index-b.index);
+  return chosen.map(x => x.sentence);
+}
+async function wikiSearch(query) {
+  const url = "https://de.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(query)+"&srlimit=8&srprop=snippet&format=json&origin=*";
+  const response = await fetch(url, { headers: { "Accept": "application/json" } });
+  if (!response.ok) throw new Error("Wikipedia-Suche antwortet nicht");
+  const data = await response.json();
+  return data.query?.search || [];
+}
 async function webKnowledge(question) {
   try {
-    const api = "https://de.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(question)+"&gsrlimit=5&prop=extracts&exintro=1&explaintext=1&exchars=2200&format=json&origin=*";
-    const res = await fetch(api, { headers: { "Accept": "application/json" } });
-    if(!res.ok) return null;
-    const data = await res.json();
-    const pages = Object.values(data.query?.pages || {})
-      .filter(p => p.extract && p.extract.trim().length > 160)
-      .sort((a,b) => (a.index || 999) - (b.index || 999));
-    if(!pages.length) return null;
-    const page = pages[0];
-    const related = pages.slice(1,4).map(p => ({
-      title: p.title,
-      url: "https://de.wikipedia.org/wiki/" + encodeURIComponent(p.title.replace(/ /g,"_"))
-    }));
+    const terms = searchTerms(question);
+    if (!terms.length) return null;
+    const compactQuery = terms.slice(0, 7).join(" ");
+    const queries = [...new Set([question, compactQuery].filter(Boolean))];
+    const collected = new Map();
+    for (const query of queries) {
+      const results = await wikiSearch(query);
+      for (const item of results) {
+        const old = collected.get(item.pageid);
+        const score = relevance(question, item.title, item.snippet || "");
+        if (!old || score > old.score) collected.set(item.pageid, { ...item, score });
+      }
+    }
+    const candidates = [...collected.values()].sort((a,b) => b.score-a.score).slice(0, 5);
+    if (!candidates.length) return null;
+    const ids = candidates.map(x => x.pageid).join("|");
+    const detailUrl = "https://de.wikipedia.org/w/api.php?action=query&pageids="+ids+"&prop=extracts&exintro=1&explaintext=1&exchars=5000&format=json&origin=*";
+    const detailResponse = await fetch(detailUrl, { headers: { "Accept": "application/json" } });
+    if (!detailResponse.ok) return null;
+    const detail = await detailResponse.json();
+    const pages = Object.values(detail.query?.pages || {}).map(page => {
+      const candidate = candidates.find(x => x.pageid === page.pageid);
+      const extract = String(page.extract || "").trim();
+      const sentences = answerSentences(question, extract);
+      const contentScore = sentences.length ? Math.max(...sentences.map(s => relevance(question, page.title, s))) : 0;
+      return {
+        title: page.title,
+        extract,
+        score: Math.min(1, (candidate?.score || 0) * 0.72 + contentScore * 0.28),
+        sentences,
+        url: "https://de.wikipedia.org/wiki/" + encodeURIComponent(String(page.title || "").replace(/ /g, "_"))
+      };
+    }).sort((a,b) => b.score-a.score);
+    const best = pages[0];
+    const related = pages.slice(1,4).map(p => ({ title:p.title, url:p.url }));
+    if (!best) return null;
+    const answerable = best.score >= 0.20 && best.sentences.length > 0;
     return {
-      title: page.title,
-      text: page.extract.trim(),
-      url: "https://de.wikipedia.org/wiki/" + encodeURIComponent(page.title.replace(/ /g,"_")),
+      title: best.title,
+      text: answerable ? best.sentences.join(" ") : "",
+      url: best.url,
+      score: best.score,
+      answerable,
       related
     };
-  } catch { return null; }
+  } catch (error) {
+    log("Websuche: " + (error.message || "Fehler"));
+    return null;
+  }
 }
 
 const brainWorker = new Worker("./worker.js");
@@ -124,17 +190,20 @@ $("#form").onsubmit = async e => {
     if (r.source === "unknown") {
       add("Ich suche im Web nach einer verlässlichen Quelle …", "bot", "WEB-SUCHE");
       const found = await webKnowledge(question);
-      if (found) {
+      if (found && found.answerable) {
         try {
           await brainSend("teach", {
             question,
-            answer: found.text + (found.related.length ? "\n\nWeitere passende Artikel: " + found.related.map(x => x.title + " · " + x.url).join(" | ") : ""),
+            answer: found.text,
             sourceUrl: found.url
           });
         } catch {}
-        const extra = found.related.length ? "\n\nWeitere Treffer:\n" + found.related.map(x => "• " + x.title + " — " + x.url).join("\n") : "";
-        add(found.text + "\n\nQuelle: " + found.title + " · " + found.url + extra, "bot", "WEB-WISSEN · WIKIPEDIA · BITTE QUELLE PRÜFEN");
-        log("Webwissen gefunden; Quelle und Antwort lokal gespeichert");
+        const extra = found.related.length ? "\n\nWeitere mögliche Quellen:\n" + found.related.map(x => "• " + x.title + " — " + x.url).join("\n") : "";
+        add(found.text + "\n\nQuelle: " + found.title + " · " + found.url + extra, "bot", "QUELLENBASIERTE ANTWORT · TREFFER " + Math.round(found.score * 100) + "% · BITTE PRÜFEN");
+        log("Passende Textstellen gefunden; Antwort mit Quelle lokal gespeichert");
+      } else if (found) {
+        const extra = found.related.length ? "\n\nMögliche Artikel:\n" + found.related.map(x => "• " + x.title + " — " + x.url).join("\n") : "";
+        add("Ich habe keine ausreichend passende Antwort gefunden und speichere deshalb nichts als Wissen. Der beste Suchtreffer war „" + found.title + "“." + extra, "bot", "TREFFER ZU UNSICHER · NICHT GESPEICHERT");
       } else add("Ich konnte gerade keine passende Wikipedia-Seite finden. " + r.answer, "bot", "WEB-SUCHE FEHLGESCHLAGEN");
     } else add(r.answer + (r.sourceUrl ? "\n\nQuelle: " + r.sourceUrl : ""), "bot", (r.source || "NEURAL CORE").toUpperCase() + " · " + Math.round((r.confidence || 0) * 100) + "%");
   } catch (error) { add("Der Lern-Worker ist gerade nicht erreichbar: " + error.message, "bot", "SYSTEM"); }
