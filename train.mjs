@@ -90,7 +90,8 @@ const validation = [], trainSet = [];
 for (const intent of labels) {
   const group = expanded.filter(x => x.intent === intent);
   const heldCount = Math.max(1, Math.min(group.length - 1, Math.round(group.length * PARAMS.validationRatio)));
-  const held = new Set(group.slice(-heldCount));
+  const mixed = shuffle(group);
+  const held = new Set(mixed.slice(0, heldCount));
   validation.push(...held);
   for (const item of group) if (!held.has(item)) trainSet.push(item);
 }
