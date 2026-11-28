@@ -38,8 +38,8 @@ jobs:
             import fs from "node:fs";
             const source = fs.readFileSync("worker.js", "utf8");
             const trainer = fs.readFileSync("train.mjs", "utf8");
-            if (!source.includes("hiddenSize: 48") || !trainer.includes("HIDDEN = 48")) {
+            if (!source.includes("hiddenSize: 256") || !trainer.includes("HIDDEN = 256")) {
               throw new Error("Browser worker and GitHub trainer architectures do not match.");
             }
-            console.log("Architecture OK: 384 inputs, 48 hidden neurons, 10 output labels.");
+            console.log("Architecture OK: 384 inputs, 256 hidden neurons, 10 output labels.");
           '
