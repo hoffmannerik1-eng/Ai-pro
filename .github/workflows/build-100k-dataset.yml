@@ -55,7 +55,7 @@ jobs:
             if (!accepted) fs.copyFileSync("previous-model.json", "model.json");
             report.candidateImproved = accepted;
             report.modelSelection = accepted ? "Candidate kept: held-out accuracy improved." : "Previous model kept: candidate did not improve held-out accuracy.";
-            fs.writeFileSync("training-report.json", JSON.stringify(report, null, 2) + "\\n");
+            fs.writeFileSync("training-report.json", JSON.stringify(report, null, 2) + "\n");
             console.log(report.modelSelection, report.validationAccuracyBefore, "->", report.validationAccuracyAfter);
           '
       - name: Commit generated corpus and tested model
