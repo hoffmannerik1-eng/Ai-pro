@@ -390,7 +390,7 @@ $("#form").onsubmit = async e => {
       } else if (found) {
         const extra = found.related.length ? "\n\nMögliche Artikel:\n" + found.related.map(x => "• " + x.title + " — " + x.url).join("\n") : "";
         add("Ich habe keine ausreichend passende Antwort gefunden und speichere deshalb nichts als Wissen. Der beste Suchtreffer war „" + found.title + "“." + extra, "bot", "TREFFER ZU UNSICHER · NICHT GESPEICHERT");
-      } else add("Ich konnte gerade keine passende Wikipedia-Seite finden. " + r.answer, "bot", "WEB-SUCHE FEHLGESCHLAGEN");
+      } else add("Ich konnte gerade keine ausreichend passende Antwort aus meinen Wissensquellen finden. " + r.answer, "bot", "WEB-SUCHE FEHLGESCHLAGEN");
     } else add(r.answer + (r.sourceUrl ? "\n\nQuelle: " + r.sourceUrl : ""), "bot", (r.source || "NEURAL CORE").toUpperCase() + " · " + Math.round((r.confidence || 0) * 100) + "%");
   } catch (error) { add("Der Lern-Worker ist gerade nicht erreichbar: " + error.message, "bot", "SYSTEM"); }
 };
