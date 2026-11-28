@@ -125,16 +125,12 @@ function answerSentences(query, extract) {
 async function wikiSearch(query, language = "de") {
   const host = language + ".wikipedia.org";
   const url = "https://" + host + "/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(query)+"&srlimit=8&srprop=snippet&format=json&origin=*";
-  const response = await fetch(url, { headers: { "Accept": "application/json" } });
-  if (!response.ok) throw new Error(language.toUpperCase()+" Wikipedia antwortet nicht");
-  const data = await response.json();
+  const data = await sourceFetch(url, language.toUpperCase()+" Wikipedia");
   return (data.query?.search || []).map(item => ({...item, language}));
 }
 async function wikidataSearch(query) {
   const url = "https://www.wikidata.org/w/api.php?action=wbsearchentities&search="+encodeURIComponent(query)+"&language=de&uselang=de&type=item&limit=8&format=json&origin=*";
-  const response = await fetch(url, {headers: {"Accept":"application/json"}});
-  if (!response.ok) throw new Error("Wikidata antwortet nicht");
-  const data = await response.json();
+  const data = await sourceFetch(url, "Wikidata");
   return data.search || [];
 }
 async function sourceFetch(url, label) {
@@ -224,17 +220,19 @@ async function webKnowledge(question) {
     {language:"en", host:"en.wikipedia.org"}
   ];
   const errors = [];
-  for (const source of sources) {
-    for (const query of queries) {
-      try {
-        const results = await wikiSearch(query, source.language);
-        for (const item of results) {
-          const key = source.language + ":" + item.pageid;
-          const score = relevance(question, item.title, item.snippet || "");
-          const old = collected.get(key);
-          if (!old || score > old.score) collected.set(key, {...item, score, host:source.host});
-        }
-      } catch (error) { errors.push(error.message); }
+  const searchTasks = sources.flatMap(source => queries.map(async query => {
+    const results = await wikiSearch(query, source.language);
+    return { source, results };
+  }));
+  const searchResults = await Promise.allSettled(searchTasks);
+  for (const result of searchResults) {
+    if (result.status !== "fulfilled") { errors.push(result.reason?.message || "Wikipedia-Suche fehlgeschlagen"); continue; }
+    const { source, results } = result.value;
+    for (const item of results) {
+      const key = source.language + ":" + item.pageid;
+      const score = relevance(question, item.title, item.snippet || "");
+      const old = collected.get(key);
+      if (!old || score > old.score) collected.set(key, {...item, score, host:source.host});
     }
   }
   const candidates = [...collected.values()].sort((a,b) => b.score-a.score).slice(0, 8);
