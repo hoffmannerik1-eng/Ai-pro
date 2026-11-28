@@ -23,7 +23,9 @@ const DEFAULTS = {
   validationRatio: 0.2,
   confidenceThreshold: 0.42,
   maxExamplesPerCycle: 160,
-  maxAnswerLength: 900
+  maxAnswerLength: 900,
+  maxKnowledgeEntries: 2000, autoIntervalMs: 6000, autoWeight: 0.7, userWeight: 1.35, seedWeight: 1,
+  knowledgeMatchThreshold: 0.22, autoGenerate: 1, shuffleTraining: 1
 };
 
 const SEED = [
@@ -54,14 +56,14 @@ function updateParameters(input = {}) {
     momentum:[0,0.99], l2:[0,0.02], gradientClip:[0.1,10],
     maxEpochsPerCycle:[1,60], patience:[1,20],
     validationRatio:[0.05,0.5], confidenceThreshold:[0.1,0.95],
-    maxExamplesPerCycle:[2,1000], maxAnswerLength:[100,4000]
+    maxExamplesPerCycle:[2,1000], maxAnswerLength:[100,4000], maxKnowledgeEntries:[10,10000], autoIntervalMs:[1000,120000], autoWeight:[0.1,2], userWeight:[0.1,3], seedWeight:[0.1,3], knowledgeMatchThreshold:[0.05,0.9], autoGenerate:[0,1], shuffleTraining:[0,1]
   };
   for (const [key,range] of Object.entries(ranges)) {
     if (!(key in input)) continue;
     const value=Number(input[key]);
     if (!Number.isFinite(value)) continue;
     const bounded=Math.max(range[0],Math.min(range[1],value));
-    DEFAULTS[key]=["maxEpochsPerCycle","patience","maxExamplesPerCycle","maxAnswerLength"].includes(key)?Math.round(bounded):bounded;
+    DEFAULTS[key]=["maxEpochsPerCycle","patience","maxExamplesPerCycle","maxAnswerLength","maxKnowledgeEntries","autoIntervalMs","autoGenerate","shuffleTraining"].includes(key)?Math.round(bounded):bounded;
   }
   if (DEFAULTS.minLearningRate>DEFAULTS.learningRate) DEFAULTS.minLearningRate=DEFAULTS.learningRate;
   return {...DEFAULTS,architectureLocked:true,note:"Input- und Hidden-Größe benötigen einen Modell-Neuaufbau."};
@@ -230,7 +232,8 @@ function trainExample(example, lr) {
   const x = vectorize(example.input, net.inputSize);
   const { hidden, probs } = forward(x, net);
   const target = net.labels.indexOf(example.label);
-  const weight = Math.max(.25, Math.min(2, Number(example.weight) || 1));
+  const sourceWeight = example.source === 'user' ? DEFAULTS.userWeight : example.source === 'auto' ? DEFAULTS.autoWeight : DEFAULTS.seedWeight;
+  const weight = Math.max(.25, Math.min(3, Number(example.weight) || sourceWeight));
   const deltaOut = probs.map((p, i) => (p - (i === target ? 1 : 0)) * weight);
   const deltaHidden = Array(net.hiddenSize).fill(0);
   for (let h = 0; h < net.hiddenSize; h++) {
@@ -286,7 +289,7 @@ function findKnowledge(question) {
     const s = similarity(question, item.question);
     if (s > score) { score = s; best = item; }
   }
-  return score >= 0.22 ? { ...best, match: score } : null;
+  return score >= DEFAULTS.knowledgeMatchThreshold ? { ...best, match: score } : null;
 }
 
 function answer(question) {
@@ -317,7 +320,7 @@ async function trainCycle() {
   if (busy) throw new Error("Ein Lernzyklus läuft bereits.");
   busy = true;
   try {
-    const examples = shuffled(state.examples).slice(0, DEFAULTS.maxExamplesPerCycle);
+    const examples = (DEFAULTS.shuffleTraining ? shuffled(state.examples) : state.examples.slice()).slice(0, DEFAULTS.maxExamplesPerCycle);
     if (examples.length < 2) return { trained: 0, accuracy: 0 };
     const split = Math.max(1, Math.floor(examples.length * (1 - DEFAULTS.validationRatio)));
     const train = examples.slice(0, split);
@@ -444,7 +447,8 @@ function addAutomaticVariation() {
   const template = AUTO_TEMPLATES[Math.floor(Math.random() * AUTO_TEMPLATES.length)];
   const question = template(base.input).slice(0, 300);
   if (state.examples.some(e => e.input.toLowerCase() === question.toLowerCase())) return null;
-  const item = { input: question, label: base.label, answer: base.answer, source: "auto", weight: 0.7 };
+  if (!DEFAULTS.autoGenerate) return null;
+  const item = { input: question, label: base.label, answer: base.answer, source: "auto", weight: DEFAULTS.autoWeight };
   state.examples.push(item);
   if (state.examples.length > 2500) state.examples.splice(0, state.examples.length - 2500);
   return item;
@@ -468,7 +472,7 @@ function startAutoLoop() {
     } catch (error) {
       emit("auto-error", { error: error && error.message ? error.message : "Automatisches Lernen fehlgeschlagen" });
     } finally {
-      setTimeout(tick, 6000);
+      setTimeout(tick, DEFAULTS.autoIntervalMs);
     }
   };
   setTimeout(tick, 6000);
