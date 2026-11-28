@@ -33,7 +33,7 @@ jobs:
         run: |
           set -e
           START=$(date +%s)
-          MAX_SECONDS=33000
+          MAX_SECONDS=21000
           CYCLE=0
           while true; do
             NOW=$(date +%s)
@@ -43,6 +43,7 @@ jobs:
               break
             fi
             CYCLE=$((CYCLE+1))
+            export CYCLE
             echo "=== Training cycle $CYCLE ==="
             node train.mjs
             cp model.json model-cycle.json
