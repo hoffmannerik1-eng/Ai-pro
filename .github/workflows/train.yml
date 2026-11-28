@@ -43,6 +43,12 @@ jobs:
             export CYCLE
             echo "=== Worker cycle $CYCLE ==="
             node generate-examples.mjs
+            ADDED=$(node -e "const r=require('./generation-report.json'); console.log(Number(r.added||0))")
+            echo "New unique examples: $ADDED"
+            if [ "$ADDED" -eq 0 ] && [ "$CYCLE" -gt 1 ]; then
+              echo "No new examples remain. Ending worker instead of repeating identical training."
+              break
+            fi
             node train.mjs
             cp model.json candidate-model.json
             cp training-report.json candidate-report.json
@@ -87,7 +93,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add training-data.json model.json training-report.json
+          git add training-data.json model.json training-report.json generation-report.json
           if git diff --cached --quiet; then
             echo "No changes to save."
           else
