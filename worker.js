@@ -176,6 +176,9 @@ async function loadState() {
     const old = state; state = freshState(); state.examples = old.examples || state.examples; state.knowledge = old.knowledge || []; state.cycles = old.cycles || 0; state.trainingSteps = old.trainingSteps || 0; state.tests = old.tests || state.tests;
   }
   if (value && value.parameters) Object.assign(DEFAULTS, value.parameters);
+  // Architecture is versioned with the GitHub trainer; old browser settings must not downgrade it.
+  DEFAULTS.inputSize = 384;
+  DEFAULTS.hiddenSize = 256;
   if (!value || value.version !== 2 || migrated) {
     if (value && Array.isArray(value.knowledge)) state.knowledge = value.knowledge;
     if (value && Array.isArray(value.examples)) {
