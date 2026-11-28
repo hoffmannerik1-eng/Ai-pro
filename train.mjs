@@ -89,9 +89,11 @@ function evaluate(items) {
 const validation = [], trainSet = [];
 for (const intent of labels) {
   const group = expanded.filter(x => x.intent === intent);
-  const heldCount = Math.max(1, Math.min(group.length - 1, Math.round(group.length * PARAMS.validationRatio)));
-  const mixed = shuffle(group);
-  const held = new Set(mixed.slice(0, heldCount));
+  const stableHash = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+  const threshold = Math.round(PARAMS.validationRatio * 100);
+  let held = new Set(group.filter(item => stableHash(item.text) % 100 < threshold));
+  if (!held.size) held.add(group[group.length - 1]);
+  if (held.size === group.length) held.delete(group[0]);
   validation.push(...held);
   for (const item of group) if (!held.has(item)) trainSet.push(item);
 }
