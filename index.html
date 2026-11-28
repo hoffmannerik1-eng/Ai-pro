@@ -30,7 +30,7 @@ const PARAMETER_FIELDS=[
 ["patience","Early-Stop Geduld",1,20,1],["validationRatio","Validierungsanteil",0.05,0.5,0.01],
 ["confidenceThreshold","Antwort-Schwelle",0.1,0.95,0.01],["maxExamplesPerCycle","Beispiele je Zyklus",2,1000,1],
 ["maxAnswerLength","Max. Antwortlänge",100,4000,50],
-["maxKnowledgeEntries","Max. Gedächtniseinträge",10,10000,10],["autoIntervalMs","Auto-Lernintervall (ms)",1000,120000,1000],["autoWeight","Auto-Beispiel Gewicht",0.1,2,0.1],["userWeight","Nutzerbeispiel Gewicht",0.1,3,0.1],["seedWeight","Basisbeispiel Gewicht",0.1,3,0.1],["knowledgeMatchThreshold","Gedächtnis-Match Schwelle",0.05,0.9,0.01],["autoGenerate","Auto-Fragen aktiv (0/1)",0,1,1],["shuffleTraining","Trainingsmischen (0/1)",0,1,1]
+["maxKnowledgeEntries","Max. Gedächtniseinträge",10,10000,10],["autoIntervalMs","Auto-Lernintervall (ms)",1000,120000,1000],["autoWeight","Auto-Beispiel Gewicht",0.1,2,0.1],["userWeight","Nutzerbeispiel Gewicht",0.1,3,0.1],["seedWeight","Basisbeispiel Gewicht",0.1,3,0.1],["knowledgeMatchThreshold","Gedächtnis-Match Schwelle",0.05,0.9,0.01],["shuffleTraining","Trainingsmischen (0/1)",0,1,1]
 ];
 function showParameters(params){
  const host=$("#parameter-grid");host.replaceChildren();
@@ -111,7 +111,7 @@ brainSend("init").then(s => {
   $("#weights").textContent = s.parameterCount.toLocaleString("de-DE");
   $("#knowledge").textContent = s.knowledgeCount;
   showParameters(s.parameters);
-  log("Neural Worker aktiv · 11 Parameter live steuerbar · Auto-Lernen alle 6 Sekunden");
+  log("Neural Worker aktiv · lokales Gedächtnis bereit · GitHub-Basismodell wird automatisch aktualisiert");
 }).catch(e => { $("#status").textContent = "● WORKER-FEHLER"; log(e.message); });
 $("#form").onsubmit = async e => {
   e.preventDefault();
