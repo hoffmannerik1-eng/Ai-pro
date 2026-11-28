@@ -306,7 +306,7 @@ function answer(question) {
   const q = String(question || "").trim();
   if (!q) return { answer: "Schreib mir eine Frage.", confidence: 0, source: "system" };
   const known = findKnowledge(q);
-  if (known) return { answer: known.answer, confidence: known.match, source: "memory" };
+  if (known) return { answer: known.answer, confidence: known.match, source: "memory", sourceUrl: known.sourceUrl || "" };
 
   const guess = predict(q);
   const samples = state.examples.filter(e => e.label === guess.label);
@@ -380,16 +380,16 @@ function runTests() {
   return { passed, total: checks.length, accuracy: Number((passed / checks.length).toFixed(3)) };
 }
 
-async function teach(question, answerText) {
+async function teach(question, answerText, sourceUrl = "") {
   const q = String(question || "").trim().slice(0, 300);
   const a = String(answerText || "").trim().slice(0, DEFAULTS.maxAnswerLength);
+  const url = String(sourceUrl || "").trim().slice(0, 1000);
   if (q.length < 2 || a.length < 1) throw new Error("Bitte gib eine Frage und eine Antwort ein.");
-  const label = "knowledge_" + Math.abs(hash(q)).toString(36);
+  // Facts belong in retrieval memory, not in the intent classifier's output labels.
+  // Otherwise every taught question creates a new neural class and corrupts the shared model shape.
   state.knowledge = state.knowledge.filter(k => similarity(k.question, q) < 0.8);
-  state.knowledge.push({ question: q, answer: a, createdAt: Date.now() });
+  state.knowledge.push({ question: q, answer: a, sourceUrl: url, createdAt: Date.now() });
   if (state.knowledge.length > DEFAULTS.maxKnowledgeEntries) state.knowledge.splice(0, state.knowledge.length - DEFAULTS.maxKnowledgeEntries);
-  state.examples.push({ input: q, label, answer: a, source: "user", weight: 1.35 });
-  if (state.examples.length > 2500) state.examples.splice(0, state.examples.length - 2500);
   state.updatedAt = Date.now();
   await saveState();
   return { learned: true, knowledgeCount: state.knowledge.length };
@@ -419,7 +419,7 @@ async function handle(message) {
     case "chat":
       return answer(message.text);
     case "teach": {
-      const result = await teach(message.question, message.answer);
+      const result = await teach(message.question, message.answer, message.sourceUrl);
       return { ...result, message: "Gelernt und lokal gespeichert." };
     }
     case "learn": {
