@@ -284,13 +284,35 @@ function predict(input) {
   return { label: state.net.labels[best], confidence: probs[best] };
 }
 
+const MATCH_STOPWORDS = new Set([
+  "aber","als","also","am","an","auf","aus","bei","bin","bis","bitte","das","dass","dein","deine","dem","den","der","des","die","dies","diese","du","ein","eine","einer","eines","er","es","für","hat","haben","ich","im","in","ist","kann","kannst","mit","nach","nicht","oder","sein","sind","so","und","von","was","wer","wie","wir","wo","warum","wieso","zu","zum","zur"
+]);
+function matchTokens(value) {
+  const all = tokenize(value);
+  const useful = all.filter(word => !MATCH_STOPWORDS.has(word) && word.length > 2);
+  return useful.length ? useful : all;
+}
 function similarity(a, b) {
-  const A = new Set(tokenize(a));
-  const B = new Set(tokenize(b));
+  const left = matchTokens(a), right = matchTokens(b);
+  const A = new Set(left), B = new Set(right);
   if (!A.size || !B.size) return 0;
   let common = 0;
-  for (const w of A) if (B.has(w)) common++;
-  return common / (A.size + B.size - common);
+  for (const word of A) if (B.has(word)) common++;
+  const queryCoverage = common / A.size;
+  const memoryCoverage = common / B.size;
+  const jaccard = common / (A.size + B.size - common);
+  const phrase = String(b).toLowerCase().includes(String(a).toLowerCase().trim()) ||
+    String(a).toLowerCase().includes(String(b).toLowerCase().trim()) ? 1 : 0;
+  let bigramMatches = 0;
+  const rightPairs = new Set();
+  for (let i = 0; i + 1 < right.length; i++) rightPairs.add(right[i] + " " + right[i + 1]);
+  let leftPairs = 0;
+  for (let i = 0; i + 1 < left.length; i++) {
+    leftPairs++;
+    if (rightPairs.has(left[i] + " " + left[i + 1])) bigramMatches++;
+  }
+  const bigram = leftPairs ? bigramMatches / leftPairs : 0;
+  return Math.min(1, queryCoverage * 0.52 + memoryCoverage * 0.18 + jaccard * 0.18 + bigram * 0.07 + phrase * 0.05);
 }
 
 function findKnowledge(question) {
@@ -299,7 +321,8 @@ function findKnowledge(question) {
     const s = similarity(question, item.question);
     if (s > score) { score = s; best = item; }
   }
-  return score >= DEFAULTS.knowledgeMatchThreshold ? { ...best, match: score } : null;
+  const threshold = Math.max(0.34, DEFAULTS.knowledgeMatchThreshold);
+  return score >= threshold ? { ...best, match: score } : null;
 }
 
 function answer(question) {
