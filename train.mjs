@@ -8,20 +8,17 @@ if (!Array.isArray(baseData) || baseData.length < 2) throw new Error("Zu wenige 
 
 const INPUT = 384, HIDDEN = 256;
 const LIVE_CONFIG_URL = "https://raw.githubusercontent.com/hoffmannerik1-eng/Ai-pro/main/training-config.json";
-const PARAMS = { epochs: 40, learningRate: 0.012, l2: 0.0002, validationRatio: 0.2, generatedVariants: 5 };
+const PARAMS = { epochs: 10, learningRate: 0.012, l2: 0.0002, validationRatio: 0.2, generatedVariants: 0 };
 async function refreshLiveConfig() {
   try {
     const response = await fetch(LIVE_CONFIG_URL + "?t=" + Date.now(), { cache: "no-store" });
     if (!response.ok) return;
     const cfg = await response.json();
-    const ranges = {
-      epochs:[5,180], learningRate:[0.0001,0.2], l2:[0,0.02],
-      validationRatio:[0.05,0.5], generatedVariants:[0,12]
-    };
+    const ranges = { epochs:[3,40], learningRate:[0.0001,0.05], l2:[0,0.02], validationRatio:[0.1,0.3], generatedVariants:[0,0] };
     for (const [key,[min,max]] of Object.entries(ranges)) {
       if (Number.isFinite(Number(cfg[key]))) PARAMS[key] = Math.max(min,Math.min(max,Number(cfg[key])));
     }
-  } catch { /* keep last valid settings if network is temporarily unavailable */ }
+  } catch { /* use safe defaults offline */ }
 }
 let seed = Number(process.env.GITHUB_RUN_NUMBER || 20261128) + 20261128;
 function random() { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; }
@@ -31,20 +28,7 @@ function shuffle(items) {
   return a;
 }
 await refreshLiveConfig();
-const templates = [
-  q => "Kannst du mir erklären: " + q,
-  q => "Ich möchte wissen: " + q,
-  q => "Bitte beantworte diese Frage: " + q,
-  q => "Erzähl mir etwas zu diesem Thema: " + q,
-  q => "Was sollte ich darüber wissen: " + q
-];
-const expanded = [];
-for (const item of baseData) {
-  if (!item.text || !item.intent) continue;
-  expanded.push({ ...item, source: "base" });
-  for (const make of templates.slice(0, PARAMS.generatedVariants)) expanded.push({ text: make(item.text), intent: item.intent, source: "generated" });
-}
-const labels = [...new Set(expanded.map(x => x.intent))];
+const labels = [...new Set(baseData.map(x => x.intent))];
 const tokens = s => (String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").match(/[a-z0-9äöüß]+/g) || []).filter(w => w.length > 1);
 function hash(w) { let h = 2166136261; for (let i = 0; i < w.length; i++) h = Math.imul(h ^ w.charCodeAt(i), 16777619); return (h >>> 0) % INPUT; }
 function vec(s) {
@@ -86,33 +70,43 @@ function evaluate(items) {
   for (const item of items) { const p = forward(vec(item.text)).p; if (labels[p.indexOf(Math.max(...p))] === item.intent) correct++; }
   return items.length ? correct / items.length : 0;
 }
+
+// Keep every paraphrase of one original question in the same split.
+// This prevents near-duplicate leakage between training and validation.
+const stableHash = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 const validation = [], trainSet = [];
 for (const intent of labels) {
-  const group = expanded.filter(x => x.intent === intent);
-  const stableHash = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
-  const threshold = Math.round(PARAMS.validationRatio * 100);
-  let held = new Set(group.filter(item => stableHash(item.text) % 100 < threshold));
-  if (!held.size) held.add(group[group.length - 1]);
-  if (held.size === group.length) held.delete(group[0]);
-  validation.push(...held);
-  for (const item of group) if (!held.has(item)) trainSet.push(item);
+  const groupMap = new Map();
+  for (const item of baseData.filter(x => x.intent === intent)) {
+    const root = item.parentText || item.text;
+    if (!groupMap.has(root)) groupMap.set(root, []);
+    groupMap.get(root).push(item);
+  }
+  const groups = [...groupMap.entries()];
+  const heldRoots = new Set(groups.filter(([root]) => stableHash(root) % 100 < Math.round(PARAMS.validationRatio * 100)).map(([root]) => root));
+  if (!heldRoots.size && groups.length > 1) heldRoots.add(groups[groups.length - 1][0]);
+  if (heldRoots.size === groups.length && groups.length > 1) heldRoots.delete(groups[0][0]);
+  for (const [root, items] of groups) (heldRoots.has(root) ? validation : trainSet).push(...items);
 }
-const splitRatio = PARAMS.validationRatio;
+if (!trainSet.length || !validation.length) throw new Error("Trainings-/Validierungsaufteilung ist leer.");
+
 const before = evaluate(validation);
-for (let epoch = 0; epoch < 180; epoch++) {
+for (let epoch = 0; epoch < PARAMS.epochs; epoch++) {
   if (epoch % 3 === 0) await refreshLiveConfig();
-  if (epoch >= PARAMS.epochs) break;
   for (const item of shuffle(trainSet)) train(item);
 }
 const after = evaluate(validation);
 model.version = 2; model.trainedAt = new Date().toISOString(); model.lastRunExamples = trainSet.length; model.lastRunEpochs = PARAMS.epochs;
 fs.writeFileSync(MODEL_PATH, JSON.stringify(model));
 const report = {
-  trainedAt: model.trainedAt, liveParameters: { ...PARAMS }, baseQuestions: baseData.length, generatedQuestionVariants: expanded.length - baseData.length,
+  trainedAt: model.trainedAt, liveParameters: { ...PARAMS }, totalExamples: baseData.length,
+  originalExamples: baseData.filter(x => !x.generated).length, generatedExamples: baseData.filter(x => x.generated).length,
   trainingExamples: trainSet.length, validationExamples: validation.length,
   validationAccuracyBefore: Number(before.toFixed(3)), validationAccuracyAfter: Number(after.toFixed(3)),
-  totalTrainingSteps: model.trained, parameterCount: INPUT * HIDDEN + HIDDEN + labels.length * HIDDEN + labels.length, model: "AI PRO incremental neural intent classifier v2",
-  note: "Varianten werden aus vorhandenen Beispielen gebildet. Keine neuen Fakten werden erfunden."
+  totalTrainingSteps: model.trained, parameterCount: INPUT * HIDDEN + HIDDEN + labels.length * HIDDEN + labels.length,
+  model: "AI PRO incremental neural intent classifier v2",
+  validationMethod: "Grouped by original question; paraphrases of the same question never cross train/validation split.",
+  note: "Generated examples are wording variants of existing questions, not new factual knowledge."
 };
 fs.writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report, null, 2));
