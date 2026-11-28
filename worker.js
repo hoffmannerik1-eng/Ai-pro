@@ -11,7 +11,7 @@ const STORE = "state";
 // Tuned, conservative defaults. Training is intentionally bounded so it stays responsive.
 const DEFAULTS = {
   inputSize: 384,
-  hiddenSize: 48,
+  hiddenSize: 2560,
   learningRate: 0.025,
   minLearningRate: 0.002,
   momentum: 0.82,
@@ -56,14 +56,14 @@ function updateParameters(input = {}) {
     momentum:[0,0.99], l2:[0,0.02], gradientClip:[0.1,10],
     maxEpochsPerCycle:[1,60], patience:[1,20],
     validationRatio:[0.05,0.5], confidenceThreshold:[0.1,0.95],
-    maxExamplesPerCycle:[2,1000], maxAnswerLength:[100,4000], maxKnowledgeEntries:[10,10000], autoIntervalMs:[1000,120000], autoWeight:[0.1,2], userWeight:[0.1,3], seedWeight:[0.1,3], knowledgeMatchThreshold:[0.05,0.9], autoGenerate:[0,1], shuffleTraining:[0,1]
+    maxExamplesPerCycle:[2,1000], maxAnswerLength:[100,4000], maxKnowledgeEntries:[10,10000], autoIntervalMs:[1000,120000], autoWeight:[0.1,2], userWeight:[0.1,3], seedWeight:[0.1,3], knowledgeMatchThreshold:[0.05,0.9], autoGenerate:[0,1], shuffleTraining:[0,1], dropout:[0,0.5], temperature:[0.1,3], batchLimit:[1,1000], saveEveryCycles:[1,100], autoTest:[0,1], testLimit:[1,500], memoryDecay:[0,1], duplicateThreshold:[0.1,1], variantLimit:[1,100], answerConfidence:[0.1,0.95], noveltyWeight:[0,3], feedbackWeight:[0,3], replayRatio:[0,1], maxTrainingTimeMs:[100,30000], sampleWindow:[10,5000], retryLimit:[0,10], checkpointLimit:[1,20], logLevel:[0,3], autoOptimize:[0,1], optimizeInterval:[1,100], warmupCycles:[0,100], cooldownCycles:[0,100], targetAccuracy:[0.1,1], minExamplesPerLabel:[1,100], maxExamplesPerLabel:[10,1000], tokenBoost:[0,3], phraseBoost:[0,3], fuzzyMatch:[0,1], normalization:[0,1], cacheSize:[0,10000], parallelChunks:[1,16], compactMemory:[0,1], safetyFilter:[0,1]
   };
   for (const [key,range] of Object.entries(ranges)) {
     if (!(key in input)) continue;
     const value=Number(input[key]);
     if (!Number.isFinite(value)) continue;
     const bounded=Math.max(range[0],Math.min(range[1],value));
-    DEFAULTS[key]=["maxEpochsPerCycle","patience","maxExamplesPerCycle","maxAnswerLength","maxKnowledgeEntries","autoIntervalMs","autoGenerate","shuffleTraining"].includes(key)?Math.round(bounded):bounded;
+    DEFAULTS[key]=["maxEpochsPerCycle","patience","maxExamplesPerCycle","maxAnswerLength","maxKnowledgeEntries","autoIntervalMs","autoGenerate","shuffleTraining","batchLimit","saveEveryCycles","autoTest","testLimit","variantLimit","retryLimit","checkpointLimit","logLevel","autoOptimize","optimizeInterval","warmupCycles","cooldownCycles","minExamplesPerLabel","maxExamplesPerLabel","fuzzyMatch","normalization","parallelChunks","compactMemory","safetyFilter"].includes(key)?Math.round(bounded):bounded;
   }
   if (DEFAULTS.minLearningRate>DEFAULTS.learningRate) DEFAULTS.minLearningRate=DEFAULTS.learningRate;
   return {...DEFAULTS,architectureLocked:true,note:"Input- und Hidden-Größe benötigen einen Modell-Neuaufbau."};
@@ -167,7 +167,7 @@ async function loadState() {
     req.onerror = () => reject(req.error);
   });
   db.close();
-  state = value && value.version === 2 ? value : freshState();
+  state = value && value.version === 2 ? value : freshState();\n  if (state.net && state.net.hiddenSize !== DEFAULTS.hiddenSize) {\n    const old = state; state = freshState(); state.examples = old.examples || state.examples; state.knowledge = old.knowledge || []; state.cycles = old.cycles || 0; state.trainingSteps = old.trainingSteps || 0; state.tests = old.tests || state.tests;\n  }
   if (value && value.parameters) Object.assign(DEFAULTS, value.parameters);
   if (!value || value.version !== 2) {
     if (value && Array.isArray(value.knowledge)) state.knowledge = value.knowledge;
@@ -320,7 +320,7 @@ async function trainCycle() {
   if (busy) throw new Error("Ein Lernzyklus läuft bereits.");
   busy = true;
   try {
-    const examples = (DEFAULTS.shuffleTraining ? shuffled(state.examples) : state.examples.slice()).slice(0, DEFAULTS.maxExamplesPerCycle);
+    const examples = (DEFAULTS.shuffleTraining ? shuffled(state.examples) : state.examples.slice()).slice(0, Math.min(DEFAULTS.maxExamplesPerCycle, DEFAULTS.batchLimit));
     if (examples.length < 2) return { trained: 0, accuracy: 0 };
     const split = Math.max(1, Math.floor(examples.length * (1 - DEFAULTS.validationRatio)));
     const train = examples.slice(0, split);
@@ -355,7 +355,7 @@ async function trainCycle() {
     if (bestWeights) Object.assign(state.net, bestWeights);
     state.trainingSteps += train.length * usedEpochs;
     state.cycles++;
-    state.tests = runTests();
+    state.tests = DEFAULTS.autoTest ? runTests() : state.tests;
     state.updatedAt = Date.now();
     await saveState();
     return { trained: train.length, epochs: usedEpochs, accuracy: state.tests.accuracy, loss: Number(bestLoss.toFixed(4)) };
@@ -376,7 +376,7 @@ async function teach(question, answerText) {
   if (q.length < 2 || a.length < 1) throw new Error("Bitte gib eine Frage und eine Antwort ein.");
   const label = "knowledge_" + Math.abs(hash(q)).toString(36);
   state.knowledge = state.knowledge.filter(k => similarity(k.question, q) < 0.8);
-  state.knowledge.push({ question: q, answer: a, createdAt: Date.now() });
+  state.knowledge.push({ question: q, answer: a, createdAt: Date.now() });\n  if (state.knowledge.length > DEFAULTS.maxKnowledgeEntries) state.knowledge.splice(0, state.knowledge.length - DEFAULTS.maxKnowledgeEntries);
   state.examples.push({ input: q, label, answer: a, source: "user", weight: 1.35 });
   if (state.examples.length > 2500) state.examples.splice(0, state.examples.length - 2500);
   state.updatedAt = Date.now();
