@@ -82,7 +82,15 @@ for (const intent of labels) {
     if (!groupMap.has(root)) groupMap.set(root, []);
     groupMap.get(root).push(item);
   }
-  const groups = [...groupMap.entries()];
+  // Keep the full 100k corpus, but train on a small, balanced sample per
+  // original question so repetitive wording wrappers cannot dominate learning.
+  const groups = [...groupMap.entries()].map(([root, items]) => {
+    const originals = items.filter(item => !item.generated);
+    const variants = items.filter(item => item.generated)
+      .sort((a, b) => stableHash(a.text) - stableHash(b.text) || a.text.localeCompare(b.text))
+      .slice(0, 4);
+    return [root, [...originals, ...variants]];
+  });
   const heldRoots = new Set(groups.filter(([root]) => stableHash(root) % 100 < Math.round(PARAMS.validationRatio * 100)).map(([root]) => root));
   if (!heldRoots.size && groups.length > 1) heldRoots.add(groups[groups.length - 1][0]);
   if (heldRoots.size === groups.length && groups.length > 1) heldRoots.delete(groups[0][0]);
@@ -101,6 +109,7 @@ fs.writeFileSync(MODEL_PATH, JSON.stringify(model));
 const report = {
   trainedAt: model.trainedAt, liveParameters: { ...PARAMS }, totalExamples: baseData.length,
   originalExamples: baseData.filter(x => !x.generated).length, generatedExamples: baseData.filter(x => x.generated).length,
+  sampledGeneratedExamples: [...trainSet, ...validation].filter(x => x.generated).length,
   trainingExamples: trainSet.length, validationExamples: validation.length,
   validationAccuracyBefore: Number(before.toFixed(3)), validationAccuracyAfter: Number(after.toFixed(3)),
   totalTrainingSteps: model.trained, parameterCount: INPUT * HIDDEN + HIDDEN + labels.length * HIDDEN + labels.length,
