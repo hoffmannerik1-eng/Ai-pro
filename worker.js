@@ -169,7 +169,9 @@ async function loadState() {
   db.close();
   state = value && value.version === 2 ? value : freshState();
   let migrated = false;
-  if (state.net && state.net.hiddenSize !== DEFAULTS.hiddenSize) {\n    const old = state; state = freshState(); state.examples = old.examples || state.examples; state.knowledge = old.knowledge || []; state.cycles = old.cycles || 0; state.trainingSteps = old.trainingSteps || 0; state.tests = old.tests || state.tests;\n  }
+  if (state.net && state.net.hiddenSize !== DEFAULTS.hiddenSize) {
+    migrated = true;
+    const old = state; state = freshState(); state.examples = old.examples || state.examples; state.knowledge = old.knowledge || []; state.cycles = old.cycles || 0; state.trainingSteps = old.trainingSteps || 0; state.tests = old.tests || state.tests;\n  }
   if (value && value.parameters) Object.assign(DEFAULTS, value.parameters);
   if (!value || value.version !== 2 || migrated) {
     if (value && Array.isArray(value.knowledge)) state.knowledge = value.knowledge;
