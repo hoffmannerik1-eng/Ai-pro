@@ -432,10 +432,13 @@ async function handle(message) {
       return state.tests;
     case "ask":
       return { question: state.knowledge.length ? "Was möchtest du als Nächstes wissen?" : "Was soll ich als Erstes lernen?" };
-    case "reset":
+    case "reset": {
+      const defaults = { inputSize:384, hiddenSize:256, learningRate:0.025, minLearningRate:0.002, momentum:0.82, l2:0.00015, gradientClip:2.5, epochs:24, maxEpochsPerCycle:12, patience:4, validationRatio:0.2, confidenceThreshold:0.42, maxExamplesPerCycle:160, maxAnswerLength:900, maxKnowledgeEntries:2000, autoIntervalMs:6000, autoWeight:0.7, userWeight:1.35, seedWeight:1, knowledgeMatchThreshold:0.22, autoGenerate:0, shuffleTraining:1 };
+      Object.assign(DEFAULTS, defaults);
       state = freshState();
       await saveState();
-      return { reset: true, message: "Das lokale KI-Gedächtnis wurde zurückgesetzt." };
+      return { reset: true, message: "Lokales Gedächtnis und Parameter wurden zurückgesetzt.", parameters: {...DEFAULTS} };
+    }
     default:
       throw new Error("Unbekannter Befehl: " + String(type));
   }
