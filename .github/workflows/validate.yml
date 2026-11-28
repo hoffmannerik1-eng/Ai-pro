@@ -44,6 +44,32 @@ jobs:
             }
             console.log("Training data OK:", rows.length, "questions across", labels.size, "intent classes.");
           '
+      - name: Test answer engine ranking
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const html = fs.readFileSync("index.html", "utf8");
+            const script = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].at(-1)?.[1];
+            if (!script) throw new Error("Dashboard script missing.");
+            const start = script.indexOf("const SEARCH_STOPWORDS = new Set([");
+            const end = script.indexOf("async function wikiSearch", start);
+            if (start < 0 || end < 0) throw new Error("Answer engine functions missing.");
+            const words = s => (String(s).toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").match(/[a-z0-9äöüß]+/g) || []).filter(w => w.length > 1);
+            const engine = new Function("words", script.slice(start, end) + "; return { searchTerms, answerSentences, relevance };")(words);
+            const tests = [
+              ["Was ist die Photosynthese?", "Die Photosynthese ist ein biochemischer Prozess, bei dem Pflanzen Lichtenergie nutzen. Dabei entstehen aus Wasser und Kohlenstoffdioxid energiereiche Stoffe.", "Photosynthese"],
+              ["Was ist die Hauptstadt von Frankreich?", "Paris ist die Hauptstadt und bevölkerungsreichste Stadt Frankreichs. Sie liegt an der Seine.", "Paris"],
+              ["Was machen Roboter?", "Roboter sind programmierbare Maschinen, die Aufgaben automatisch ausführen können.", "Roboter"]
+            ];
+            for (const [question, passage, title] of tests) {
+              if (!engine.answerSentences(question, passage).length) throw new Error("No relevant sentence selected for: " + question);
+              if (engine.relevance(question, title, passage) <= 0) throw new Error("No relevance score for: " + question);
+            }
+            if (engine.answerSentences("Wie ist das Wetter?", "Die Photosynthese ist ein biochemischer Prozess, bei dem Pflanzen Lichtenergie nutzen.").length) {
+              throw new Error("Unrelated sentence was incorrectly selected.");
+            }
+            console.log("Answer engine tests passed.");
+          '
       - name: Check model architecture compatibility
         run: |
           node --input-type=module -e '
