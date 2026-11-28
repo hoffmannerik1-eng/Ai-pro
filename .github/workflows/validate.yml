@@ -22,6 +22,16 @@ jobs:
         run: |
           node --check worker.js
           node --check train.mjs
+      - name: Check embedded dashboard JavaScript
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const html = fs.readFileSync("index.html", "utf8");
+            const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
+            if (!scripts.length) throw new Error("No dashboard script found.");
+            fs.writeFileSync("/tmp/ai-pro-dashboard.js", scripts.at(-1)[1]);
+          '
+          node --check /tmp/ai-pro-dashboard.js
       - name: Check model architecture compatibility
         run: |
           node --input-type=module -e '
