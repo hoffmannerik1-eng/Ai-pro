@@ -117,7 +117,7 @@ function answerSentences(query, extract) {
   const selected = [];
   for (const item of ranked) {
     if (selected.length >= 4) break;
-    if (selected.some(x => x.index === item.index || Math.abs(x.index - item.index) === 1)) continue;
+    if (selected.some(x => x.index === item.index || x.sentence.toLowerCase() === item.sentence.toLowerCase())) continue;
     selected.push(item);
   }
   return selected.sort((a,b) => a.index-b.index).map(x => x.sentence);
