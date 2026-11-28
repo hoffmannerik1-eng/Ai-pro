@@ -473,7 +473,7 @@ function startAutoLoop() {
         const result = await trainCycle();
         emit("auto-cycle", {
           question: generated.input, answer: generated.answer,
-          cycles: state.cycles, examples: state.examples.length,
+          cycles: state.cycles, examples: state.examples.length, knowledgeCount: state.knowledge.length,
           trainingSteps: state.trainingSteps, parameterCount: state.net.w1.length * state.net.w1[0].length + state.net.b1.length + state.net.w2.length * state.net.w2[0].length + state.net.b2.length, accuracy: state.tests.accuracy, result
         });
       }
