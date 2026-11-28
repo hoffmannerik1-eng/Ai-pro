@@ -6,9 +6,9 @@ const REPORT_PATH = "training-report.json";
 const baseData = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
 if (!Array.isArray(baseData) || baseData.length < 2) throw new Error("Zu wenige Trainingsbeispiele.");
 
-const INPUT = 384, HIDDEN = 48;
+const INPUT = 384, HIDDEN = 256;
 const LIVE_CONFIG_URL = "https://raw.githubusercontent.com/hoffmannerik1-eng/Ai-pro/main/training-config.json";
-const PARAMS = { epochs: 90, learningRate: 0.018, l2: 0.00008, validationRatio: 0.2, generatedVariants: 5 };
+const PARAMS = { epochs: 40, learningRate: 0.012, l2: 0.0002, validationRatio: 0.2, generatedVariants: 5 };
 async function refreshLiveConfig() {
   try {
     const response = await fetch(LIVE_CONFIG_URL + "?t=" + Date.now(), { cache: "no-store" });
