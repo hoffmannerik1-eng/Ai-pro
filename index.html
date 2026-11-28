@@ -48,7 +48,7 @@ function showParameters(params){
 
 
 const SEARCH_STOPWORDS = new Set([
-  "aber","alle","also","als","am","an","and","auf","aus","bei","bin","bis","bitte","das","dass","dein","deine","dem","den","der","des","die","dies","diese","ein","eine","einer","eines","er","es","für","gibt","hat","haben","ich","im","in","ist","kann","kannst","mit","nach","nicht","oder","sind","so","über","um","und","von","war","was","wie","wieso","wird","wir","wo","zu","zum","zur"
+  "aber","alle","also","als","am","an","and","auf","aus","bei","bin","bis","bitte","das","dass","dein","deine","dem","den","der","des","die","dies","diese","ein","eine","einer","eines","er","es","für","gibt","hat","haben","ich","im","in","ist","kann","kannst","mit","nach","nicht","oder","sind","so","über","um","und","von","war","was","wer","welche","welcher","welches","wen","wem","wessen","warum","weshalb","wieso","wann","wo","woher","wohin","wodurch","wofür","wird","wir","zu","zum","zur"
 ]);
 function cleanSearchText(value) {
   return String(value || "").replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
