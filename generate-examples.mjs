@@ -43,7 +43,8 @@ for (const label of labels) {
   let made = 0;
   let cursor = generatedCount;
   const maxForLabel = Math.min(MAX_GENERATED_PER_LABEL - generatedCount, PER_LABEL_PER_CYCLE);
-  while (made < maxForLabel && rows.length < MAX_TOTAL) {
+  const searchSpace = bases.length * prefixes.length * suffixes.length;
+  while (made < maxForLabel && rows.length < MAX_TOTAL && cursor < searchSpace) {
     const baseIndex = cursor % bases.length;
     const variantIndex = Math.floor(cursor / bases.length);
     const prefix = prefixes[variantIndex % prefixes.length];
