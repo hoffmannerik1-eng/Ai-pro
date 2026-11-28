@@ -137,6 +137,82 @@ async function wikidataSearch(query) {
   const data = await response.json();
   return data.search || [];
 }
+async function sourceFetch(url, label) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 9000);
+  try {
+    const response = await fetch(url, {headers:{"Accept":"application/json"},signal:controller.signal});
+    if (!response.ok) throw new Error(label+" HTTP "+response.status);
+    return await response.json();
+  } finally { clearTimeout(timer); }
+}
+function countryFacts(question, query) {
+  const countryTerms = query.split(/\s+/).filter(x=>x.length>2 && !SEARCH_STOPWORDS.has(x));
+  const country = countryTerms[countryTerms.length-1] || "";
+  if (!country || !/(hauptstadt|einwohner|bev.lkerung|fläche|groesse|größe|w.hrung|sprache|kontinent|land|staat)/i.test(question)) return null;
+  return country;
+}
+async function restCountriesKnowledge(question, query) {
+  const country = countryFacts(question, query);
+  if (!country) return null;
+  try {
+    const data = await sourceFetch("https://restcountries.com/v3.1/name/"+encodeURIComponent(country)+"?fields=name,capital,population,area,region,subregion,currencies,languages,cca3","REST Countries");
+    const c = Array.isArray(data) ? data[0] : null;
+    if (!c) return null;
+    const name = c.name?.common || country;
+    const facts = [];
+    if (c.capital?.length) facts.push("Hauptstadt: "+c.capital.join(", "));
+    if (Number.isFinite(c.population)) facts.push("Einwohner: etwa "+c.population.toLocaleString("de-DE"));
+    if (Number.isFinite(c.area)) facts.push("Fläche: "+c.area.toLocaleString("de-DE")+" km²");
+    if (c.region) facts.push("Region: "+c.region+(c.subregion ? " ("+c.subregion+")" : ""));
+    if (c.currencies) facts.push("Währung: "+Object.values(c.currencies).map(x=>x.name+(x.symbol?" ("+x.symbol+")":"")).join(", "));
+    if (c.languages) facts.push("Sprachen: "+Object.values(c.languages).join(", "));
+    if (!facts.length) return null;
+    const text = name+": "+facts.join("; ")+".";
+    return {title:name+" – Länderinformationen",text,url:"https://restcountries.com/",score:Math.min(.99,.62+termCoverage(searchTerms(question),text)*.25),answerable:true,related:[],sourceType:"REST Countries"};
+  } catch (error) { log("REST Countries: "+error.message); return null; }
+}
+function openAlexAbstract(index) {
+  if (!index || typeof index!=="object") return "";
+  const words = [];
+  for (const [word, positions] of Object.entries(index)) for (const pos of positions || []) words[pos] = word;
+  return words.filter(Boolean).join(" ");
+}
+async function openAlexKnowledge(question, query) {
+  if (!/(warum|wie funktioniert|studie|forschung|wissenschaft|physik|chemie|biologie|medizin|klima|energie|computer|künstliche intelligenz|ki |robot|neuron|algorithmus)/i.test(question)) return null;
+  try {
+    const url="https://api.openalex.org/works?search="+encodeURIComponent(query)+"&per-page=5&select=id,doi,display_name,publication_year,abstract_inverted_index,primary_location";
+    const data=await sourceFetch(url,"OpenAlex");
+    const results=(data.results||[]).map(item=>{
+      const abstract=openAlexAbstract(item.abstract_inverted_index);
+      const sentences=answerSentences(question,abstract);
+      const text=sentences.slice(0,3).join(" ");
+      const score=text ? Math.min(1,relevance(question,item.display_name||"",text)*.55+termCoverage(searchTerms(question),text)*.45) : 0;
+      return {title:item.display_name||"Forschungsarbeit",text,url:item.doi||item.id,score,answerable:score>=.3&&text.length>80,related:[],sourceType:"OpenAlex",year:item.publication_year};
+    }).filter(x=>x.answerable).sort((a,b)=>b.score-a.score);
+    return results[0]||null;
+  } catch(error) { log("OpenAlex: "+error.message); return null; }
+}
+async function stackOverflowKnowledge(question, query) {
+  if (!/(javascript|typescript|python|html|css|github|programmier|code|fehler|error|api|node\\.js|react|git|syntax)/i.test(question)) return null;
+  try {
+    const search=await sourceFetch("https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=relevance&q="+encodeURIComponent(query)+"&site=stackoverflow&pagesize=5&filter=default","Stack Exchange");
+    const questions=(search.items||[]).filter(x=>x.is_answered).slice(0,3);
+    const candidates=[];
+    for (const q of questions) {
+      const answers=await sourceFetch("https://api.stackexchange.com/2.3/questions/"+q.question_id+"/answers?order=desc&sort=votes&site=stackoverflow&filter=withbody","Stack Exchange Antworten");
+      const best=(answers.items||[]).find(x=>x.is_accepted)||(answers.items||[])[0];
+      if (!best) continue;
+      const body=cleanSearchText(best.body||"").slice(0,5000);
+      const sentences=answerSentences(question,body);
+      const text=sentences.slice(0,3).join(" ");
+      const score=Math.min(1,relevance(question,q.title||"",text)*.55+termCoverage(searchTerms(question),text)*.45);
+      if (text.length>40 && score>=.3) candidates.push({title:q.title,text,url:q.link,score,answerable:true,related:[],sourceType:"Stack Overflow",author:best.owner?.display_name||"Community"});
+    }
+    return candidates.sort((a,b)=>b.score-a.score)[0]||null;
+  } catch(error) { log("Stack Exchange: "+error.message); return null; }
+}
+
 async function webKnowledge(question) {
   const terms = searchTerms(question);
   if (!terms.length) return null;
@@ -206,6 +282,16 @@ async function webKnowledge(question) {
         break;
       } catch(error) { errors.push(error.message); }
     }
+  }
+  // Ergänzende echte Datenquellen: strukturierte Länderfakten, Forschung und Programmierantworten.
+  const extras = await Promise.allSettled([
+    restCountriesKnowledge(question, compactQuery),
+    openAlexKnowledge(question, compactQuery),
+    stackOverflowKnowledge(question, compactQuery)
+  ]);
+  for (const result of extras) if (result.status==="fulfilled" && result.value) {
+    const extra=result.value;
+    pages.push({title:extra.title,score:extra.score,sentences:[extra.text],url:extra.url,language:extra.sourceType,sourceType:extra.sourceType});
   }
   const ranked = pages.sort((a,b)=>b.score-a.score);
   const best = ranked[0];
