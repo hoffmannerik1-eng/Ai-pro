@@ -45,7 +45,7 @@ jobs:
             const labels = new Set(rows.map(x => x.intent));
             const normalized = s => String(s).toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9äöüß]+/g, " ").trim();
             const unique = new Set(rows.map(x => normalized(x.text)));
-            if (rows.length < 60 || rows.length > 6000 || labels.size !== 10 || rows.some(x => !x.text || !x.intent)) {
+            if (rows.length < 60 || rows.length > 101000 || labels.size !== 10 || rows.some(x => !x.text || !x.intent)) {
               throw new Error("Training data is incomplete or has unexpected intent labels.");
             }
             if (unique.size !== rows.length) throw new Error("Duplicate training examples found.");
@@ -60,8 +60,10 @@ jobs:
             import fs from "node:fs";
             const data = JSON.parse(fs.readFileSync("training-data.json", "utf8"));
             const report = JSON.parse(fs.readFileSync("training-report.json", "utf8"));
-            const keys = new Set(data.map(x => String(x.text).toLowerCase().replace(/\\s+/g, " ").trim()));
-            if (keys.size !== data.length) throw new Error("Generator created duplicate examples.");
+            const normalize = s => String(s).toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9äöüß]+/g, " ").trim();
+            const keys = new Set(data.map(x => normalize(x.text)));
+            if (keys.size !== data.length) throw new Error("Generator created duplicate normalized examples.");
+            if (data.length !== 101000 || report.generatedExamples !== 100000) throw new Error("Expected exactly 100,000 generated and 101,000 total examples.");
             if (!report.trainingExamples || !report.validationExamples) throw new Error("Trainer produced an empty split.");
             if (!Number.isFinite(report.validationAccuracyAfter)) throw new Error("Trainer did not report validation accuracy.");
             console.log("Generator/trainer OK:", report.totalExamples, "examples;", report.trainingExamples, "train;", report.validationExamples, "validation.");
