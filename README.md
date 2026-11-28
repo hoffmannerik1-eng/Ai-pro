@@ -1,27 +1,41 @@
-# AI PRO — GitHub-only neural learning project
+# AI PRO — GitHub-only Lernexperiment
 
-AI PRO is an experimental learning prototype. It uses **GitHub only**: no Cloudflare, no hosted LLM, and no external AI API.
+AI PRO ist ein kleines, experimentelles Lernsystem. Es nutzt GitHub Pages, GitHub Actions und einen lokalen Browser-Worker. Es benötigt keine Cloudflare-Dienste und keine kostenpflichtige KI-API.
 
-## Architecture
-- **GitHub Pages** hosts the chat interface.
-- **Browser neural core** loads the small trained model from `model.json`.
-- **Local memory** stores facts and personal notes in the browser's localStorage. Use the export button to back it up.
-- **GitHub Actions** runs `train.mjs` every six hours and commits the updated model and training report.
+## Funktionen
 
-## Enable GitHub Pages
-Open repository **Settings → Pages** and choose **GitHub Actions** under Build and deployment. The `Publish AI PRO dashboard` workflow publishes `index.html`.
+- **Chat:** erkennt einige trainierte Themen und sucht passende Antworten im lokalen Wissensspeicher.
+- **Websuche:** wenn AI PRO keine sichere Antwort kennt, kann es die deutschsprachige Wikipedia durchsuchen. Gefundene Texte werden zusammen mit der Quellenadresse im lokalen Browser-Gedächtnis gespeichert.
+- **Wissen beibringen:** eigene Frage-Antwort-Paare werden lokal in IndexedDB gespeichert.
+- **Lokales Lernen:** der Browser-Worker trainiert aus gespeicherten Beispielen und testet den Klassifikator.
+- **GitHub-Training:** GitHub Actions trainiert das gemeinsame Basismodell alle sechs Stunden sowie bei Änderungen am Trainingsdatensatz.
+- **Modell-Synchronisierung:** beim Öffnen prüft der Browser, ob GitHub ein neueres Basismodell veröffentlicht hat.
 
-## Automatic training
-The `AI PRO automatic neural training` workflow runs every six hours (UTC), when training data changes, or manually from **Actions → AI PRO automatic neural training → Run workflow**. GitHub scheduled workflows are best-effort and can be delayed; they are not a guaranteed clock.
+## Einrichtung
 
-## What this AI can and cannot do
-The model is a small neural intent classifier (256 hashed input features, 32 hidden units). It can classify short messages into a limited set of intents. The interface can retrieve locally taught question/answer pairs. It is **not** a general-purpose language model and cannot independently reason or generate broad factual answers like ChatGPT. Training accuracy is measured on the same small training set, so it is not an independent benchmark.
+1. Repository-Einstellungen → Pages öffnen.
+2. Unter Build and deployment **GitHub Actions** auswählen.
+3. Danach die GitHub-Pages-Adresse des Repositories öffnen.
 
-Personal browser memory is not automatically uploaded to GitHub or shared between devices. The scheduled GitHub runner cannot read local browser storage. To add shared training examples, edit `training-data.json` in the repository.
+## Trainingsablauf
 
-## Files
-- `index.html`: dashboard and browser runtime.
-- `training-data.json`: curated examples for the shared model.
-- `train.mjs`: pure JavaScript training script using Node built-ins.
-- `model.json`: trained model loaded by the dashboard.
-- `training-report.json`: latest training run report.
+Der GitHub-Workflow läuft alle sechs Stunden (UTC), außerdem bei Änderungen an `training-data.json`, `train.mjs` oder `training-config.json`. GitHub-Zeitpläne sind nicht sekundengenau und können verzögert werden. Die Läufe sind absichtlich begrenzt; ein endloser Workflow-Neustart würde GitHub-Aktionsminuten verbrauchen und ist nicht aktiviert.
+
+Der Browser-Worker trainiert zusätzlich lokal, solange die Seite geöffnet ist. Browsertraining läuft nicht weiter, wenn die Seite geschlossen ist.
+
+## Grenzen — bitte beachten
+
+Das Modell hat 384 Eingabewerte, 48 Hidden-Neuronen und 10 Ausgabeklassen (18.970 trainierbare Gewichte und Biaswerte). Es ist ein **Intent-Klassifikator**, kein ChatGPT-ähnliches Sprachmodell. Es kann keine beliebigen Texte eigenständig verfassen oder komplexe Aufgaben allgemein lösen.
+
+Die Wikipedia-Suche ist eine externe Wissensquelle, keine Google-Suche und keine KI-Antwortmaschine. Wikipedia-Inhalte können Fehler enthalten; wichtige Aussagen sollten anhand der verlinkten Quelle geprüft werden.
+
+Automatisch erzeugte Fragevarianten helfen beim Erkennen ähnlicher Formulierungen, liefern aber keine neuen Fakten. Lokales Wissen bleibt im jeweiligen Browser und wird nicht automatisch an GitHub oder andere Geräte übertragen.
+
+## Dateien
+
+- `index.html`: Oberfläche, Chat und Wikipedia-Suche.
+- `worker.js`: lokaler neuronaler Klassifikator, IndexedDB-Gedächtnis und Browsertraining.
+- `training-data.json`: gemeinsame Trainingsbeispiele.
+- `train.mjs`: GitHub-Trainingsprogramm.
+- `model.json`: veröffentlichtes Basismodell.
+- `training-report.json`: Bericht des letzten Trainingslaufs.
