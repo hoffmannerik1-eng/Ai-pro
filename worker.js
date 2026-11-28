@@ -11,7 +11,7 @@ const STORE = "state";
 // Tuned, conservative defaults. Training is intentionally bounded so it stays responsive.
 const DEFAULTS = {
   inputSize: 384,
-  hiddenSize: 48,
+  hiddenSize: 256,
   learningRate: 0.025,
   minLearningRate: 0.002,
   momentum: 0.82,
