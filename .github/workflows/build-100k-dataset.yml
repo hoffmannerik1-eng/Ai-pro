@@ -1,0 +1,55 @@
+name: Build AI PRO 100k unique example corpus
+on:
+  push:
+    branches: [main]
+    paths:
+      - "generate-examples.mjs"
+      - ".github/workflows/build-100k-dataset.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ai-pro-100k-corpus
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate and verify 100000 unique examples
+        run: |
+          node generate-examples.mjs
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const rows = JSON.parse(fs.readFileSync("training-data.json", "utf8"));
+            const report = JSON.parse(fs.readFileSync("generation-report.json", "utf8"));
+            const normalize = s => String(s).toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9äöüß]+/g, " ").trim();
+            const keys = new Set(rows.map(x => normalize(x.text)));
+            const labels = [...new Set(rows.map(x => x.intent))];
+            if (rows.length !== 101000 || keys.size !== rows.length) throw new Error("Corpus must contain exactly 101000 unique normalized examples.");
+            if (report.added !== 100000 || report.total !== 101000) throw new Error("Generation report does not confirm 100000 new examples.");
+            for (const label of labels) {
+              const count = rows.filter(x => x.intent === label && x.generated).length;
+              if (count !== 10000) throw new Error("Expected 10000 generated examples for " + label + ", got " + count);
+            }
+            console.log("Verified:", rows.length, "unique examples;", report.added, "new; 10 balanced categories.");
+          '
+      - name: Commit generated corpus
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add training-data.json generation-report.json
+          if git diff --cached --quiet; then
+            echo "The 100k corpus is already present."
+          else
+            git commit -m "AI PRO: add 100000 unique training example variants"
+            git push
+          fi
