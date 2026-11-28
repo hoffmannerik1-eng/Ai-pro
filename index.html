@@ -112,7 +112,7 @@ $("#form").onsubmit = async e => {
       const found = await webKnowledge(question);
       if (found) {
         try { await brainSend("teach", { question, answer: found.text + "\n\nQuelle: " + found.title + " · " + found.url }); } catch {}
-        add(found.text + "\\n\\nQuelle: " + found.title + " · " + found.url, "bot", "WEB-WISSEN · WIKIPEDIA");
+        add(found.text + "\n\nQuelle: " + found.title + " · " + found.url, "bot", "WEB-WISSEN · WIKIPEDIA");
         log("Webwissen gefunden und im lokalen Gedächtnis gespeichert");
       } else add("Ich konnte gerade keine passende Wikipedia-Seite finden. " + r.answer, "bot", "WEB-SUCHE FEHLGESCHLAGEN");
     } else add(r.answer, "bot", (r.source || "NEURAL CORE").toUpperCase() + " · " + Math.round((r.confidence || 0) * 100) + "%");
