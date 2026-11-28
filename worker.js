@@ -146,6 +146,7 @@ async function importGitHubModel() {
         !SEED.every((entry, i) => entry[0] === model.labels[i]) ||
         !Array.isArray(model.w1) || model.w1.length !== DEFAULTS.hiddenSize ||
         !Array.isArray(model.w2) || model.w2.length !== model.labels.length) return false;
+    if (state.githubModelTrainedAt && state.githubModelTrainedAt === model.trainedAt) return false;
     state.net = {
       inputSize: model.input, hiddenSize: model.hidden, labels: model.labels,
       w1: model.w1, b1: model.b1, w2: model.w2, b2: model.b2,
@@ -154,6 +155,7 @@ async function importGitHubModel() {
       v2: Array.from({length: model.labels.length}, () => Array(model.hidden).fill(0)),
       vb2: Array(model.labels.length).fill(0)
     };
+    state.githubModelTrainedAt = model.trainedAt || null;
     return true;
   } catch { return false; }
 }
@@ -401,7 +403,7 @@ async function handle(message) {
   switch (type) {
     case "init":
     case "status":
-      if (type === "init" && state.trainingSteps === 0 && await importGitHubModel()) await saveState();
+      if (type === "init" && await importGitHubModel()) await saveState();
       startAutoLoop();
       return { ready: true, name: "AI PRO", mode: "local-browser", cloudflare: false, autoIntervalMs: 6000, parameterCount: state.net.w1.length * state.net.w1[0].length + state.net.b1.length + state.net.w2.length * state.net.w2[0].length + state.net.b2.length, knowledgeCount: state.knowledge.length, examples: state.examples.length, cycles: state.cycles, trainingSteps: state.trainingSteps, tests: state.tests, parameters: { ...DEFAULTS, architectureLocked: true }, updatedAt: state.updatedAt };
     case "parameters": {
