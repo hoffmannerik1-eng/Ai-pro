@@ -35,18 +35,34 @@ jobs:
             const keys = new Set(rows.map(x => normalize(x.text)));
             const labels = [...new Set(rows.map(x => x.intent))];
             if (rows.length !== 101000 || keys.size !== rows.length) throw new Error("Corpus must contain exactly 101000 unique normalized examples.");
-            if (report.added !== 100000 || report.total !== 101000) throw new Error("Generation report does not confirm 100000 new examples.");
+            const generated = rows.filter(x => x.generated).length;
+            if (report.total !== 101000 || generated !== 100000) throw new Error("Corpus does not contain 100000 generated examples.");
             for (const label of labels) {
               const count = rows.filter(x => x.intent === label && x.generated).length;
               if (count !== 10000) throw new Error("Expected 10000 generated examples for " + label + ", got " + count);
             }
             console.log("Verified:", rows.length, "unique examples;", report.added, "new; 10 balanced categories.");
           '
-      - name: Commit generated corpus
+      - name: Train and keep the model only if validation improves
+        run: |
+          cp model.json previous-model.json
+          node train.mjs
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const report = JSON.parse(fs.readFileSync("training-report.json", "utf8"));
+            if (report.totalExamples !== 101000 || report.generatedExamples !== 100000) throw new Error("Trainer did not process the 100k corpus.");
+            const accepted = report.validationAccuracyAfter > report.validationAccuracyBefore;
+            if (!accepted) fs.copyFileSync("previous-model.json", "model.json");
+            report.candidateImproved = accepted;
+            report.modelSelection = accepted ? "Candidate kept: held-out accuracy improved." : "Previous model kept: candidate did not improve held-out accuracy.";
+            fs.writeFileSync("training-report.json", JSON.stringify(report, null, 2) + "\\n");
+            console.log(report.modelSelection, report.validationAccuracyBefore, "->", report.validationAccuracyAfter);
+          '
+      - name: Commit generated corpus and tested model
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add training-data.json generation-report.json
+          git add training-data.json generation-report.json model.json training-report.json
           if git diff --cached --quiet; then
             echo "The 100k corpus is already present."
           else
