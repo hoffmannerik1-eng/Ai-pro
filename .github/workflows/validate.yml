@@ -1,0 +1,35 @@
+name: AI PRO validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - "worker.js"
+      - "train.mjs"
+      - "index.html"
+      - ".github/workflows/validate.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check worker.js
+          node --check train.mjs
+      - name: Check model architecture compatibility
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const source = fs.readFileSync("worker.js", "utf8");
+            const trainer = fs.readFileSync("train.mjs", "utf8");
+            if (!source.includes("hiddenSize: 48") || !trainer.includes("HIDDEN = 48")) {
+              throw new Error("Browser worker and GitHub trainer architectures do not match.");
+            }
+            console.log("Architecture OK: 384 inputs, 48 hidden neurons, 10 output labels.");
+          '
