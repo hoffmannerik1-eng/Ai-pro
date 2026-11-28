@@ -1,5 +1,5 @@
 {
-  "trainedAt": "2026-11-28T09:30:43.168Z",
+  "trainedAt": "2026-11-28T09:34:00.254Z",
   "liveParameters": {
     "epochs": 90,
     "learningRate": 0.018,
@@ -11,9 +11,9 @@
   "generatedQuestionVariants": 145,
   "trainingExamples": 136,
   "validationExamples": 38,
-  "validationAccuracyBefore": 1,
+  "validationAccuracyBefore": 0.079,
   "validationAccuracyAfter": 1,
-  "totalTrainingSteps": 75960,
+  "totalTrainingSteps": 12240,
   "model": "AI PRO incremental neural intent classifier v2",
   "note": "Varianten werden aus vorhandenen Beispielen gebildet. Keine neuen Fakten werden erfunden."
 }
