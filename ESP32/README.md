@@ -4,8 +4,8 @@ Dieser Ordner ist ein separater Startpunkt für den normalen ESP32-WROOM-32 / No
 
 ## Was diese Version kann
 
-- Startet einen eigenen WLAN-Hotspot namens \`AI-PRO-ESP32\`.
-- Stellt eine Chatseite unter \`http://192.168.4.1\` bereit.
+- Startet einen eigenen WLAN-Hotspot namens `AI-PRO-ESP32`.
+- Stellt eine Chatseite unter `http://192.168.4.1` bereit.
 - Speichert bis zu 18 Frage-Antwort-Paare dauerhaft im ESP32-NVS-Speicher.
 - Sucht bei einer Frage nach ähnlichen gespeicherten Fragen.
 - Funktioniert ohne Router, Internet, PC-Server oder externe KI-API.
@@ -17,13 +17,13 @@ Das ist ein lokaler Wissensspeicher mit Ähnlichkeitssuche, **kein generatives S
 ## Hochladen
 
 1. Arduino IDE öffnen.
-2. \`AIPro_ESP32.ino\` öffnen.
+2. `AIPro_ESP32.ino` öffnen.
 3. Board-Paket **esp32 by Espressif Systems** installieren.
 4. Board **ESP32 Dev Module** auswählen (für viele NodeMCU-ESP32-Boards passend).
 5. Upload starten.
 6. Seriellen Monitor auf 115200 Baud stellen.
-7. Mit dem WLAN \`AI-PRO-ESP32\` verbinden. Passwort: \`AIPro12345\`.
-8. Im Browser \`http://192.168.4.1\` öffnen.
+7. Mit dem WLAN `AI-PRO-ESP32` verbinden. Passwort: `AIPro12345`.
+8. Im Browser `http://192.168.4.1` öffnen.
 
 Ändere das WLAN-Passwort in der Quelldatei, bevor du den Hotspot mit anderen teilst.
 
