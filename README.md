@@ -42,3 +42,8 @@ Automatisch erzeugte Fragevarianten helfen beim Erkennen ähnlicher Formulierung
 - `train.mjs`: GitHub-Trainingsprogramm.
 - `model.json`: veröffentlichtes Basismodell.
 - `training-report.json`: Bericht des letzten Trainingslaufs.
+
+
+## ESP32 Offline-Version
+
+Eine erste lokale Firmware für den normalen ESP32-WROOM-32 / NodeMCU liegt unter [`ESP32/`](ESP32/). Sie startet einen eigenen WLAN-Hotspot und bietet einen kleinen persistenten Frage-Antwort-Speicher. Das ist ausdrücklich ein Offline-Prototyp mit Ähnlichkeitssuche, kein generatives ChatGPT-Sprachmodell. Siehe [`ESP32/README.md`](ESP32/README.md) für Einrichtung und Grenzen.
