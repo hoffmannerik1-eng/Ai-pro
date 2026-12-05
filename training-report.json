@@ -1,5 +1,5 @@
 {
-  "trainedAt": "2026-12-05T06:00:50.653Z",
+  "trainedAt": "2026-12-05T19:52:52.794Z",
   "liveParameters": {
     "epochs": 10,
     "learningRate": 0.012,
@@ -23,6 +23,6 @@
   "workerCycles": 2,
   "bestCycle": 0,
   "bestValidationAccuracy": 1,
-  "workerFinishedAt": "2026-12-05T06:01:11.416Z",
+  "workerFinishedAt": "2026-12-05T19:53:13.571Z",
   "selectionRule": "A candidate replaces the current best only when its held-out validation accuracy is higher."
 }
