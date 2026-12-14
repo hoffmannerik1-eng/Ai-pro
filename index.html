@@ -1,6 +1,31 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b0a"><title>AI PRO — Neural Learning</title><style>
 :root{color-scheme:dark;--g:#4bff9e;--bg:#070b0a;--p:#101a14;--l:#20372a;--m:#91a99a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17472f,transparent 45%),var(--bg);color:#effaf3;font:15px system-ui}header{height:70px;border-bottom:1px solid var(--l);display:flex;justify-content:space-between;align-items:center;padding:0 5vw;position:sticky;top:0;background:#070b0ae8}.brand{font-weight:900;letter-spacing:2px}.brand span,.green{color:var(--g)}#status{color:var(--g);font-size:11px}main{max-width:1180px;margin:auto;padding:28px 20px}.hero{text-align:center;padding:25px 0 35px}.tag{color:var(--g);font-size:10px;letter-spacing:4px}.hero h1{font-size:clamp(36px,6vw,60px);margin:12px 0}.hero p{color:var(--m)}.orb{margin:26px auto;width:100px;height:100px;border:1px solid var(--g);border-radius:50%;background:radial-gradient(circle at 35% 30%,#7dffbd,#168d55 18%,#082216 62%,#060b08);box-shadow:0 0 38px #40ff9740;animation:pulse 4s infinite}@keyframes pulse{50%{transform:scale(1.05);box-shadow:0 0 58px #40ff9760}}.layout{display:grid;grid-template-columns:1.55fr .8fr;gap:18px}.panel{background:linear-gradient(145deg,#111b15,#0a100c);border:1px solid var(--l);border-radius:16px;overflow:hidden}.head{padding:16px 19px;border-bottom:1px solid var(--l);display:flex;justify-content:space-between;font-size:11px;letter-spacing:1.5px;font-weight:800}.head small{color:var(--m);font-weight:500}.chat{height:400px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}.msg{max-width:88%;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.55;white-space:pre-wrap}.bot{background:#14271b;border:1px solid #284b35;align-self:flex-start}.user{background:#12432b;border:1px solid #28794c;align-self:flex-end}.meta{font-size:9px;color:#91b49d;margin-top:7px}.compose{display:flex;gap:8px;padding:13px;border-top:1px solid var(--l)}input{background:#080e0b;border:1px solid #294333;border-radius:10px;color:white;padding:13px;outline:none;min-width:0;font:inherit}input:focus{border-color:var(--g)}.compose input{flex:1}button{background:#174d30;color:white;border:1px solid #3bd984;border-radius:10px;padding:11px 15px;cursor:pointer;font-weight:700}button:hover{background:#206b41}.side{display:grid;gap:13px;align-content:start}.metric{padding:16px}.metric label{font-size:9px;color:var(--m);letter-spacing:1.5px}.metric strong{display:block;color:var(--g);font-size:27px;margin:6px 0}.metric small{color:var(--m);font-size:10px}.actions{padding:14px;display:grid;gap:9px}.actions button{text-align:left;background:#101d15;border-color:#294333}.actions button.primary{background:#174d30;border-color:#3bd984}.log{padding:13px 16px;font-size:11px;color:#a8bbae;max-height:180px;overflow:auto}.log div{padding:8px 0;border-bottom:1px solid #1c2d22}.parameter-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}.parameter-item{display:grid;gap:5px}.parameter-item label{font-size:10px;color:#a8bbae}.parameter-item input{width:100%;accent-color:var(--g)}.parameter-item output{font-size:11px;color:var(--g)}.parameter-grid .full{grid-column:1/-1}.note{font-size:10px;color:#789181;line-height:1.5;padding:0 15px 15px}footer{text-align:center;color:#607b69;font-size:10px;padding:25px}@media(max-width:780px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .panel:last-child{grid-column:1/-1}}@media(max-width:460px){.chat{height:370px}.side{grid-template-columns:1fr 1fr}}
-</style></head><body><header><div class="brand">✳ AI <span>PRO</span></div><div id="status">● INITIALISIERE</div></header><main><section class="hero"><div class="tag">INDEPENDENT NEURAL LEARNING SYSTEM</div><h1>Ein eigenes <span class="green">Gehirn.</span></h1><p>Trainiert mit eigenen Daten. Lernt aus Feedback. Läuft nur über GitHub.</p><div class="orb"></div></section><div class="layout"><section class="panel"><div class="head">AI PRO / CHAT <small id="version">NEURAL CORE</small></div><div class="chat" id="chat"><div class="msg bot">Hallo! Ich bin AI PRO. Du kannst mir Fragen stellen oder neues Wissen beibringen.<div class="meta">CORE ONLINE</div></div></div><form class="compose" id="form"><input id="message" maxlength="1000" placeholder="Schreibe an AI PRO…" autocomplete="off"><button>Senden ↗</button></form></section><aside class="side"><div class="panel metric"><label>WISSENSEINTRÄGE</label><strong id="knowledge">0</strong><small>Lokales Gedächtnis dieses Browsers</small></div><div class="panel metric"><label>NEURONALE PARAMETER</label><strong id="weights">—</strong><small>Geladene Modellgewichte</small></div><div class="panel metric"><label>GITHUB-TRAINING</label><strong id="trained">—</strong><small>Letzter automatischer Trainingslauf</small></div><div class="panel"><div class="head">LERNKONTROLLE <small>LOCAL MEMORY</small></div><div class="actions"><button class="primary" id="teach">＋ Neues Wissen beibringen</button><button id="question">? AI PRO stellt dir eine Frage</button><button id="export">↓ Gedächtnis exportieren</button></div><div class="note">Persönliche Einträge bleiben in diesem Browser. Das gemeinsame Basisnetz wird über GitHub Actions alle sechs Stunden trainiert.</div></div><div class="panel"><div class="head">LIVE-PARAMETER <small>WORKER STEUERUNG</small></div><div class="parameter-grid" id="parameter-grid"><div class="note">Lade Parameter …</div></div><div class="actions"><button id="reset-brain" style="border-color:#ff6b6b;color:#ffb5b5">↺ Alles lokal zurücksetzen</button></div><div class="note">Setzt lokale Lernbeispiele, Gedächtnis, Trainingsfortschritt und Parameter zurück. Das GitHub-Basismodell bleibt erhalten.</div><div class="note">Änderungen wirken direkt im Browser-Worker – auch während eines Trainingszyklus. GitHub Actions liest „epochs“, „learningRate“ und „l2“ alle 3 Epochen neu aus training-config.json. Änderungen an Datensatz und Validierungsanteil gelten ab dem nächsten Lauf.</div></div><div class="panel"><div class="head">SYSTEM-LOG <small>LIVE</small></div><div class="log" id="log">Lade Modell…</div></div></aside></div></main><footer>AI PRO · EXPERIMENTELLES EIGENES NEURONALES NETZ · KEINE CLOUD-PLATTFORM · KEINE EXTERNE KI-API<br><a href="https://github.com/hoffmannerik1-eng/Ai-pro/tree/main/ESP32" style="color:var(--g);display:inline-block;margin-top:12px">ESP32 OFFLINE-VERSION · QUELLCODE & ANLEITUNG ↗</a></footer>
+
+/* AI PRO monochrome interface */
+:root{color-scheme:dark;--g:#f4f4f4;--bg:#050505;--p:#101010;--l:#303030;--m:#a1a1a1}
+body{background:#050505!important;color:#f5f5f5}
+header{background:#050505ed!important;border-bottom:1px solid #303030!important;backdrop-filter:blur(16px)}
+.brand span,.green,#status,.tag,.metric strong,.parameter-item output{color:#fff!important}
+.hero p,.metric small,.parameter-item label,.note,footer{color:#999!important}
+.orb{width:112px;height:112px;border:1px solid #aaa!important;background:radial-gradient(circle at 35% 30%,#fff,#777 18%,#252525 62%,#080808)!important;box-shadow:0 0 42px #ffffff18!important;position:relative}
+.orb:after{content:"";position:absolute;inset:-12px;border:1px solid #ffffff22;border-radius:50%;animation:pulse 5s infinite}
+.panel{background:#0b0b0b!important;border:1px solid #292929!important;border-radius:13px!important;box-shadow:0 10px 40px #0008}
+.head{border-bottom:1px solid #292929!important;color:#f5f5f5}
+.head small{color:#999!important}
+.bot{background:#151515!important;border:1px solid #333!important;color:#f2f2f2}
+.user{background:#eee!important;color:#080808!important;border:1px solid #fff!important}
+.meta{color:#aaa!important}
+input{background:#080808!important;border:1px solid #393939!important;color:#fff!important}
+input:focus{border-color:#eee!important;box-shadow:0 0 0 3px #ffffff12}
+button{background:#f1f1f1!important;color:#080808!important;border:1px solid #fff!important;transition:transform .16s,background .16s}
+button:hover{background:#cfcfcf!important;transform:translateY(-1px)}
+.actions button{background:#111!important;color:#eee!important;border-color:#393939!important}
+.actions button.primary{background:#eee!important;color:#080808!important;border-color:#fff!important}
+#reset-brain{border-color:#777!important;color:#ddd!important}
+.log div{border-bottom:1px solid #222!important}
+.parameter-grid{border-color:#333}
+@media(max-width:780px){main{padding:18px 12px}.hero{padding:18px 0 26px}.layout{gap:12px}}
+</style></head><body><header><div class="brand">✳ AI <span>PRO</span></div><div id="status">● INITIALISIERE</div></header><main><section class="hero"><div class="tag">INDEPENDENT NEURAL LEARNING SYSTEM</div><h1>Ein eigenes <span class="green">System.</span></h1><p>Analysiert Fragen. Plant Suchanfragen. Prüft Quellen. Lernt aus Feedback.</p><div class="orb"></div></section><div class="layout"><section class="panel"><div class="head">AI PRO / CHAT <small id="version">NEURAL CORE</small></div><div class="chat" id="chat"><div class="msg bot">Hallo! Ich bin AI PRO. Du kannst mir Fragen stellen oder neues Wissen beibringen.<div class="meta">CORE ONLINE</div></div></div><form class="compose" id="form"><input id="message" maxlength="1000" placeholder="Schreibe an AI PRO…" autocomplete="off"><button>Senden ↗</button></form></section><aside class="side"><div class="panel metric"><label>WISSENSEINTRÄGE</label><strong id="knowledge">0</strong><small>Lokales Gedächtnis dieses Browsers</small></div><div class="panel metric"><label>NEURONALE PARAMETER</label><strong id="weights">—</strong><small>Geladene Modellgewichte</small></div><div class="panel metric"><label>GITHUB-TRAINING</label><strong id="trained">—</strong><small>Letzter automatischer Trainingslauf</small></div><div class="panel"><div class="head">LERNKONTROLLE <small>LOCAL MEMORY</small></div><div class="actions"><button class="primary" id="teach">＋ Neues Wissen beibringen</button><button id="question">? AI PRO stellt dir eine Frage</button><button id="export">↓ Gedächtnis exportieren</button></div><div class="note">Persönliche Einträge bleiben in diesem Browser. Das gemeinsame Basisnetz wird über GitHub Actions alle sechs Stunden trainiert.</div></div><div class="panel"><div class="head">LIVE-PARAMETER <small>WORKER STEUERUNG</small></div><div class="parameter-grid" id="parameter-grid"><div class="note">Lade Parameter …</div></div><div class="actions"><button id="reset-brain" style="border-color:#ff6b6b;color:#ffb5b5">↺ Alles lokal zurücksetzen</button></div><div class="note">Setzt lokale Lernbeispiele, Gedächtnis, Trainingsfortschritt und Parameter zurück. Das GitHub-Basismodell bleibt erhalten.</div><div class="note">Änderungen wirken direkt im Browser-Worker – auch während eines Trainingszyklus. GitHub Actions liest „epochs“, „learningRate“ und „l2“ alle 3 Epochen neu aus training-config.json. Änderungen an Datensatz und Validierungsanteil gelten ab dem nächsten Lauf.</div></div><div class="panel"><div class="head">SYSTEM-LOG <small>LIVE</small></div><div class="log" id="log">Lade Modell…</div></div></aside></div></main><footer>AI PRO · EXPERIMENTELLES EIGENES NEURONALES NETZ · KEINE CLOUD-PLATTFORM · KEINE EXTERNE KI-API<br><a href="https://github.com/hoffmannerik1-eng/Ai-pro/tree/main/ESP32" style="color:var(--g);display:inline-block;margin-top:12px">ESP32 OFFLINE-VERSION · QUELLCODE & ANLEITUNG ↗</a></footer>
 <script>
 const $=s=>document.querySelector(s),STORE="aipro_memory_v2";let model=null;
 const seed=[["hallo guten tag hi hey","greeting","Hallo! Ich bin AI PRO. Was möchtest du wissen?"],["wer bist du wie heißt du","identity","Ich bin AI PRO, ein eigenes experimentelles KI-System mit einem kleinen neuronalen Netz."],["was kannst du machen","capabilities","Ich kann gelernte Themen erkennen, gespeichertes Wissen durchsuchen und aus deinen Korrekturen neue Beispiele lernen."],["was ist ein roboter","robot","Ein Roboter ist eine programmierbare Maschine, die Sensoren und Aktoren nutzen kann, um Aufgaben auszuführen."],["was ist künstliche intelligenz","ai","Künstliche Intelligenz bezeichnet Computersysteme, die Aufgaben lösen, für die normalerweise menschliche Fähigkeiten nötig sind."],["was ist github","github","GitHub ist eine Plattform, auf der Code gespeichert, gemeinsam entwickelt und automatisiert getestet werden kann."],["was ist ein neuronales netz","neural","Ein neuronales Netz ist ein lernbares mathematisches Modell aus verbundenen Einheiten."],["wie lernst du","learning","Mein kleines Netz wird mit Beispielen trainiert. Zusätzlich kann ich Wissen speichern und aus Korrekturen lernen."],["danke vielen dank","thanks","Gern! Deine Rückmeldung hilft mir beim Lernen."],["tschüss auf wiedersehen","bye","Bis bald! Dein lokales Gedächtnis bleibt in diesem Browser gespeichert."]];
@@ -209,11 +234,41 @@ async function stackOverflowKnowledge(question, query) {
   } catch(error) { log("Stack Exchange: "+error.message); return null; }
 }
 
+function buildResearchPlan(question) {
+  const original = String(question || "").replace(/\s+/g," ").trim();
+  const normalized = original.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"");
+  const stop = new Set([...SEARCH_STOPWORDS,"bitte","kannst","kann","mir","mich","mal","eigentlich","denn","dazu","darueber","darüber","erklaere","erklare","erklären","erklaren","sagen","wissen","frage","antwort","please","could","would","tell","explain"]);
+  const tokens = searchTerms(original).filter(t=>!stop.has(t));
+  const unique = [...new Set(tokens)];
+  const core = unique.slice(0,10).join(" ");
+  const intent = /\b(warum|wieso|weshalb)\b/.test(normalized) ? "Ursachen Erklärung" :
+    /\b(wie funktioniert|wie arbeitet|ablauf|prozess)\b/.test(normalized) ? "Funktionsweise Ablauf" :
+    /\b(unterschied|vergleich|vs\.?|gegenueber|gegenüber)\b/.test(normalized) ? "Unterschied Vergleich" :
+    /\b(vorteil|nachteil|risiko|gefahr)\b/.test(normalized) ? "Vor- und Nachteile" :
+    /\b(wann|jahr|datum|geschichte|entsteh)\b/.test(normalized) ? "Geschichte Zeit" :
+    /\b(code|fehler|programmier|javascript|python|html|css|api)\b/.test(normalized) ? "Dokumentation Lösung" : "Definition Hintergrund";
+  const candidates = [
+    original,
+    core,
+    core ? core+" "+intent : "",
+    core && /\b(wie|warum|wieso|weshalb)\b/.test(normalized) ? core+" Erklärung Beispiel" : "",
+    core && /\b(code|fehler|programmier|javascript|python|html|css|api)\b/.test(normalized) ? core+" official documentation" : ""
+  ].filter(Boolean);
+  const seen = new Set();
+  const queries = candidates.map(q=>q.replace(/\s+/g," ").trim()).filter(q=>{
+    const key=q.toLowerCase(); if(!key||seen.has(key))return false; seen.add(key); return true;
+  }).slice(0,5);
+  return {original,core,queries,intent,terms:unique};
+}
+
 async function webKnowledge(question) {
-  const terms = searchTerms(question);
+  const plan = buildResearchPlan(question);
+  const terms = plan.terms.length ? plan.terms : searchTerms(question);
   if (!terms.length) return null;
-  const compactQuery = terms.slice(0, 8).join(" ");
-  const queries = [...new Set([question, compactQuery].filter(Boolean))];
+  const compactQuery = terms.slice(0, 10).join(" ");
+  const queries = plan.queries;
+  log("Recherche geplant · "+plan.intent+" · "+queries.length+" Suchvarianten");
+
   const collected = new Map();
   const sources = [
     {language:"de", host:"de.wikipedia.org"},
@@ -235,7 +290,7 @@ async function webKnowledge(question) {
       if (!old || score > old.score) collected.set(key, {...item, score, host:source.host});
     }
   }
-  const candidates = [...collected.values()].sort((a,b) => b.score-a.score).slice(0, 8);
+  const candidates = [...collected.values()].sort((a,b) => b.score-a.score).slice(0, 12);
   const pages = [];
   for (const language of ["de","en"]) {
     const group = candidates.filter(x => x.language === language);
@@ -292,6 +347,8 @@ async function webKnowledge(question) {
     pages.push({title:extra.title,score:extra.score,sentences:[extra.text],url:extra.url,language:extra.sourceType,sourceType:extra.sourceType});
   }
   const ranked = pages.sort((a,b)=>b.score-a.score);
+  log("Quellen bewertet · "+ranked.length+" Treffer · stärkster Relevanzwert "+Math.round((ranked[0]?.score||0)*100)+"%");
+
   const best = ranked[0];
   const related = ranked.slice(1,4).filter(p=>p.url!==best?.url).map(p=>({title:p.title,url:p.url}));
   if (!best) {
@@ -372,7 +429,10 @@ $("#form").onsubmit = async e => {
   try {
     const r = await brainSend("chat", { text: question });
     if (r.source === "unknown") {
-      add("Ich suche im Web nach einer verlässlichen Quelle …", "bot", "WEB-SUCHE");
+      const plan = buildResearchPlan(question);
+      add("Ich kenne die Antwort noch nicht sicher. Ich zerlege deine Frage in Suchbegriffe, erkenne die Absicht („"+plan.intent+"“), erstelle mehrere gezielte Suchanfragen und vergleiche anschließend die Quellen.", "bot", "RESEARCH PLANNER · "+plan.queries.length+" SUCHSTRATEGIEN");
+      add("Suchplan: "+plan.queries.join("  |  "), "bot", "INTERNE ANFRAGE · OPTIMIERT");
+
       const found = await webKnowledge(question);
       if (found && found.answerable) {
         try {
