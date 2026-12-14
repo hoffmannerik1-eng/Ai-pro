@@ -5,12 +5,17 @@ AI PRO ist ein kleines, experimentelles Lernsystem. Es nutzt GitHub Pages, GitHu
 ## Funktionen
 
 - **Chat:** erkennt einige trainierte Themen und sucht passende Antworten im lokalen Wissensspeicher.
-- **Antwort-Engine:** wenn AI PRO keine passende Antwort kennt, startet es bis zu zwei deutschsprachige Wikipedia-Suchen, führt Treffer zusammen und bewertet Titel sowie Textbezug. Ein BM25-ähnliches Ranking gewichtet Suchbegriffe, Titel, Textstellen und Satzrelevanz; einfache deutsche Wortendungen werden normalisiert. Es extrahiert bis zu vier passende Sätze aus dem besten Artikel, zeigt die Quelle und bis zu drei weitere Artikel. Bei schwacher Übereinstimmung gibt es keine erfundene Antwort und keinen automatischen Wissenseintrag. GitHub Actions prüft die Engine mit Beispiel-Fragen.
+- **Research Planner:** zerlegt unbekannte Fragen in relevante Kernbegriffe, erkennt die Frageabsicht (z. B. Ursache, Funktionsweise, Vergleich oder Programmierhilfe) und formuliert bis zu fünf unterschiedliche Suchanfragen. Der Suchplan wird im Chat sichtbar gemacht, damit nachvollziehbar bleibt, wie AI PRO die interne Anfrage verbessert.
+- **Mehrquellen-Antwort-Engine:** vergleicht deutsch- und englischsprachige Wikipedia-Treffer. Ergänzend nutzt sie strukturierte Länderinformationen (REST Countries), Forschungsarbeiten (OpenAlex) und beantwortete Programmierfragen (Stack Exchange), sofern die Frage zum jeweiligen Fachgebiet passt. Ein Relevanzranking bewertet Titel, Begriffe und passende Textstellen; schwache Treffer werden nicht als sichere Antwort ausgegeben. Quellen und weitere mögliche Treffer werden angezeigt.
 - **Wissensspeicher:** Fakten und Antworten bleiben getrennt vom Intent-Klassifikator. Neue Fakten erzeugen keine künstlichen Ausgabeklassen im neuronalen Netz.
 - **Wissen beibringen:** eigene Frage-Antwort-Paare werden lokal in IndexedDB gespeichert.
 - **Lokales Lernen:** der Browser-Worker verwaltet das lokale Wissensgedächtnis und kann den Klassifikator mit echten, passenden Beispielen trainieren. Automatisch umformulierte Scheinbeispiele sind standardmäßig deaktiviert.
 - **GitHub-Training:** GitHub Actions trainiert das gemeinsame Basismodell alle sechs Stunden sowie bei Änderungen am Trainingsdatensatz.
 - **Modell-Synchronisierung:** beim Öffnen prüft der Browser, ob GitHub ein neueres Basismodell veröffentlicht hat.
+
+## Oberfläche und Recherche
+
+Die Oberfläche verwendet ein kontrastreiches Schwarz-Weiß-Design. Bei unbekannten Fragen zeigt AI PRO den erkannten Recherchetyp und die tatsächlich erzeugten Suchanfragen an. Die Anfrageplanung ist regelbasiert und verbessert die Suchformulierung; sie ist kein verborgenes großes Sprachmodell und garantiert keine korrekte Antwort.
 
 ## Einrichtung
 
@@ -36,7 +41,7 @@ Automatisch erzeugte Fragevarianten helfen beim Erkennen ähnlicher Formulierung
 
 ## Dateien
 
-- `index.html`: Oberfläche, Chat und Wikipedia-Suche.
+- `index.html`: monochrome Oberfläche, Research Planner, Chat und Mehrquellen-Recherche.
 - `worker.js`: lokaler neuronaler Klassifikator, IndexedDB-Gedächtnis und Browsertraining.
 - `training-data.json`: gemeinsame Trainingsbeispiele.
 - `train.mjs`: GitHub-Trainingsprogramm.
