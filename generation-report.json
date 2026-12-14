@@ -1,59 +1,59 @@
 {
-  "added": 0,
+  "added": 100000,
   "total": 101000,
   "byLabel": {
     "greeting": {
       "original": 100,
       "generated": 10000,
-      "added": 0
+      "total": 10100
     },
     "identity": {
       "original": 100,
       "generated": 10000,
-      "added": 0
+      "total": 10100
     },
     "capabilities": {
       "original": 100,
       "generated": 10000,
-      "added": 0
+      "total": 10100
     },
     "robot": {
       "original": 100,
       "generated": 10000,
-      "added": 0
+      "total": 10100
     },
     "ai": {
       "original": 100,
       "generated": 10000,
-      "added": 0
+      "total": 10100
     },
     "github": {
       "original": 100,
       "generated": 10000,
-      "added": 0
+      "total": 10100
     },
     "neural": {
       "original": 100,
       "generated": 10000,
-      "added": 0
+      "total": 10100
     },
     "learning": {
       "original": 100,
       "generated": 10000,
-      "added": 0
+      "total": 10100
     },
     "thanks": {
       "original": 100,
       "generated": 10000,
-      "added": 0
+      "total": 10100
     },
     "bye": {
       "original": 100,
       "generated": 10000,
-      "added": 0
+      "total": 10100
     }
   },
-  "maxTotal": 101000,
-  "unique": 101000,
-  "note": "Generated rows are unique wording variants of existing examples, not new factual knowledge."
+  "targetPerLabel": 10000,
+  "note": "100000 synthetic paraphrases are generated from 1000 hand-written seed questions. They improve wording coverage but do not add new facts or topics.",
+  "unique": 101000
 }

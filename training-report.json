@@ -1,5 +1,5 @@
 {
-  "trainedAt": "2026-12-14T03:15:48.544Z",
+  "trainedAt": "2026-12-14T19:48:15.220Z",
   "liveParameters": {
     "epochs": 10,
     "learningRate": 0.012,
@@ -13,16 +13,13 @@
   "sampledGeneratedExamples": 4000,
   "trainingExamples": 3985,
   "validationExamples": 1015,
-  "validationAccuracyBefore": 1,
+  "validationAccuracyBefore": 0.999,
   "validationAccuracyAfter": 1,
   "totalTrainingSteps": 182730,
   "parameterCount": 101130,
   "model": "AI PRO incremental neural intent classifier v2",
   "validationMethod": "Grouped by original question; paraphrases of the same question never cross train/validation split.",
   "note": "Generated examples are wording variants of existing questions, not new factual knowledge.",
-  "workerCycles": 2,
-  "bestCycle": 0,
-  "bestValidationAccuracy": 1,
-  "workerFinishedAt": "2026-12-14T03:16:09.113Z",
-  "selectionRule": "A candidate replaces the current best only when its held-out validation accuracy is higher."
+  "candidateImproved": true,
+  "modelSelection": "Candidate kept: held-out accuracy improved."
 }
